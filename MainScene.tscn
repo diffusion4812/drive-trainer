@@ -1,0 +1,240 @@
+[gd_scene format=3 uid="uid://cnplomgaajag"]
+
+[ext_resource type="Script" uid="uid://d8xda6ygh22h" path="res://LivePlot.gd" id="2_rpqi1"]
+[ext_resource type="Script" uid="uid://c53ato7k46ptd" path="res://SimulationManager.gd" id="2_x4av3"]
+[ext_resource type="PackedScene" uid="uid://cbkp34loyhosc" path="res://UI/Visuals.tscn" id="3_4mcbk"]
+[ext_resource type="Script" uid="uid://6kw6l3efl4lb" path="res://ControlTabTree.gd" id="3_5crlr"]
+[ext_resource type="PackedScene" uid="uid://b64qxyn3jkkkw" path="res://UI/DriveInternals/DriveInternals.tscn" id="3_nm5af"]
+[ext_resource type="Script" uid="uid://dpu35bio27g2h" path="res://UI/drive.gd" id="3_x0cd2"]
+[ext_resource type="Script" uid="uid://tvx6l01sgpor" path="res://LivePlotSignalList.gd" id="4_3hf6u"]
+[ext_resource type="Script" uid="uid://df05pxgjncl2l" path="res://UI/SettingsButton.gd" id="4_4mcbk"]
+[ext_resource type="Script" uid="uid://ec5qeophhnjg" path="res://Sim/Drive.gd" id="4_rf2cd"]
+[ext_resource type="Script" uid="uid://ortpcjjdcd70" path="res://Sim/Motor.gd" id="4_uxrcv"]
+[ext_resource type="Script" uid="uid://dooh265xa24pc" path="res://SimMemory.gd" id="5_5crlr"]
+[ext_resource type="Script" uid="uid://cel1oq7vgusmi" path="res://Automation/Automation.gd" id="7_yvb8b"]
+[ext_resource type="Script" uid="uid://cxsc5tgdtrj0i" path="res://Sim/Load.gd" id="10_8xkvn"]
+[ext_resource type="Script" uid="uid://dgdyqrnjhdt66" path="res://Sim/Gearbox.gd" id="10_p5x2j"]
+[ext_resource type="PackedScene" uid="uid://cxw6oji7kfosk" path="res://UI/SettingsWindow.tscn" id="17_x0cd2"]
+
+[node name="MainScene" type="Control" unique_id=422279125]
+layout_mode = 3
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+size_flags_horizontal = 3
+size_flags_vertical = 3
+
+[node name="MarginContainer" type="MarginContainer" parent="." unique_id=349868497]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+
+[node name="HSplitContainer" type="HSplitContainer" parent="MarginContainer" unique_id=1339816367]
+layout_mode = 2
+
+[node name="VSplitContainer" type="VSplitContainer" parent="MarginContainer/HSplitContainer" unique_id=1735724289]
+layout_mode = 2
+size_flags_horizontal = 3
+size_flags_stretch_ratio = 1.5
+
+[node name="PanelContainer" type="PanelContainer" parent="MarginContainer/HSplitContainer/VSplitContainer" unique_id=1223739689]
+custom_minimum_size = Vector2(0, 300)
+layout_mode = 2
+size_flags_vertical = 3
+
+[node name="Control" type="Control" parent="MarginContainer/HSplitContainer/VSplitContainer/PanelContainer" unique_id=781599982]
+layout_mode = 2
+
+[node name="LivePlot" type="Control" parent="MarginContainer/HSplitContainer/VSplitContainer/PanelContainer/Control" unique_id=1770196638]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+script = ExtResource("2_rpqi1")
+
+[node name="LivePlotPauseButton" type="Button" parent="MarginContainer/HSplitContainer/VSplitContainer/PanelContainer/Control" unique_id=873270763]
+custom_minimum_size = Vector2(40, 40)
+layout_mode = 1
+anchors_preset = 3
+anchor_left = 1.0
+anchor_top = 1.0
+anchor_right = 1.0
+anchor_bottom = 1.0
+offset_left = -40.0
+offset_top = -40.0
+grow_horizontal = 0
+grow_vertical = 0
+text = "Pause"
+autowrap_trim_flags = 0
+
+[node name="PanelContainer2" type="PanelContainer" parent="MarginContainer/HSplitContainer/VSplitContainer" unique_id=974776850]
+custom_minimum_size = Vector2(0, 300)
+layout_mode = 2
+size_flags_vertical = 3
+
+[node name="TabContainer" type="TabContainer" parent="MarginContainer/HSplitContainer/VSplitContainer/PanelContainer2" unique_id=1449254972]
+layout_mode = 2
+current_tab = 1
+
+[node name="Signals" type="ScrollContainer" parent="MarginContainer/HSplitContainer/VSplitContainer/PanelContainer2/TabContainer" unique_id=2127790985]
+visible = false
+custom_minimum_size = Vector2(0, 150)
+layout_mode = 2
+script = ExtResource("4_3hf6u")
+plot_node_path = NodePath("../../../PanelContainer/Control/LivePlot")
+metadata/_tab_index = 0
+
+[node name="VBoxContainer" type="VBoxContainer" parent="MarginContainer/HSplitContainer/VSplitContainer/PanelContainer2/TabContainer/Signals" unique_id=143238488]
+layout_mode = 2
+
+[node name="DriveVisuals" type="Panel" parent="MarginContainer/HSplitContainer/VSplitContainer/PanelContainer2/TabContainer" unique_id=1821666800 node_paths=PackedStringArray("content")]
+clip_contents = true
+layout_mode = 2
+script = ExtResource("3_x0cd2")
+content = NodePath("DriveFrame")
+design_size = Vector2(1560, 600)
+max_zoom = 4.0
+metadata/_tab_index = 1
+
+[node name="DriveFrame" parent="MarginContainer/HSplitContainer/VSplitContainer/PanelContainer2/TabContainer/DriveVisuals" unique_id=606898712 instance=ExtResource("3_nm5af")]
+layout_mode = 0
+offset_right = 0.0
+offset_bottom = 0.0
+
+[node name="VSplitContainer2" type="VSplitContainer" parent="MarginContainer/HSplitContainer" unique_id=1750749927]
+layout_mode = 2
+size_flags_horizontal = 3
+
+[node name="Control" type="Control" parent="MarginContainer/HSplitContainer/VSplitContainer2" unique_id=1185314645]
+layout_mode = 2
+size_flags_vertical = 3
+
+[node name="MotorVisuals" type="Panel" parent="MarginContainer/HSplitContainer/VSplitContainer2/Control" unique_id=1425020272 node_paths=PackedStringArray("content")]
+clip_contents = true
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+size_flags_vertical = 3
+script = ExtResource("3_x0cd2")
+content = NodePath("HBoxContainer")
+max_zoom = 4.0
+metadata/_tab_index = 1
+
+[node name="HBoxContainer" parent="MarginContainer/HSplitContainer/VSplitContainer2/Control/MotorVisuals" unique_id=1841324159 instance=ExtResource("3_4mcbk")]
+layout_mode = 0
+anchors_preset = 0
+anchor_right = 0.0
+anchor_bottom = 0.0
+offset_right = 0.0
+offset_bottom = 0.0
+grow_horizontal = 1
+grow_vertical = 1
+
+[node name="Button" type="Button" parent="MarginContainer/HSplitContainer/VSplitContainer2/Control" unique_id=1445914572]
+custom_minimum_size = Vector2(40, 40)
+layout_mode = 1
+anchors_preset = 3
+anchor_left = 1.0
+anchor_top = 1.0
+anchor_right = 1.0
+anchor_bottom = 1.0
+offset_left = -158.0
+offset_top = -40.0
+grow_horizontal = 0
+grow_vertical = 0
+size_flags_horizontal = 8
+size_flags_vertical = 8
+text = "Simulation Settings"
+autowrap_trim_flags = 0
+script = ExtResource("4_4mcbk")
+
+[node name="PanelContainer2" type="PanelContainer" parent="MarginContainer/HSplitContainer/VSplitContainer2" unique_id=329733843]
+custom_minimum_size = Vector2(0, 300)
+layout_mode = 2
+size_flags_vertical = 3
+
+[node name="TabContainer" type="TabContainer" parent="MarginContainer/HSplitContainer/VSplitContainer2/PanelContainer2" unique_id=181740798]
+layout_mode = 2
+current_tab = 0
+
+[node name="Commissioning" type="ScrollContainer" parent="MarginContainer/HSplitContainer/VSplitContainer2/PanelContainer2/TabContainer" unique_id=1366417343]
+layout_mode = 2
+metadata/_tab_index = 0
+
+[node name="Tree" type="Tree" parent="MarginContainer/HSplitContainer/VSplitContainer2/PanelContainer2/TabContainer/Commissioning" unique_id=35948733 node_paths=PackedStringArray("memory")]
+layout_mode = 2
+size_flags_horizontal = 3
+size_flags_vertical = 3
+hide_root = true
+script = ExtResource("3_5crlr")
+memory = NodePath("../../../../../../../SimulationManager/Automation/SimMemory")
+
+[node name="Tuning" type="ScrollContainer" parent="MarginContainer/HSplitContainer/VSplitContainer2/PanelContainer2/TabContainer" unique_id=663027542]
+visible = false
+layout_mode = 2
+metadata/_tab_index = 1
+
+[node name="Tree" type="Tree" parent="MarginContainer/HSplitContainer/VSplitContainer2/PanelContainer2/TabContainer/Tuning" unique_id=1993826239]
+layout_mode = 2
+size_flags_horizontal = 3
+size_flags_vertical = 3
+
+[node name="SimulationManager" type="Node" parent="." unique_id=597795439 node_paths=PackedStringArray("plc", "memory", "drive", "motor", "gearbox", "load", "plot", "plot_pause_button", "signal_list", "diagram", "visuals")]
+script = ExtResource("2_x4av3")
+plc = NodePath("Automation")
+memory = NodePath("Automation/SimMemory")
+drive = NodePath("Drive")
+motor = NodePath("Drive/Motor")
+gearbox = NodePath("Drive/Motor/Gearbox")
+load = NodePath("Drive/Motor/Gearbox/Load")
+plot = NodePath("../MarginContainer/HSplitContainer/VSplitContainer/PanelContainer/Control/LivePlot")
+plot_pause_button = NodePath("../MarginContainer/HSplitContainer/VSplitContainer/PanelContainer/Control/LivePlotPauseButton")
+signal_list = NodePath("../MarginContainer/HSplitContainer/VSplitContainer/PanelContainer2/TabContainer/Signals")
+diagram = NodePath("../MarginContainer/HSplitContainer/VSplitContainer/PanelContainer2/TabContainer/DriveVisuals/DriveFrame")
+visuals = NodePath("../MarginContainer/HSplitContainer/VSplitContainer2/Control/MotorVisuals/HBoxContainer")
+
+[node name="Automation" type="Node" parent="SimulationManager" unique_id=488244768]
+script = ExtResource("7_yvb8b")
+max_accel = 300.0
+max_decel = 300.0
+s_jerk = 600.0
+metadata/_custom_type_script = "uid://cel1oq7vgusmi"
+
+[node name="SimMemory" type="Node" parent="SimulationManager/Automation" unique_id=959731153]
+script = ExtResource("5_5crlr")
+metadata/_custom_type_script = "uid://dooh265xa24pc"
+
+[node name="Drive" type="Node" parent="SimulationManager" unique_id=617554086]
+script = ExtResource("4_rf2cd")
+metadata/_custom_type_script = "uid://ec5qeophhnjg"
+
+[node name="Motor" type="Node" parent="SimulationManager/Drive" unique_id=540576021]
+script = ExtResource("4_uxrcv")
+metadata/_custom_type_script = "uid://ortpcjjdcd70"
+
+[node name="Gearbox" type="Node" parent="SimulationManager/Drive/Motor" unique_id=191777315]
+script = ExtResource("10_p5x2j")
+metadata/_custom_type_script = "uid://dgdyqrnjhdt66"
+
+[node name="Load" type="Node" parent="SimulationManager/Drive/Motor/Gearbox" unique_id=43186942]
+script = ExtResource("10_8xkvn")
+metadata/_custom_type_script = "uid://cxsc5tgdtrj0i"
+
+[node name="SettingsWindow" parent="." unique_id=1697970948 node_paths=PackedStringArray("drive", "motor", "gearbox", "load_model") instance=ExtResource("17_x0cd2")]
+unique_name_in_owner = true
+size = Vector2i(450, 350)
+visible = false
+drive = NodePath("../SimulationManager/Drive")
+motor = NodePath("../SimulationManager/Drive/Motor")
+gearbox = NodePath("../SimulationManager/Drive/Motor/Gearbox")
+load_model = NodePath("../SimulationManager/Drive/Motor/Gearbox/Load")

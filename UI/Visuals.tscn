@@ -1,0 +1,120 @@
+[gd_scene format=3 uid="uid://cbkp34loyhosc"]
+
+[ext_resource type="Script" uid="uid://c6s05wdw25nja" path="res://UI/Visuals.gd" id="1_shqfj"]
+
+[sub_resource type="PlaceholderTexture2D" id="PlaceholderTexture2D_ufldw"]
+size = Vector2(128, 128)
+
+[sub_resource type="PlaceholderTexture2D" id="PlaceholderTexture2D_06uut"]
+size = Vector2(50, 50)
+
+[sub_resource type="PlaceholderTexture2D" id="PlaceholderTexture2D_rj58p"]
+size = Vector2(50, 50)
+
+[sub_resource type="PlaceholderTexture2D" id="PlaceholderTexture2D_ugjw1"]
+size = Vector2(80, 80)
+
+[sub_resource type="PlaceholderTexture2D" id="PlaceholderTexture2D_2fae6"]
+size = Vector2(40, 40)
+
+[sub_resource type="PlaceholderTexture2D" id="PlaceholderTexture2D_nhvig"]
+
+[sub_resource type="PlaceholderTexture2D" id="PlaceholderTexture2D_l5u2l"]
+size = Vector2(50, 50)
+
+[sub_resource type="PlaceholderTexture2D" id="PlaceholderTexture2D_ptf0h"]
+
+[node name="HBoxContainer" type="Control" unique_id=1841324159]
+layout_mode = 3
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+offset_right = -552.0
+offset_bottom = -348.0
+grow_horizontal = 2
+grow_vertical = 2
+size_flags_vertical = 4
+mouse_filter = 2
+script = ExtResource("1_shqfj")
+
+[node name="HBoxContainer" type="HBoxContainer" parent="." unique_id=1994428071]
+layout_mode = 1
+anchors_preset = 8
+anchor_left = 0.5
+anchor_top = 0.5
+anchor_right = 0.5
+anchor_bottom = 0.5
+offset_left = -160.0
+offset_right = 160.0
+grow_horizontal = 2
+grow_vertical = 2
+theme_override_constants/separation = 80
+
+[node name="MotorModule" type="CenterContainer" parent="HBoxContainer" unique_id=155808316]
+layout_mode = 2
+size_flags_horizontal = 3
+
+[node name="StatorChassis" type="Polygon2D" parent="HBoxContainer/MotorModule" unique_id=322043263]
+position = Vector2(25, 157)
+
+[node name="CenterAnchor" type="Node2D" parent="HBoxContainer/MotorModule" unique_id=1130506818]
+
+[node name="RotorShaft" type="Sprite2D" parent="HBoxContainer/MotorModule/CenterAnchor" unique_id=1072294435]
+texture = SubResource("PlaceholderTexture2D_ufldw")
+
+[node name="CoolingFan" type="Sprite2D" parent="HBoxContainer/MotorModule/CenterAnchor" unique_id=1460638837]
+texture = SubResource("PlaceholderTexture2D_06uut")
+
+[node name="Coupling1Container" type="CenterContainer" parent="HBoxContainer" unique_id=18703418]
+layout_mode = 2
+size_flags_horizontal = 3
+size_flags_vertical = 4
+
+[node name="Coupling1" type="Line2D" parent="HBoxContainer/Coupling1Container" unique_id=861504655]
+points = PackedVector2Array(-50, 0, 50, 0)
+width = 12.0
+begin_cap_mode = 2
+end_cap_mode = 2
+
+[node name="GearboxModule" type="CenterContainer" parent="HBoxContainer" unique_id=699763297]
+layout_mode = 2
+size_flags_horizontal = 3
+
+[node name="GearboxChassis" type="Polygon2D" parent="HBoxContainer/GearboxModule" unique_id=387289549]
+texture = SubResource("PlaceholderTexture2D_rj58p")
+
+[node name="OutputPivot" type="Node2D" parent="HBoxContainer/GearboxModule" unique_id=581138453]
+
+[node name="OutputGearMesh" type="Sprite2D" parent="HBoxContainer/GearboxModule/OutputPivot" unique_id=2127105018]
+texture = SubResource("PlaceholderTexture2D_ugjw1")
+
+[node name="InputPivot" type="Node2D" parent="HBoxContainer/GearboxModule" unique_id=1498484373]
+
+[node name="InputGearMesh" type="Sprite2D" parent="HBoxContainer/GearboxModule/InputPivot" unique_id=408273865]
+texture = SubResource("PlaceholderTexture2D_2fae6")
+
+[node name="Coupling2Container" type="CenterContainer" parent="HBoxContainer" unique_id=347947740]
+layout_mode = 2
+size_flags_horizontal = 3
+size_flags_vertical = 4
+
+[node name="Coupling2" type="Line2D" parent="HBoxContainer/Coupling2Container" unique_id=1870983704]
+points = PackedVector2Array(-50, 0, 50, 0)
+width = 12.0
+begin_cap_mode = 2
+end_cap_mode = 2
+
+[node name="LoadModule" type="CenterContainer" parent="HBoxContainer" unique_id=1515007999]
+layout_mode = 2
+size_flags_horizontal = 3
+
+[node name="LoadChassis" type="Polygon2D" parent="HBoxContainer/LoadModule" unique_id=450151848]
+texture = SubResource("PlaceholderTexture2D_nhvig")
+
+[node name="FlywheelPivot" type="Node2D" parent="HBoxContainer/LoadModule" unique_id=591115837]
+
+[node name="FlywheelMass" type="Sprite2D" parent="HBoxContainer/LoadModule/FlywheelPivot" unique_id=804607057]
+texture = SubResource("PlaceholderTexture2D_l5u2l")
+
+[node name="StressOverlay" type="Polygon2D" parent="HBoxContainer/LoadModule" unique_id=1940955667]
+texture = SubResource("PlaceholderTexture2D_ptf0h")

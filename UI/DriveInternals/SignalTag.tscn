@@ -1,0 +1,11 @@
+[gd_scene format=3 uid="uid://cukrbm6uquctc"]
+
+[node name="SignalTag" type="VBoxContainer" unique_id=40369874]
+offset_right = 96.0
+offset_bottom = 50.0
+
+[node name="ValueLabel" type="Label" parent="." unique_id=1713893803]
+unique_name_in_owner = true
+layout_mode = 2
+horizontal_alignment = 1
+clip_text = true

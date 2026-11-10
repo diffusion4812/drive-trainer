@@ -1,0 +1,14 @@
+[gd_scene format=3 uid="uid://b403pqj0lubg3"]
+
+[ext_resource type="PackedScene" uid="uid://cukrbm6uquctc" path="res://UI/DriveInternals/SignalTag.tscn" id="1_vxbyh"]
+
+[node name="Wire" type="Node2D" unique_id=1391735832]
+
+[node name="Line" type="Line2D" parent="." unique_id=1992128540]
+width = 3.0
+joint_mode = 2
+
+[node name="Head" type="Polygon2D" parent="." unique_id=135256717]
+polygon = PackedVector2Array(0, 0, -10, -5, -10, 5)
+
+[node name="Tag" parent="." unique_id=40369874 instance=ExtResource("1_vxbyh")]

@@ -1,0 +1,35 @@
+[gd_scene format=3 uid="uid://cvun1lbhrf5ry"]
+
+[ext_resource type="Script" uid="uid://de2k075i6xauo" path="res://UI/DriveInternals/aligned_text.gd" id="1_newcr"]
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_8n3vn"]
+corner_radius_top_left = 20
+corner_radius_top_right = 20
+corner_radius_bottom_right = 20
+corner_radius_bottom_left = 20
+
+[node name="SumJunction" type="Panel" unique_id=1056900108]
+custom_minimum_size = Vector2(40, 40)
+offset_right = 32.0
+offset_bottom = 32.0
+theme_override_styles/panel = SubResource("StyleBoxFlat_8n3vn")
+
+[node name="Top" type="Node2D" parent="." unique_id=969890399]
+visible = false
+position = Vector2(20, 8)
+script = ExtResource("1_newcr")
+
+[node name="Left" type="Node2D" parent="." unique_id=456526661]
+visible = false
+position = Vector2(8, 20)
+script = ExtResource("1_newcr")
+
+[node name="Bottom" type="Node2D" parent="." unique_id=1070778914]
+visible = false
+position = Vector2(20, 32)
+script = ExtResource("1_newcr")
+
+[node name="Right" type="Node2D" parent="." unique_id=1453869755]
+visible = false
+position = Vector2(32, 20)
+script = ExtResource("1_newcr")
