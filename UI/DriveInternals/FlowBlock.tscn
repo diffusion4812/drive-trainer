@@ -39,8 +39,8 @@ theme_override_constants/separation = 0
 
 [node name="TitleLabel" type="Label" parent="MarginContainer/VBoxContainer" unique_id=349823584]
 unique_name_in_owner = true
+visible = false
 layout_mode = 2
-text = "TITLE"
 label_settings = SubResource("LabelSettings_28tk3")
 horizontal_alignment = 1
 
