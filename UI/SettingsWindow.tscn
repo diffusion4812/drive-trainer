@@ -29,9 +29,10 @@ layout_mode = 2
 [node name="TabContainer" type="TabContainer" parent="MarginContainer/VBoxContainer" unique_id=1673690619]
 layout_mode = 2
 size_flags_vertical = 3
-current_tab = 0
+current_tab = 1
 
 [node name="Drive" type="ScrollContainer" parent="MarginContainer/VBoxContainer/TabContainer" unique_id=1970942559]
+visible = false
 layout_mode = 2
 metadata/_tab_index = 0
 
@@ -126,7 +127,6 @@ allow_greater = true
 allow_lesser = true
 
 [node name="Motor" type="ScrollContainer" parent="MarginContainer/VBoxContainer/TabContainer" unique_id=1687694377]
-visible = false
 layout_mode = 2
 metadata/_tab_index = 1
 

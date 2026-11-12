@@ -2,7 +2,6 @@
 
 [ext_resource type="Script" uid="uid://d8xda6ygh22h" path="res://LivePlot.gd" id="2_rpqi1"]
 [ext_resource type="Script" uid="uid://c53ato7k46ptd" path="res://SimulationManager.gd" id="2_x4av3"]
-[ext_resource type="Script" uid="uid://6kw6l3efl4lb" path="res://ControlTabTree.gd" id="3_5crlr"]
 [ext_resource type="PackedScene" uid="uid://b64qxyn3jkkkw" path="res://UI/DriveInternals/DriveInternals.tscn" id="3_nm5af"]
 [ext_resource type="Script" uid="uid://dpu35bio27g2h" path="res://UI/drive.gd" id="3_x0cd2"]
 [ext_resource type="Script" uid="uid://tvx6l01sgpor" path="res://LivePlotSignalList.gd" id="4_3hf6u"]
@@ -14,8 +13,11 @@
 [ext_resource type="PackedScene" uid="uid://b2lqqxu4w4754" path="res://UI/Motor/MotorGearboxLoad.glb" id="6_nm5af"]
 [ext_resource type="Script" uid="uid://ccjwj6ammno7m" path="res://UI/Motor/motor_gearbox_load.gd" id="7_x0cd2"]
 [ext_resource type="Script" uid="uid://cel1oq7vgusmi" path="res://Automation/Automation.gd" id="7_yvb8b"]
+[ext_resource type="Script" uid="uid://c57ssgb2vkj05" path="res://UI/Motor/InfoIcon.gd" id="9_8s4c3"]
+[ext_resource type="Script" uid="uid://brk0ct2abrcxp" path="res://UI/Control/TabContainerButtons.gd" id="10_3slyh"]
 [ext_resource type="Script" uid="uid://cxsc5tgdtrj0i" path="res://Sim/Load.gd" id="10_8xkvn"]
 [ext_resource type="Script" uid="uid://dgdyqrnjhdt66" path="res://Sim/Gearbox.gd" id="10_p5x2j"]
+[ext_resource type="PackedScene" uid="uid://c5mui2b47os1j" path="res://UI/Control/LabeledSpinBox.tscn" id="11_xtmsi"]
 [ext_resource type="PackedScene" uid="uid://cxw6oji7kfosk" path="res://UI/SettingsWindow.tscn" id="17_x0cd2"]
 
 [sub_resource type="Environment" id="Environment_x0cd2"]
@@ -27,6 +29,19 @@ ambient_light_energy = 0.8
 ssao_enabled = true
 ssao_radius = 2.0
 ssao_power = 2.0
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_4wap0"]
+bg_color = Color(0.6, 0.6, 0.6, 0.1254902)
+corner_radius_top_left = 20
+corner_radius_top_right = 20
+corner_radius_bottom_right = 20
+corner_radius_bottom_left = 20
+
+[sub_resource type="LabelSettings" id="LabelSettings_8n3vn"]
+font_size = 20
+
+[sub_resource type="StyleBoxLine" id="StyleBoxLine_5invh"]
+color = Color(0.5019608, 0.5019608, 0.5019608, 1)
 
 [node name="MainScene" type="Control" unique_id=422279125]
 layout_mode = 3
@@ -158,6 +173,7 @@ environment = SubResource("Environment_x0cd2")
 size = 12.0
 
 [node name="Button" type="Button" parent="MarginContainer/HSplitContainer/VSplitContainer2/SubViewportContainer/SubViewport" unique_id=1445914572]
+visible = false
 custom_minimum_size = Vector2(40, 40)
 anchors_preset = 3
 anchor_left = 1.0
@@ -174,36 +190,335 @@ text = "Simulation Settings"
 autowrap_trim_flags = 0
 script = ExtResource("4_4mcbk")
 
+[node name="InfoIcon" type="Label" parent="MarginContainer/HSplitContainer/VSplitContainer2/SubViewportContainer/SubViewport" unique_id=821003517]
+anchors_preset = -1
+offset_left = 8.0
+offset_top = 8.0
+offset_right = 36.0
+offset_bottom = 6.0
+theme_override_styles/normal = SubResource("StyleBoxFlat_4wap0")
+text = "i"
+label_settings = SubResource("LabelSettings_8n3vn")
+horizontal_alignment = 1
+vertical_alignment = 1
+script = ExtResource("9_8s4c3")
+
+[node name="InfoLabel" type="Label" parent="MarginContainer/HSplitContainer/VSplitContainer2/SubViewportContainer/SubViewport/InfoIcon" unique_id=273954242]
+layout_mode = 0
+offset_right = 40.0
+offset_bottom = 23.0
+
 [node name="PanelContainer2" type="PanelContainer" parent="MarginContainer/HSplitContainer/VSplitContainer2" unique_id=329733843]
 custom_minimum_size = Vector2(0, 300)
 layout_mode = 2
 size_flags_vertical = 3
 
-[node name="TabContainer" type="TabContainer" parent="MarginContainer/HSplitContainer/VSplitContainer2/PanelContainer2" unique_id=181740798]
+[node name="MarginContainer" type="MarginContainer" parent="MarginContainer/HSplitContainer/VSplitContainer2/PanelContainer2" unique_id=1460541116]
 layout_mode = 2
-current_tab = 0
+theme_override_constants/margin_left = 8
+theme_override_constants/margin_top = 8
+theme_override_constants/margin_right = 8
+theme_override_constants/margin_bottom = 8
 
-[node name="Commissioning" type="ScrollContainer" parent="MarginContainer/HSplitContainer/VSplitContainer2/PanelContainer2/TabContainer" unique_id=1366417343]
+[node name="VBoxContainer" type="VBoxContainer" parent="MarginContainer/HSplitContainer/VSplitContainer2/PanelContainer2/MarginContainer" unique_id=687128152]
 layout_mode = 2
-metadata/_tab_index = 0
 
-[node name="Tree" type="Tree" parent="MarginContainer/HSplitContainer/VSplitContainer2/PanelContainer2/TabContainer/Commissioning" unique_id=35948733 node_paths=PackedStringArray("memory")]
+[node name="ControlStrip" type="HBoxContainer" parent="MarginContainer/HSplitContainer/VSplitContainer2/PanelContainer2/MarginContainer/VBoxContainer" unique_id=872299787]
+layout_mode = 2
+
+[node name="ModeSwitch" type="HBoxContainer" parent="MarginContainer/HSplitContainer/VSplitContainer2/PanelContainer2/MarginContainer/VBoxContainer/ControlStrip" unique_id=1076582926]
+layout_mode = 2
+
+[node name="PLC Control" type="CheckButton" parent="MarginContainer/HSplitContainer/VSplitContainer2/PanelContainer2/MarginContainer/VBoxContainer/ControlStrip/ModeSwitch" unique_id=1720970236]
+layout_mode = 2
+
+[node name="Label" type="Label" parent="MarginContainer/HSplitContainer/VSplitContainer2/PanelContainer2/MarginContainer/VBoxContainer/ControlStrip/ModeSwitch" unique_id=774838914]
+layout_mode = 2
+text = "Enable PLC control"
+
+[node name="StatusLamps" type="HBoxContainer" parent="MarginContainer/HSplitContainer/VSplitContainer2/PanelContainer2/MarginContainer/VBoxContainer/ControlStrip" unique_id=1186087341]
+layout_mode = 2
+
+[node name="HSeparator" type="HSeparator" parent="MarginContainer/HSplitContainer/VSplitContainer2/PanelContainer2/MarginContainer/VBoxContainer" unique_id=789862584]
+layout_mode = 2
+theme_override_styles/separator = SubResource("StyleBoxLine_5invh")
+
+[node name="VBoxContainer" type="VBoxContainer" parent="MarginContainer/HSplitContainer/VSplitContainer2/PanelContainer2/MarginContainer/VBoxContainer" unique_id=267212367]
+layout_mode = 2
+size_flags_vertical = 3
+theme_override_constants/separation = 0
+script = ExtResource("10_3slyh")
+
+[node name="HBoxContainer" type="HBoxContainer" parent="MarginContainer/HSplitContainer/VSplitContainer2/PanelContainer2/MarginContainer/VBoxContainer/VBoxContainer" unique_id=1475517934]
+layout_mode = 2
+theme_override_constants/separation = 2
+
+[node name="InterfaceButton" type="Button" parent="MarginContainer/HSplitContainer/VSplitContainer2/PanelContainer2/MarginContainer/VBoxContainer/VBoxContainer/HBoxContainer" unique_id=7617577]
+layout_mode = 2
+toggle_mode = true
+text = "Operation"
+
+[node name="PLCButton" type="Button" parent="MarginContainer/HSplitContainer/VSplitContainer2/PanelContainer2/MarginContainer/VBoxContainer/VBoxContainer/HBoxContainer" unique_id=1391104727]
+layout_mode = 2
+toggle_mode = true
+text = "PLC"
+
+[node name="Control" type="Control" parent="MarginContainer/HSplitContainer/VSplitContainer2/PanelContainer2/MarginContainer/VBoxContainer/VBoxContainer/HBoxContainer" unique_id=782984204]
 layout_mode = 2
 size_flags_horizontal = 3
-size_flags_vertical = 3
-hide_root = true
-script = ExtResource("3_5crlr")
-memory = NodePath("../../../../../../../SimulationManager/Automation/SimMemory")
 
-[node name="Tuning" type="ScrollContainer" parent="MarginContainer/HSplitContainer/VSplitContainer2/PanelContainer2/TabContainer" unique_id=663027542]
+[node name="DriveButton" type="Button" parent="MarginContainer/HSplitContainer/VSplitContainer2/PanelContainer2/MarginContainer/VBoxContainer/VBoxContainer/HBoxContainer" unique_id=762257507]
 visible = false
 layout_mode = 2
-metadata/_tab_index = 1
+toggle_mode = true
+text = "Drive"
 
-[node name="Tree" type="Tree" parent="MarginContainer/HSplitContainer/VSplitContainer2/PanelContainer2/TabContainer/Tuning" unique_id=1993826239]
+[node name="MotorButton" type="Button" parent="MarginContainer/HSplitContainer/VSplitContainer2/PanelContainer2/MarginContainer/VBoxContainer/VBoxContainer/HBoxContainer" unique_id=2131757352]
+visible = false
+layout_mode = 2
+toggle_mode = true
+text = "Motor"
+
+[node name="LoadButton" type="Button" parent="MarginContainer/HSplitContainer/VSplitContainer2/PanelContainer2/MarginContainer/VBoxContainer/VBoxContainer/HBoxContainer" unique_id=363943790]
+visible = false
+layout_mode = 2
+toggle_mode = true
+text = "Load"
+
+[node name="SimulationButton" type="Button" parent="MarginContainer/HSplitContainer/VSplitContainer2/PanelContainer2/MarginContainer/VBoxContainer/VBoxContainer/HBoxContainer" unique_id=1563036150]
+layout_mode = 2
+toggle_mode = true
+text = "Simulation"
+
+[node name="TabContainer" type="TabContainer" parent="MarginContainer/HSplitContainer/VSplitContainer2/PanelContainer2/MarginContainer/VBoxContainer/VBoxContainer" unique_id=755813510]
+layout_mode = 2
+size_flags_vertical = 3
+current_tab = 3
+tabs_visible = false
+
+[node name="Interface" type="MarginContainer" parent="MarginContainer/HSplitContainer/VSplitContainer2/PanelContainer2/MarginContainer/VBoxContainer/VBoxContainer/TabContainer" unique_id=868109191]
+visible = false
+layout_mode = 2
+theme_override_constants/margin_left = 8
+theme_override_constants/margin_top = 8
+theme_override_constants/margin_right = 8
+theme_override_constants/margin_bottom = 8
+metadata/_tab_index = 0
+
+[node name="ScrollContainer" type="ScrollContainer" parent="MarginContainer/HSplitContainer/VSplitContainer2/PanelContainer2/MarginContainer/VBoxContainer/VBoxContainer/TabContainer/Interface" unique_id=857131180]
+layout_mode = 2
+
+[node name="InterfaceParams" type="VBoxContainer" parent="MarginContainer/HSplitContainer/VSplitContainer2/PanelContainer2/MarginContainer/VBoxContainer/VBoxContainer/TabContainer/Interface/ScrollContainer" unique_id=1074128250]
+unique_name_in_owner = true
 layout_mode = 2
 size_flags_horizontal = 3
 size_flags_vertical = 3
+
+[node name="SpdRef" parent="MarginContainer/HSplitContainer/VSplitContainer2/PanelContainer2/MarginContainer/VBoxContainer/VBoxContainer/TabContainer/Interface/ScrollContainer/InterfaceParams" unique_id=329968586 instance=ExtResource("11_xtmsi")]
+layout_mode = 2
+label_text = "Speed reference"
+suffix = "rpm"
+
+[node name="AddTrq" parent="MarginContainer/HSplitContainer/VSplitContainer2/PanelContainer2/MarginContainer/VBoxContainer/VBoxContainer/TabContainer/Interface/ScrollContainer/InterfaceParams" unique_id=76243077 instance=ExtResource("11_xtmsi")]
+layout_mode = 2
+label_text = "Additional Torque"
+suffix = "Nm"
+
+[node name="SPCPosLim" parent="MarginContainer/HSplitContainer/VSplitContainer2/PanelContainer2/MarginContainer/VBoxContainer/VBoxContainer/TabContainer/Interface/ScrollContainer/InterfaceParams" unique_id=382167252 instance=ExtResource("11_xtmsi")]
+layout_mode = 2
+label_text = "Speed controller upper limit"
+suffix = "Nm"
+
+[node name="SPCNegLim" parent="MarginContainer/HSplitContainer/VSplitContainer2/PanelContainer2/MarginContainer/VBoxContainer/VBoxContainer/TabContainer/Interface/ScrollContainer/InterfaceParams" unique_id=1430168712 instance=ExtResource("11_xtmsi")]
+layout_mode = 2
+label_text = "Speed controller lower limit"
+suffix = "Nm"
+
+[node name="PLC" type="MarginContainer" parent="MarginContainer/HSplitContainer/VSplitContainer2/PanelContainer2/MarginContainer/VBoxContainer/VBoxContainer/TabContainer" unique_id=712585165]
+visible = false
+layout_mode = 2
+theme_override_constants/margin_left = 8
+theme_override_constants/margin_top = 8
+theme_override_constants/margin_right = 8
+theme_override_constants/margin_bottom = 8
+metadata/_tab_index = 1
+
+[node name="ScrollContainer" type="ScrollContainer" parent="MarginContainer/HSplitContainer/VSplitContainer2/PanelContainer2/MarginContainer/VBoxContainer/VBoxContainer/TabContainer/PLC" unique_id=1787207938]
+layout_mode = 2
+
+[node name="VBoxContainer" type="VBoxContainer" parent="MarginContainer/HSplitContainer/VSplitContainer2/PanelContainer2/MarginContainer/VBoxContainer/VBoxContainer/TabContainer/PLC/ScrollContainer" unique_id=1653173405]
+layout_mode = 2
+
+[node name="HBoxContainer" type="HBoxContainer" parent="MarginContainer/HSplitContainer/VSplitContainer2/PanelContainer2/MarginContainer/VBoxContainer/VBoxContainer/TabContainer/PLC/ScrollContainer/VBoxContainer" unique_id=401340042]
+layout_mode = 2
+
+[node name="Label" type="Label" parent="MarginContainer/HSplitContainer/VSplitContainer2/PanelContainer2/MarginContainer/VBoxContainer/VBoxContainer/TabContainer/PLC/ScrollContainer/VBoxContainer/HBoxContainer" unique_id=1625905654]
+layout_mode = 2
+text = "PLC tab"
+
+[node name="Drive" type="MarginContainer" parent="MarginContainer/HSplitContainer/VSplitContainer2/PanelContainer2/MarginContainer/VBoxContainer/VBoxContainer/TabContainer" unique_id=1268523385]
+visible = false
+layout_mode = 2
+theme_override_constants/margin_left = 8
+theme_override_constants/margin_top = 8
+theme_override_constants/margin_right = 8
+theme_override_constants/margin_bottom = 8
+metadata/_tab_index = 2
+
+[node name="ScrollContainer" type="ScrollContainer" parent="MarginContainer/HSplitContainer/VSplitContainer2/PanelContainer2/MarginContainer/VBoxContainer/VBoxContainer/TabContainer/Drive" unique_id=142382709]
+layout_mode = 2
+
+[node name="VBoxContainer" type="VBoxContainer" parent="MarginContainer/HSplitContainer/VSplitContainer2/PanelContainer2/MarginContainer/VBoxContainer/VBoxContainer/TabContainer/Drive/ScrollContainer" unique_id=1738797697]
+layout_mode = 2
+size_flags_horizontal = 3
+size_flags_vertical = 3
+
+[node name="SpeedKp" parent="MarginContainer/HSplitContainer/VSplitContainer2/PanelContainer2/MarginContainer/VBoxContainer/VBoxContainer/TabContainer/Drive/ScrollContainer/VBoxContainer" unique_id=2080458645 instance=ExtResource("11_xtmsi")]
+layout_mode = 2
+label_text = "Speed Kp"
+suffix = "N·m/rpm"
+
+[node name="SpeedKi" parent="MarginContainer/HSplitContainer/VSplitContainer2/PanelContainer2/MarginContainer/VBoxContainer/VBoxContainer/TabContainer/Drive/ScrollContainer/VBoxContainer" unique_id=1442506324 instance=ExtResource("11_xtmsi")]
+layout_mode = 2
+label_text = "Speed Ki"
+suffix = "N·m/(rpm·s)"
+
+[node name="SpeedRamp" parent="MarginContainer/HSplitContainer/VSplitContainer2/PanelContainer2/MarginContainer/VBoxContainer/VBoxContainer/TabContainer/Drive/ScrollContainer/VBoxContainer" unique_id=412626 instance=ExtResource("11_xtmsi")]
+layout_mode = 2
+label_text = "Speed ramp"
+suffix = "rpm/s"
+
+[node name="MaxCurrent" parent="MarginContainer/HSplitContainer/VSplitContainer2/PanelContainer2/MarginContainer/VBoxContainer/VBoxContainer/TabContainer/Drive/ScrollContainer/VBoxContainer" unique_id=1115741442 instance=ExtResource("11_xtmsi")]
+layout_mode = 2
+label_text = "Maximum current"
+suffix = "A"
+
+[node name="TorqueConstant" parent="MarginContainer/HSplitContainer/VSplitContainer2/PanelContainer2/MarginContainer/VBoxContainer/VBoxContainer/TabContainer/Drive/ScrollContainer/VBoxContainer" unique_id=1776795395 instance=ExtResource("11_xtmsi")]
+layout_mode = 2
+label_text = "Torque constant"
+editable = false
+suffix = "N·m/A"
+
+[node name="Motor" type="MarginContainer" parent="MarginContainer/HSplitContainer/VSplitContainer2/PanelContainer2/MarginContainer/VBoxContainer/VBoxContainer/TabContainer" unique_id=61708238]
+layout_mode = 2
+theme_override_constants/margin_left = 8
+theme_override_constants/margin_top = 8
+theme_override_constants/margin_right = 8
+theme_override_constants/margin_bottom = 8
+metadata/_tab_index = 3
+
+[node name="ScrollContainer" type="ScrollContainer" parent="MarginContainer/HSplitContainer/VSplitContainer2/PanelContainer2/MarginContainer/VBoxContainer/VBoxContainer/TabContainer/Motor" unique_id=1232826794]
+layout_mode = 2
+
+[node name="VBoxContainer" type="VBoxContainer" parent="MarginContainer/HSplitContainer/VSplitContainer2/PanelContainer2/MarginContainer/VBoxContainer/VBoxContainer/TabContainer/Motor/ScrollContainer" unique_id=1261640910]
+layout_mode = 2
+size_flags_horizontal = 3
+size_flags_vertical = 3
+
+[node name="RatedTorque" parent="MarginContainer/HSplitContainer/VSplitContainer2/PanelContainer2/MarginContainer/VBoxContainer/VBoxContainer/TabContainer/Motor/ScrollContainer/VBoxContainer" unique_id=1300270599 instance=ExtResource("11_xtmsi")]
+layout_mode = 2
+label_text = "Rated torque"
+suffix = "Nm"
+
+[node name="PolePairs" parent="MarginContainer/HSplitContainer/VSplitContainer2/PanelContainer2/MarginContainer/VBoxContainer/VBoxContainer/TabContainer/Motor/ScrollContainer/VBoxContainer" unique_id=850547144 instance=ExtResource("11_xtmsi")]
+layout_mode = 2
+label_text = "Pole pairs"
+
+[node name="MagInductance" parent="MarginContainer/HSplitContainer/VSplitContainer2/PanelContainer2/MarginContainer/VBoxContainer/VBoxContainer/TabContainer/Motor/ScrollContainer/VBoxContainer" unique_id=90529260 instance=ExtResource("11_xtmsi")]
+layout_mode = 2
+label_text = "Magnetising inductance"
+suffix = "H"
+
+[node name="MagCurrent" parent="MarginContainer/HSplitContainer/VSplitContainer2/PanelContainer2/MarginContainer/VBoxContainer/VBoxContainer/TabContainer/Motor/ScrollContainer/VBoxContainer" unique_id=1123760167 instance=ExtResource("11_xtmsi")]
+layout_mode = 2
+label_text = "Magnetising current"
+suffix = "A"
+
+[node name="Inertia" parent="MarginContainer/HSplitContainer/VSplitContainer2/PanelContainer2/MarginContainer/VBoxContainer/VBoxContainer/TabContainer/Motor/ScrollContainer/VBoxContainer" unique_id=7957477 instance=ExtResource("11_xtmsi")]
+layout_mode = 2
+label_text = "Motor inertia"
+suffix = "kg·m²"
+
+[node name="Friction" parent="MarginContainer/HSplitContainer/VSplitContainer2/PanelContainer2/MarginContainer/VBoxContainer/VBoxContainer/TabContainer/Motor/ScrollContainer/VBoxContainer" unique_id=1326501919 instance=ExtResource("11_xtmsi")]
+layout_mode = 2
+label_text = "Motor friction"
+suffix = "N·m·s/rad"
+
+[node name="Load" type="MarginContainer" parent="MarginContainer/HSplitContainer/VSplitContainer2/PanelContainer2/MarginContainer/VBoxContainer/VBoxContainer/TabContainer" unique_id=1203283755]
+visible = false
+layout_mode = 2
+theme_override_constants/margin_left = 8
+theme_override_constants/margin_top = 8
+theme_override_constants/margin_right = 8
+theme_override_constants/margin_bottom = 8
+metadata/_tab_index = 4
+
+[node name="ScrollContainer" type="ScrollContainer" parent="MarginContainer/HSplitContainer/VSplitContainer2/PanelContainer2/MarginContainer/VBoxContainer/VBoxContainer/TabContainer/Load" unique_id=246886261]
+layout_mode = 2
+
+[node name="VBoxContainer" type="VBoxContainer" parent="MarginContainer/HSplitContainer/VSplitContainer2/PanelContainer2/MarginContainer/VBoxContainer/VBoxContainer/TabContainer/Load/ScrollContainer" unique_id=2046344517]
+layout_mode = 2
+size_flags_horizontal = 3
+size_flags_vertical = 3
+
+[node name="GearRatio" parent="MarginContainer/HSplitContainer/VSplitContainer2/PanelContainer2/MarginContainer/VBoxContainer/VBoxContainer/TabContainer/Load/ScrollContainer/VBoxContainer" unique_id=66708976 instance=ExtResource("11_xtmsi")]
+layout_mode = 2
+label_text = "Gearbox ratio"
+suffix = ": 1"
+
+[node name="Inertia" parent="MarginContainer/HSplitContainer/VSplitContainer2/PanelContainer2/MarginContainer/VBoxContainer/VBoxContainer/TabContainer/Load/ScrollContainer/VBoxContainer" unique_id=788602395 instance=ExtResource("11_xtmsi")]
+layout_mode = 2
+label_text = "Load inertia"
+suffix = "kg·m²"
+
+[node name="Friction" parent="MarginContainer/HSplitContainer/VSplitContainer2/PanelContainer2/MarginContainer/VBoxContainer/VBoxContainer/TabContainer/Load/ScrollContainer/VBoxContainer" unique_id=1374608593 instance=ExtResource("11_xtmsi")]
+layout_mode = 2
+label_text = "Load friction"
+suffix = "N·m·s/rad"
+
+[node name="Simulation" type="MarginContainer" parent="MarginContainer/HSplitContainer/VSplitContainer2/PanelContainer2/MarginContainer/VBoxContainer/VBoxContainer/TabContainer" unique_id=1993651489]
+visible = false
+layout_mode = 2
+theme_override_constants/margin_left = 8
+theme_override_constants/margin_top = 8
+theme_override_constants/margin_right = 8
+theme_override_constants/margin_bottom = 8
+metadata/_tab_index = 5
+
+[node name="ScrollContainer" type="ScrollContainer" parent="MarginContainer/HSplitContainer/VSplitContainer2/PanelContainer2/MarginContainer/VBoxContainer/VBoxContainer/TabContainer/Simulation" unique_id=1568814069]
+layout_mode = 2
+
+[node name="VBoxContainer" type="VBoxContainer" parent="MarginContainer/HSplitContainer/VSplitContainer2/PanelContainer2/MarginContainer/VBoxContainer/VBoxContainer/TabContainer/Simulation/ScrollContainer" unique_id=2114855275]
+layout_mode = 2
+size_flags_horizontal = 3
+size_flags_vertical = 3
+
+[node name="TimeScaleSpinBox" parent="MarginContainer/HSplitContainer/VSplitContainer2/PanelContainer2/MarginContainer/VBoxContainer/VBoxContainer/TabContainer/Simulation/ScrollContainer/VBoxContainer" unique_id=222967684 instance=ExtResource("11_xtmsi")]
+layout_mode = 2
+label_text = "Time scale"
+suffix = "×"
+
+[node name="PhysicsRateSpinBox" parent="MarginContainer/HSplitContainer/VSplitContainer2/PanelContainer2/MarginContainer/VBoxContainer/VBoxContainer/TabContainer/Simulation/ScrollContainer/VBoxContainer" unique_id=226729043 instance=ExtResource("11_xtmsi")]
+layout_mode = 2
+label_text = "Physics rate"
+suffix = "fps"
+
+[node name="HBoxContainer2" type="HBoxContainer" parent="MarginContainer/HSplitContainer/VSplitContainer2/PanelContainer2/MarginContainer/VBoxContainer" unique_id=808368607]
+visible = false
+layout_mode = 2
+
+[node name="RunButton" type="Button" parent="MarginContainer/HSplitContainer/VSplitContainer2/PanelContainer2/MarginContainer/VBoxContainer/HBoxContainer2" unique_id=58205120]
+layout_mode = 2
+text = "Local"
+
+[node name="StepButton" type="Button" parent="MarginContainer/HSplitContainer/VSplitContainer2/PanelContainer2/MarginContainer/VBoxContainer/HBoxContainer2" unique_id=2089004972]
+layout_mode = 2
+text = "Step
+"
+
+[node name="ResetButton" type="Button" parent="MarginContainer/HSplitContainer/VSplitContainer2/PanelContainer2/MarginContainer/VBoxContainer/HBoxContainer2" unique_id=1881850039]
+layout_mode = 2
+text = "Reset"
 
 [node name="SimulationManager" type="Node" parent="." unique_id=597795439 node_paths=PackedStringArray("plc", "memory", "drive", "motor", "gearbox", "load", "plot", "plot_pause_button", "signal_list", "diagram", "visuals")]
 script = ExtResource("2_x4av3")

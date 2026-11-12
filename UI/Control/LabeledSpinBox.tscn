@@ -1,0 +1,17 @@
+[gd_scene format=3 uid="uid://c5mui2b47os1j"]
+
+[ext_resource type="Script" uid="uid://ctotw1ee28qen" path="res://UI/Control/LabeledSpinBox.gd" id="1_41nd6"]
+
+[node name="LabeledSpinBox" type="HBoxContainer" unique_id=329968586]
+script = ExtResource("1_41nd6")
+
+[node name="Label" type="Label" parent="." unique_id=932703059]
+custom_minimum_size = Vector2(200, 0)
+layout_mode = 2
+size_flags_horizontal = 3
+
+[node name="SpinBox" type="SpinBox" parent="." unique_id=1700645416]
+custom_minimum_size = Vector2(160, 0)
+layout_mode = 2
+allow_greater = true
+allow_lesser = true

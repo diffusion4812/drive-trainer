@@ -6,6 +6,10 @@ class_name ModelViewer
 @export_range(-89.0, 0.0) var min_pitch_deg: float = -89.0
 @export_range(0.0, 89.0) var max_pitch_deg: float = 89.0
 
+@export_group("Pan")
+## Maximum pan distance from the model centre, as a multiple of the model radius.
+@export var max_pan_factor: float = 2.0
+
 @export_group("Zoom")
 @export var zoom_step: float = 0.1
 @export var min_distance_factor: float = 0.2
@@ -25,9 +29,11 @@ class_name ModelViewer
 var _yaw: float = 0.0
 var _pitch: float = 0.0
 var _distance: float = 5.0
+var _pan: Vector3 = Vector3.ZERO
 var _target_yaw: float = 0.0
 var _target_pitch: float = 0.0
 var _target_distance: float = 5.0
+var _target_pan: Vector3 = Vector3.ZERO
 
 var _fit_distance: float = 5.0
 var _min_distance: float = 0.5
@@ -35,6 +41,7 @@ var _max_distance: float = 50.0
 var _radius: float = 1.0
 
 var _dragging: bool = false
+var _panning: bool = false
 
 
 func _ready() -> void:
@@ -83,6 +90,7 @@ func _center_and_frame(model: Node3D) -> void:
 	_yaw = _target_yaw
 	_pitch = _target_pitch
 	_distance = _target_distance
+	_pan = _target_pan
 	_apply_transform()
 
 
@@ -112,6 +120,7 @@ func reset_view() -> void:
 	_target_yaw = 0.0
 	_target_pitch = deg_to_rad(initial_pitch_deg)
 	_target_distance = _fit_distance
+	_target_pan = Vector3.ZERO
 
 
 # ---------------------------------------------------------------------------
@@ -125,19 +134,24 @@ func _unhandled_input(event: InputEvent) -> void:
 				_dragging = mb.pressed
 				if mb.pressed and mb.double_click:
 					reset_view()
+			MOUSE_BUTTON_RIGHT:
+				_panning = mb.pressed
 			MOUSE_BUTTON_WHEEL_UP:
 				_zoom(1.0 - zoom_step)
 			MOUSE_BUTTON_WHEEL_DOWN:
 				_zoom(1.0 + zoom_step)
 
-	elif event is InputEventMouseMotion and _dragging:
+	elif event is InputEventMouseMotion:
 		var mm := event as InputEventMouseMotion
-		_target_yaw -= mm.relative.x * rotate_speed
-		_target_pitch = clamp(
-			_target_pitch - mm.relative.y * rotate_speed,
-			deg_to_rad(min_pitch_deg),
-			deg_to_rad(max_pitch_deg)
-		)
+		if _dragging:
+			_target_yaw -= mm.relative.x * rotate_speed
+			_target_pitch = clamp(
+				_target_pitch - mm.relative.y * rotate_speed,
+				deg_to_rad(min_pitch_deg),
+				deg_to_rad(max_pitch_deg)
+			)
+		if _panning:
+			_pan_camera(mm.relative)
 
 	elif event is InputEventMagnifyGesture:
 		_zoom(1.0 / (event as InputEventMagnifyGesture).factor)
@@ -145,6 +159,21 @@ func _unhandled_input(event: InputEvent) -> void:
 
 func _zoom(factor: float) -> void:
 	_target_distance = clamp(_target_distance * factor, _min_distance, _max_distance)
+
+
+## Move the orbit pivot parallel to the screen plane.
+func _pan_camera(relative: Vector2) -> void:
+	var viewport_size := get_viewport().get_visible_rect().size
+	# Camera3D.fov is vertical by default, horizontal when keep_aspect is KEEP_WIDTH
+	var screen_extent := viewport_size.x if camera.keep_aspect == Camera3D.KEEP_WIDTH else viewport_size.y
+	var world_per_pixel := 2.0 * _target_distance * tan(deg_to_rad(camera.fov) * 0.5) / screen_extent
+
+	# Camera axes derived from the target orientation (same Euler order as pivot.rotation)
+	var cam_basis := Basis.from_euler(Vector3(_target_pitch, _target_yaw, 0.0))
+
+	# Drag right -> scene follows the cursor right -> pivot moves left
+	_target_pan += (-cam_basis.x * relative.x + cam_basis.y * relative.y) * world_per_pixel
+	_target_pan = _target_pan.limit_length(_radius * max_pan_factor)
 
 
 # ---------------------------------------------------------------------------
@@ -155,9 +184,11 @@ func _process(delta: float) -> void:
 	_yaw = lerp_angle(_yaw, _target_yaw, t)
 	_pitch = lerp(_pitch, _target_pitch, t)
 	_distance = lerp(_distance, _target_distance, t)
+	_pan = _pan.lerp(_target_pan, t)
 	_apply_transform()
 
 
 func _apply_transform() -> void:
+	pivot.position = _pan
 	pivot.rotation = Vector3(_pitch, _yaw, 0.0)
 	camera.position = Vector3(0.0, 0.0, _distance)

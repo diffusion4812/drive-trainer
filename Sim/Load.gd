@@ -12,12 +12,12 @@ var static_load     : float = 0.0 # Constant torque (e.g., gravity/lifting)
 ## If the load has high inertia, this value should be added 
 ## to the motor's total system inertia.
 func get_torque(omega_load: float) -> float:
-    # T_load = T_static + (B * omega)
-    # For fans/pumps, you might use: B * pow(omega, 2)
-    torque_reaction = static_load + (friction * omega_load)
-    return torque_reaction
+	# T_load = T_static + (B * omega)
+	# For fans/pumps, you might use: B * pow(omega, 2)
+	torque_reaction = static_load + (friction * omega_load)
+	return torque_reaction
 
 ## Use this if the Load and Motor are rigidly coupled to 
 ## calculate a combined acceleration in a physics controller.
 func get_total_inertia() -> float:
-    return inertia
+	return inertia

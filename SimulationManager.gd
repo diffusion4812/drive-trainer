@@ -70,29 +70,33 @@ func _physics_process(dt: float) -> void:
 	motor.step(drive.iq_output, dt)
 
 func _process(_dt):
+	drive.speed_ref_rpm = %InterfaceParams/SpdRef.value
+	drive.torque_ref_nm = %InterfaceParams/AddTrq.value
+	drive.spc_trqlim_p = %InterfaceParams/SPCPosLim.value
+	drive.spc_trqlim_n = %InterfaceParams/SPCNegLim.value
 	# Speed referencing
-	if memory.get_value("OverwriteSpdRef", false):
-		drive.speed_ref_rpm = memory.get_value("SpdRef", 0.0)
-	else:
-		drive.speed_ref_rpm = plc.ramp.Y
+	#if memory.get_value("OverwriteSpdRef", false):
+	#	drive.speed_ref_rpm = memory.get_value("SpdRef", 0.0)
+	#else:
+	#	drive.speed_ref_rpm = plc.ramp.Y
 	# Additional torque reference
-	if memory.get_value("OverwriteAddTrq", false):
-		drive.torque_ref_nm = memory.get_value("AddTrq", 0.0)
-	else:
-		drive.torque_ref_nm = plc.inertia_comp
+	#if memory.get_value("OverwriteAddTrq", false):
+	#	drive.torque_ref_nm = memory.get_value("AddTrq", 0.0)
+	#else:
+	#	drive.torque_ref_nm = plc.inertia_comp
 
 	# Speed controller torque limits
-	if memory.get_value("OverwriteSPCTrqLims", false):
-		drive.spc_trqlim_p = memory.get_value("SPCTrqLimPos", 0.0)
-		drive.spc_trqlim_n = memory.get_value("SPCTrqLimNeg", 0.0)
-	else:
-		if memory.get_value("SPCTrqLims=FricTrq", false):
-			drive.spc_trqlim_p = plc.current_fric
-			drive.spc_trqlim_n = -plc.current_fric
-		else:
-			drive.spc_trqlim_p = plc.torque_ctrl.ref_trq_drv_max
-			drive.spc_trqlim_n = plc.torque_ctrl.ref_trq_drv_min
-			
+	#if memory.get_value("OverwriteSPCTrqLims", false):
+	#	drive.spc_trqlim_p = memory.get_value("SPCTrqLimPos", 0.0)
+	#	drive.spc_trqlim_n = memory.get_value("SPCTrqLimNeg", 0.0)
+	#else:
+	#	if memory.get_value("SPCTrqLims=FricTrq", false):
+	#		drive.spc_trqlim_p = plc.current_fric
+	#		drive.spc_trqlim_n = -plc.current_fric
+	#	else:
+	#		drive.spc_trqlim_p = plc.torque_ctrl.ref_trq_drv_max
+	#		drive.spc_trqlim_n = plc.torque_ctrl.ref_trq_drv_min
+	#		
 	if not plot_paused:
 		_push_plot_data()
 	
