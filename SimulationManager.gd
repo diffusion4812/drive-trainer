@@ -8,14 +8,16 @@ extends Node
 @export var motor: Motor
 @export var gearbox: Gearbox
 @export var load: Load
+@export var brake: Brake
+@export var brake_slider: VSlider
 
 @export var plot: LivePlot
 @export var plot_pause_button: Button
 var plot_paused := false
 @export var signal_list: LivePlotSignalList
 
-@export var diagram: Control   # the DriveControlView node with drive_diagram.gd
-@export var visuals: Control
+@export var diagram: Control
+@export var visuals: Node3D
 
 # Unit factors, see "Units to verify" below
 const TRQ_TO_NM := 1.0          # manager-internal torque unit -> Nm (motor, load, limits)
@@ -33,6 +35,10 @@ func _ready():
 	plot.add_signal("Actual Torque", Color.GREEN)
 	plot.add_signal("SPC Positive Limit", Color.YELLOW)
 	plot.add_signal("SPC Negative Limit", Color.DARK_ORANGE)
+	plot.add_signal("Brake Torque", Color.ORANGE)
+	if brake_slider != null:
+		brake_slider.value_changed.connect(_on_brake_slider_changed)
+		_on_brake_slider_changed(brake_slider.value)
 	if plot_pause_button != null:
 		plot_pause_button.toggle_mode = true
 		plot_pause_button.toggled.connect(set_plot_paused)
@@ -63,7 +69,7 @@ func _physics_process(dt: float) -> void:
 	motor.set_load_torque(t_reflected)
 	motor.step(drive.iq_output, dt)
 
-func _process(dt):
+func _process(_dt):
 	# Speed referencing
 	if memory.get_value("OverwriteSpdRef", false):
 		drive.speed_ref_rpm = memory.get_value("SpdRef", 0.0)
@@ -105,6 +111,8 @@ func _push_plot_data() -> void:
 	plot.push_data("SPC Positive Limit", drive.spc_trqlim_p)
 	plot.push_data("SPC Negative Limit", drive.spc_trqlim_n)
 
+func _on_brake_slider_changed(value: float) -> void:
+	brake.level = value / 100.0
 
 func _update_diagram() -> void:
 	if diagram == null:

@@ -2,7 +2,6 @@
 
 [ext_resource type="Script" uid="uid://d8xda6ygh22h" path="res://LivePlot.gd" id="2_rpqi1"]
 [ext_resource type="Script" uid="uid://c53ato7k46ptd" path="res://SimulationManager.gd" id="2_x4av3"]
-[ext_resource type="PackedScene" uid="uid://cbkp34loyhosc" path="res://UI/Visuals.tscn" id="3_4mcbk"]
 [ext_resource type="Script" uid="uid://6kw6l3efl4lb" path="res://ControlTabTree.gd" id="3_5crlr"]
 [ext_resource type="PackedScene" uid="uid://b64qxyn3jkkkw" path="res://UI/DriveInternals/DriveInternals.tscn" id="3_nm5af"]
 [ext_resource type="Script" uid="uid://dpu35bio27g2h" path="res://UI/drive.gd" id="3_x0cd2"]
@@ -11,10 +10,23 @@
 [ext_resource type="Script" uid="uid://ec5qeophhnjg" path="res://Sim/Drive.gd" id="4_rf2cd"]
 [ext_resource type="Script" uid="uid://ortpcjjdcd70" path="res://Sim/Motor.gd" id="4_uxrcv"]
 [ext_resource type="Script" uid="uid://dooh265xa24pc" path="res://SimMemory.gd" id="5_5crlr"]
+[ext_resource type="Script" uid="uid://b6mdcx4jkq7de" path="res://UI/Motor/orbit_controller.gd" id="6_8s4c3"]
+[ext_resource type="PackedScene" uid="uid://b2lqqxu4w4754" path="res://UI/Motor/MotorGearboxLoad.glb" id="6_nm5af"]
+[ext_resource type="Script" uid="uid://ccjwj6ammno7m" path="res://UI/Motor/motor_gearbox_load.gd" id="7_x0cd2"]
 [ext_resource type="Script" uid="uid://cel1oq7vgusmi" path="res://Automation/Automation.gd" id="7_yvb8b"]
 [ext_resource type="Script" uid="uid://cxsc5tgdtrj0i" path="res://Sim/Load.gd" id="10_8xkvn"]
 [ext_resource type="Script" uid="uid://dgdyqrnjhdt66" path="res://Sim/Gearbox.gd" id="10_p5x2j"]
 [ext_resource type="PackedScene" uid="uid://cxw6oji7kfosk" path="res://UI/SettingsWindow.tscn" id="17_x0cd2"]
+
+[sub_resource type="Environment" id="Environment_x0cd2"]
+background_mode = 1
+background_color = Color(0.07058824, 0.078431375, 0.09803922, 1)
+ambient_light_source = 2
+ambient_light_color = Color(1, 1, 1, 1)
+ambient_light_energy = 0.8
+ssao_enabled = true
+ssao_radius = 2.0
+ssao_power = 2.0
 
 [node name="MainScene" type="Control" unique_id=422279125]
 layout_mode = 3
@@ -111,38 +123,42 @@ offset_bottom = 0.0
 [node name="VSplitContainer2" type="VSplitContainer" parent="MarginContainer/HSplitContainer" unique_id=1750749927]
 layout_mode = 2
 size_flags_horizontal = 3
+split_offsets = PackedInt32Array(-69)
+split_offset = -69
 
-[node name="Control" type="Control" parent="MarginContainer/HSplitContainer/VSplitContainer2" unique_id=1185314645]
+[node name="SubViewportContainer" type="SubViewportContainer" parent="MarginContainer/HSplitContainer/VSplitContainer2" unique_id=2095275346]
 layout_mode = 2
 size_flags_vertical = 3
+stretch = true
 
-[node name="MotorVisuals" type="Panel" parent="MarginContainer/HSplitContainer/VSplitContainer2/Control" unique_id=1425020272 node_paths=PackedStringArray("content")]
-clip_contents = true
-layout_mode = 1
-anchors_preset = 15
-anchor_right = 1.0
-anchor_bottom = 1.0
-grow_horizontal = 2
-grow_vertical = 2
-size_flags_vertical = 3
-script = ExtResource("3_x0cd2")
-content = NodePath("HBoxContainer")
-max_zoom = 4.0
-metadata/_tab_index = 1
+[node name="SubViewport" type="SubViewport" parent="MarginContainer/HSplitContainer/VSplitContainer2/SubViewportContainer" unique_id=1511889154]
+handle_input_locally = false
+size = Vector2i(455, 249)
+render_target_update_mode = 4
 
-[node name="HBoxContainer" parent="MarginContainer/HSplitContainer/VSplitContainer2/Control/MotorVisuals" unique_id=1841324159 instance=ExtResource("3_4mcbk")]
-layout_mode = 0
-anchors_preset = 0
-anchor_right = 0.0
-anchor_bottom = 0.0
-offset_right = 0.0
-offset_bottom = 0.0
-grow_horizontal = 1
-grow_vertical = 1
+[node name="ModelViewer" type="Node3D" parent="MarginContainer/HSplitContainer/VSplitContainer2/SubViewportContainer/SubViewport" unique_id=1584064627]
+script = ExtResource("6_8s4c3")
+rotate_speed = 0.01
+min_pitch_deg = -60.0
+max_pitch_deg = 60.0
+max_distance_factor = 3.0
+padding = 1.0
+smoothing = 10.0
 
-[node name="Button" type="Button" parent="MarginContainer/HSplitContainer/VSplitContainer2/Control" unique_id=1445914572]
+[node name="ModelRoot" type="Node3D" parent="MarginContainer/HSplitContainer/VSplitContainer2/SubViewportContainer/SubViewport/ModelViewer" unique_id=793222692]
+
+[node name="Model" parent="MarginContainer/HSplitContainer/VSplitContainer2/SubViewportContainer/SubViewport/ModelViewer/ModelRoot" unique_id=704541539 instance=ExtResource("6_nm5af")]
+script = ExtResource("7_x0cd2")
+
+[node name="Pivot" type="Node3D" parent="MarginContainer/HSplitContainer/VSplitContainer2/SubViewportContainer/SubViewport/ModelViewer" unique_id=25650282]
+
+[node name="Camera3D" type="Camera3D" parent="MarginContainer/HSplitContainer/VSplitContainer2/SubViewportContainer/SubViewport/ModelViewer/Pivot" unique_id=1122485836]
+transform = Transform3D(0.9496989, -0.124873996, 0.28719068, 0, 0.91706014, 0.39874893, -0.3131645, -0.3786914, 0.870931, 30.142286, 42.74516, 90.92079)
+environment = SubResource("Environment_x0cd2")
+size = 12.0
+
+[node name="Button" type="Button" parent="MarginContainer/HSplitContainer/VSplitContainer2/SubViewportContainer/SubViewport" unique_id=1445914572]
 custom_minimum_size = Vector2(40, 40)
-layout_mode = 1
 anchors_preset = 3
 anchor_left = 1.0
 anchor_top = 1.0
@@ -201,7 +217,7 @@ plot = NodePath("../MarginContainer/HSplitContainer/VSplitContainer/PanelContain
 plot_pause_button = NodePath("../MarginContainer/HSplitContainer/VSplitContainer/PanelContainer/Control/LivePlotPauseButton")
 signal_list = NodePath("../MarginContainer/HSplitContainer/VSplitContainer/PanelContainer2/TabContainer/Signals")
 diagram = NodePath("../MarginContainer/HSplitContainer/VSplitContainer/PanelContainer2/TabContainer/DriveVisuals/DriveFrame")
-visuals = NodePath("../MarginContainer/HSplitContainer/VSplitContainer2/Control/MotorVisuals/HBoxContainer")
+visuals = NodePath("../MarginContainer/HSplitContainer/VSplitContainer2/SubViewportContainer/SubViewport/ModelViewer/ModelRoot/Model")
 
 [node name="Automation" type="Node" parent="SimulationManager" unique_id=488244768]
 script = ExtResource("7_yvb8b")
