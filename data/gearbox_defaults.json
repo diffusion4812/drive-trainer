@@ -1,0 +1,8 @@
+{
+  "Config": {
+    "Ratio":   { "$type": "float", "$default": -5.0 },
+    "Efficiency": { "$type": "float", "$default": 0.96 },
+    "Inertia": { "$type": "float", "$default": 0.02 },
+    "Friction": { "$type": "float", "$default": 0.005 }
+  }
+}

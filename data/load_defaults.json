@@ -1,0 +1,6 @@
+{
+  "Config": {
+    "Inertia": { "$type": "float", "$default": 35.0 },
+    "Friction": { "$type": "float", "$default": 0.06 }
+  }
+}

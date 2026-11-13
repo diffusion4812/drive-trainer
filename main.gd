@@ -1,35 +1,20 @@
-extends Node
+extends Control
 
-@onready var plot = $LivePlotPanel
+@onready var reset_button: Button = %ResetSimButton/Button
+@onready var enable_advanced_checkbox: CheckButton = %AdvancedFeaturesCheckbox/CheckButton
 
-var time: float = 0.0
-var motor_rpm: float = 0.0
-var target_rpm: float = 1500.0
+@onready var drive_button: Button = %ControlButtons/DriveButton
+@onready var motor_button: Button = %ControlButtons/MotorButton
+@onready var gearbox_button: Button = %ControlButtons/GearboxButton
+@onready var load_button: Button = %ControlButtons/LoadButton
 
-func _ready():
-    # 1. Setup the signals
-    plot.add_signal("Target RPM", Color.YELLOW)
-    plot.add_signal("Actual RPM", Color.CYAN)
-    plot.add_signal("Current (Amps)", Color.RED)
-    
-    # Optional: Set max data points to show (horizontal zoom)
-    plot.max_points = 200
-
-func _process(delta):
-    time += delta
-    
-    # 2. Simulate some motor logic (Simple P-control logic for demo)
-    var error = target_rpm - motor_rpm
-    motor_rpm += error * delta * 4.0 # Motor lag
-    
-    # Add some "noise" to the current signal
-    var motor_current = (error * 0.1) + randf_range(-0.2, 0.2)
-    
-    # 3. Push data to the plot
-    plot.push_data("Target RPM", target_rpm)
-    plot.push_data("Actual RPM", motor_rpm)
-    plot.push_data("Current (Amps)", motor_current * 100) # Scaled for visibility
-
-# UI Interaction example:
-func _on_toggle_current_view(button_pressed: bool):
-    plot.set_signal_enabled("Current (Amps)", button_pressed)
+# Called when the node enters the scene tree for the first time.
+func _ready() -> void:
+	reset_button.pressed.connect(func() -> void: SimHub.reset_all())
+	enable_advanced_checkbox.toggled.connect(
+		func(v) -> void:
+			drive_button.visible = v
+			motor_button.visible = v
+			gearbox_button.visible = v
+			load_button.visible = v
+	)

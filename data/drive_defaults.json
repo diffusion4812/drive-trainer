@@ -1,0 +1,14 @@
+{
+  "Interface": {
+	"SpdRef": { "$type": "float", "$default": 0.0 },
+	"AddTrq": { "$type": "float", "$default": 0.0 },
+	"SPCTrqLimPos": { "$type": "float", "$default": 50.0 },
+	"SPCTrqLimNeg": { "$type": "float", "$default": -50.0 }
+  },
+  "Config": {
+	"SpeedKp":   { "$type": "float", "$default": 1.44 },
+	"SpeedKi": { "$type": "float", "$default": 7.2 },
+	"SpeedRamp": { "$type": "float", "$default": 200.0 },
+	"MaxCurrent": { "$type": "float", "$default": 50.0 }
+  }
+}

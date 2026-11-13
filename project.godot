@@ -17,6 +17,10 @@ run/low_processor_mode=true
 boot_splash/show_image=false
 config/icon="res://icon.svg"
 
+[autoload]
+
+SimHub="*uid://bweo8111j78rc"
+
 [gui]
 
 theme/default_font_multichannel_signed_distance_field=true

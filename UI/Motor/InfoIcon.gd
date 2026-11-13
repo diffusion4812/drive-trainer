@@ -16,11 +16,6 @@ func _ready() -> void:
 	mouse_filter = Control.MOUSE_FILTER_STOP   # Labels ignore the mouse by default
 
 	# --- Info panel (child label) ---
-	info_panel.text = "Click and drag: Rotate\nMouse wheel: Zoom in/out\nRight-click and drag: Pan"
-	info_panel.mouse_filter = Control.MOUSE_FILTER_IGNORE
-	info_panel.top_level = true        # Position independently of the icon
-	info_panel.modulate.a = 0.0
-	info_panel.visible = false
 
 	# A Label has no background by default, so add one via a StyleBox
 	var style := StyleBoxFlat.new()

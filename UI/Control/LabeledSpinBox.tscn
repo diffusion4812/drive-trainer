@@ -3,6 +3,7 @@
 [ext_resource type="Script" uid="uid://ctotw1ee28qen" path="res://UI/Control/LabeledSpinBox.gd" id="1_41nd6"]
 
 [node name="LabeledSpinBox" type="HBoxContainer" unique_id=329968586]
+custom_minimum_size = Vector2(0, 32)
 script = ExtResource("1_41nd6")
 
 [node name="Label" type="Label" parent="." unique_id=932703059]

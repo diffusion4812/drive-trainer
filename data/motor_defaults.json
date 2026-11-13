@@ -1,0 +1,10 @@
+{
+  "Config": {
+    "RatedTorque": { "$type": "float", "$default": 480 },
+    "PolePairs": { "$type": "int", "$default": 2 },
+    "MagInd": { "$type": "float", "$default": 0.12 },
+    "MagCurr": { "$type": "float", "$default": 8.0 },
+    "Inertia": { "$type": "float", "$default": 0.06 },
+    "Friction": { "$type": "float", "$default": 0.008 }
+  }
+}

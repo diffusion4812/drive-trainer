@@ -1,0 +1,7 @@
+{
+  "Config": {
+    "TimeScale": { "$type": "float", "$default": 1.0 },
+    "PhysicsRate": { "$type": "int", "$default": 240 },
+    "EnableAdvanced": { "$type": "bool", "$default": false }
+  }
+}

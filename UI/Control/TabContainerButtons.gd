@@ -2,11 +2,13 @@ extends VBoxContainer
 
 @onready var tab_container: TabContainer = $TabContainer
 @onready var tab_buttons: Array[Button] = [
-	$HBoxContainer/InterfaceButton,
-	$HBoxContainer/PLCButton,
-	$HBoxContainer/DriveButton,
-	$HBoxContainer/MotorButton,
-	$HBoxContainer/SimulationButton
+	$ControlButtons/InterfaceButton,
+	$ControlButtons/PLCButton,
+	$ControlButtons/DriveButton,
+	$ControlButtons/MotorButton,
+	$ControlButtons/GearboxButton,
+	$ControlButtons/LoadButton,
+	$ControlButtons/SimulationButton
 ]
 
 func _ready() -> void:
