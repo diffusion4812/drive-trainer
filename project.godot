@@ -21,6 +21,10 @@ config/icon="res://icon.svg"
 
 SimHub="*uid://bweo8111j78rc"
 
+[filesystem]
+
+import/blender/enabled=false
+
 [gui]
 
 theme/default_font_multichannel_signed_distance_field=true
