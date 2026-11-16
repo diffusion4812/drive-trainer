@@ -95,7 +95,7 @@ func _process(_delta):
 # --- Drawing ----------------------------------------------------------------
 
 func _draw():
-	draw_rect(Rect2(Vector2.ZERO, size), background_color)
+	#draw_rect(Rect2(Vector2.ZERO, size), background_color)
 	
 	# 1. Identify Active Axes and their bounds
 	var active_axes : Dictionary = {} # int -> AxisBounds

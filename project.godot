@@ -10,16 +10,17 @@ config_version=5
 
 [application]
 
-config/name="Motor Simulator"
+config/name="Drive Trainer"
 run/main_scene="uid://cnplomgaajag"
 config/features=PackedStringArray("4.8", "Forward Plus")
 run/low_processor_mode=true
+run/low_processor_mode_sleep_usec=10000
 boot_splash/show_image=false
-config/icon="res://icon.svg"
+config/icon="uid://ct5wmps555ns4"
 
 [autoload]
 
-SimHub="*uid://bweo8111j78rc"
+SimHub="*uid://ckskhnioimtrv"
 
 [filesystem]
 

@@ -1,6 +1,6 @@
 [gd_scene format=3 uid="uid://c5mui2b47os1j"]
 
-[ext_resource type="Script" uid="uid://ctotw1ee28qen" path="res://UI/Control/LabeledSpinBox.gd" id="1_41nd6"]
+[ext_resource type="Script" uid="uid://ctotw1ee28qen" path="res://user_interface/control/LabeledSpinBox.gd" id="1_41nd6"]
 
 [node name="LabeledSpinBox" type="HBoxContainer" unique_id=329968586]
 custom_minimum_size = Vector2(0, 32)

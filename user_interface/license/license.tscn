@@ -1,0 +1,16 @@
+[gd_scene format=3 uid="uid://by018gmfny6c8"]
+
+[node name="About" type="AcceptDialog" unique_id=1150610004]
+oversampling_override = 1.0
+title = "About"
+size = Vector2i(650, 500)
+force_native = true
+ok_button_text = "Close"
+
+[node name="RichTextLabel" type="RichTextLabel" parent="." unique_id=1167097992]
+offset_left = 8.0
+offset_top = 8.0
+offset_right = 642.0
+offset_bottom = 451.0
+size_flags_vertical = 3
+bbcode_enabled = true

@@ -61,8 +61,9 @@ func _ready() -> void:
 
 
 func _draw() -> void:
-	if background_color.a > 0.0:
-		draw_rect(Rect2(Vector2.ZERO, size), background_color)
+	pass
+	#if background_color.a > 0.0:
+	#	draw_rect(Rect2(Vector2.ZERO, size), background_color)
 
 
 # ---------------------------------------------------------------------------

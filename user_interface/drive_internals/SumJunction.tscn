@@ -1,6 +1,6 @@
 [gd_scene format=3 uid="uid://cvun1lbhrf5ry"]
 
-[ext_resource type="Script" uid="uid://de2k075i6xauo" path="res://UI/DriveInternals/aligned_text.gd" id="1_newcr"]
+[ext_resource type="Script" uid="uid://de2k075i6xauo" path="res://user_interface/drive_internals/aligned_text.gd" id="1_newcr"]
 
 [sub_resource type="StyleBoxFlat" id="StyleBoxFlat_8n3vn"]
 corner_radius_top_left = 20

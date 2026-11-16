@@ -1,9 +1,9 @@
 [gd_scene format=3 uid="uid://b64qxyn3jkkkw"]
 
-[ext_resource type="PackedScene" uid="uid://b403pqj0lubg3" path="res://UI/DriveInternals/Wire.tscn" id="1_5sqyd"]
-[ext_resource type="Script" uid="uid://byclyt68i1b6y" path="res://UI/DriveInternals/DriveInternals.gd" id="1_28tk3"]
-[ext_resource type="PackedScene" uid="uid://chdogej0jffjo" path="res://UI/DriveInternals/FlowBlock.tscn" id="2_28tk3"]
-[ext_resource type="PackedScene" uid="uid://cvun1lbhrf5ry" path="res://UI/DriveInternals/SumJunction.tscn" id="3_20bij"]
+[ext_resource type="PackedScene" uid="uid://b403pqj0lubg3" path="res://user_interface/drive_internals/Wire.tscn" id="1_5sqyd"]
+[ext_resource type="Script" uid="uid://byclyt68i1b6y" path="res://user_interface/drive_internals/DriveInternals.gd" id="1_28tk3"]
+[ext_resource type="PackedScene" uid="uid://chdogej0jffjo" path="res://user_interface/drive_internals/FlowBlock.tscn" id="2_28tk3"]
+[ext_resource type="PackedScene" uid="uid://cvun1lbhrf5ry" path="res://user_interface/drive_internals/SumJunction.tscn" id="3_20bij"]
 
 [node name="DriveFrame" type="Control" unique_id=284919952]
 layout_mode = 3

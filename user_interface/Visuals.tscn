@@ -1,6 +1,6 @@
 [gd_scene format=3 uid="uid://cbkp34loyhosc"]
 
-[ext_resource type="Script" uid="uid://c6s05wdw25nja" path="res://UI/Visuals.gd" id="1_shqfj"]
+[ext_resource type="Script" uid="uid://c6s05wdw25nja" path="res://user_interface/Visuals.gd" id="1_shqfj"]
 
 [sub_resource type="PlaceholderTexture2D" id="PlaceholderTexture2D_ufldw"]
 size = Vector2(128, 128)

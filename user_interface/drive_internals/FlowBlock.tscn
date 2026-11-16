@@ -1,6 +1,6 @@
 [gd_scene format=3 uid="uid://chdogej0jffjo"]
 
-[ext_resource type="Script" uid="uid://dwcn1srhilkwg" path="res://UI/DriveInternals/FlowBlock.gd" id="1_kq1dw"]
+[ext_resource type="Script" uid="uid://dwcn1srhilkwg" path="res://user_interface/drive_internals/FlowBlock.gd" id="1_kq1dw"]
 
 [sub_resource type="StyleBoxFlat" id="StyleBoxFlat_5invh"]
 content_margin_left = 4.0

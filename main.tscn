@@ -1,23 +1,33 @@
 [gd_scene format=3 uid="uid://cnplomgaajag"]
 
 [ext_resource type="Script" uid="uid://2n1ltdp7frdd" path="res://main.gd" id="1_xtmsi"]
-[ext_resource type="Script" uid="uid://d8xda6ygh22h" path="res://UI/Plot/LivePlot.gd" id="2_rpqi1"]
-[ext_resource type="Script" uid="uid://c53ato7k46ptd" path="res://Sim/SimulationManager.gd" id="2_x4av3"]
-[ext_resource type="PackedScene" uid="uid://b64qxyn3jkkkw" path="res://UI/DriveInternals/DriveInternals.tscn" id="3_nm5af"]
-[ext_resource type="Script" uid="uid://dpu35bio27g2h" path="res://UI/drive.gd" id="3_x0cd2"]
-[ext_resource type="Script" uid="uid://tvx6l01sgpor" path="res://UI/Plot/LivePlotSignalList.gd" id="4_3hf6u"]
-[ext_resource type="Script" uid="uid://ec5qeophhnjg" path="res://Sim/Drive.gd" id="4_rf2cd"]
-[ext_resource type="Script" uid="uid://ortpcjjdcd70" path="res://Sim/Motor.gd" id="4_uxrcv"]
-[ext_resource type="Script" uid="uid://dooh265xa24pc" path="res://Sim/SimMemory.gd" id="5_5crlr"]
-[ext_resource type="Script" uid="uid://b6mdcx4jkq7de" path="res://UI/Motor/orbit_controller.gd" id="6_8s4c3"]
-[ext_resource type="PackedScene" uid="uid://b2lqqxu4w4754" path="res://UI/Motor/MotorGearboxLoad.glb" id="6_nm5af"]
-[ext_resource type="Script" uid="uid://ccjwj6ammno7m" path="res://UI/Motor/motor_gearbox_load.gd" id="7_x0cd2"]
-[ext_resource type="Script" uid="uid://cel1oq7vgusmi" path="res://Automation/Automation.gd" id="7_yvb8b"]
-[ext_resource type="Script" uid="uid://c57ssgb2vkj05" path="res://UI/Motor/InfoIcon.gd" id="9_8s4c3"]
-[ext_resource type="Script" uid="uid://brk0ct2abrcxp" path="res://UI/Control/TabContainerButtons.gd" id="10_3slyh"]
-[ext_resource type="Script" uid="uid://cxsc5tgdtrj0i" path="res://Sim/Load.gd" id="10_8xkvn"]
-[ext_resource type="Script" uid="uid://dgdyqrnjhdt66" path="res://Sim/Gearbox.gd" id="10_p5x2j"]
-[ext_resource type="PackedScene" uid="uid://c5mui2b47os1j" path="res://UI/Control/LabeledSpinBox.tscn" id="11_xtmsi"]
+[ext_resource type="Script" uid="uid://d8xda6ygh22h" path="res://user_interface/plot/LivePlot.gd" id="2_rpqi1"]
+[ext_resource type="Script" uid="uid://c53ato7k46ptd" path="res://simulation/simulation_manager.gd" id="2_x4av3"]
+[ext_resource type="PackedScene" uid="uid://b64qxyn3jkkkw" path="res://user_interface/drive_internals/DriveInternals.tscn" id="3_nm5af"]
+[ext_resource type="Script" uid="uid://dpu35bio27g2h" path="res://user_interface/drive.gd" id="3_x0cd2"]
+[ext_resource type="Script" uid="uid://tvx6l01sgpor" path="res://user_interface/plot/LivePlotSignalList.gd" id="4_3hf6u"]
+[ext_resource type="Script" uid="uid://ec5qeophhnjg" path="res://simulation/drive.gd" id="4_rf2cd"]
+[ext_resource type="Script" uid="uid://ortpcjjdcd70" path="res://simulation/motor.gd" id="4_uxrcv"]
+[ext_resource type="Script" uid="uid://dooh265xa24pc" path="res://simulation/simulaton_memory.gd" id="5_5crlr"]
+[ext_resource type="Script" uid="uid://b6mdcx4jkq7de" path="res://user_interface/motor/orbit_controller.gd" id="6_8s4c3"]
+[ext_resource type="PackedScene" uid="uid://dq3bnu2mia0o5" path="res://user_interface/motor/motor_gearbox_load.glb" id="6_nm5af"]
+[ext_resource type="Script" uid="uid://ccjwj6ammno7m" path="res://user_interface/motor/motor_gearbox_load.gd" id="7_x0cd2"]
+[ext_resource type="Script" uid="uid://c7hmukn5mnkmw" path="res://automation/automation.gd" id="7_yvb8b"]
+[ext_resource type="Script" uid="uid://c57ssgb2vkj05" path="res://user_interface/motor/information_icon.gd" id="9_8s4c3"]
+[ext_resource type="Script" uid="uid://brk0ct2abrcxp" path="res://user_interface/control/TabContainerButtons.gd" id="10_3slyh"]
+[ext_resource type="Script" uid="uid://cxsc5tgdtrj0i" path="res://simulation/load.gd" id="10_8xkvn"]
+[ext_resource type="Script" uid="uid://dgdyqrnjhdt66" path="res://simulation/gearbox.gd" id="10_p5x2j"]
+[ext_resource type="PackedScene" uid="uid://c5mui2b47os1j" path="res://user_interface/control/LabeledSpinBox.tscn" id="11_xtmsi"]
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_82xsv"]
+bg_color = Color(0.1764706, 0.1764706, 0.1764706, 1)
+corner_radius_top_left = 4
+corner_radius_top_right = 4
+corner_radius_bottom_right = 4
+corner_radius_bottom_left = 4
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_getpj"]
+bg_color = Color(0.12941177, 0.12941177, 0.12941177, 1)
 
 [sub_resource type="StyleBoxFlat" id="StyleBoxFlat_4wap0"]
 bg_color = Color(0.6, 0.6, 0.6, 0.1254902)
@@ -29,9 +39,15 @@ corner_radius_bottom_left = 20
 [sub_resource type="LabelSettings" id="LabelSettings_8n3vn"]
 font_size = 20
 
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_074og"]
+corner_radius_top_left = 4
+corner_radius_top_right = 4
+corner_radius_bottom_right = 4
+corner_radius_bottom_left = 4
+
 [sub_resource type="Environment" id="Environment_x0cd2"]
 background_mode = 1
-background_color = Color(0.07058824, 0.078431375, 0.09803922, 1)
+background_color = Color(0.1764706, 0.1764706, 0.1764706, 1)
 ambient_light_source = 2
 ambient_light_color = Color(1, 1, 1, 1)
 ambient_light_energy = 0.8
@@ -60,44 +76,53 @@ anchor_right = 1.0
 anchor_bottom = 1.0
 grow_horizontal = 2
 grow_vertical = 2
+theme_override_constants/margin_left = 8
+theme_override_constants/margin_top = 8
+theme_override_constants/margin_right = 8
+theme_override_constants/margin_bottom = 8
 
 [node name="HSplitContainer" type="HSplitContainer" parent="MarginContainer" unique_id=1339816367]
 layout_mode = 2
+drag_nested_intersections = true
 
 [node name="VSplitContainer" type="VSplitContainer" parent="MarginContainer/HSplitContainer" unique_id=1735724289]
 layout_mode = 2
 size_flags_horizontal = 3
 size_flags_stretch_ratio = 1.2
+drag_nested_intersections = true
 
 [node name="PanelContainer" type="PanelContainer" parent="MarginContainer/HSplitContainer/VSplitContainer" unique_id=1223739689]
+clip_children = 2
 custom_minimum_size = Vector2(0, 300)
 layout_mode = 2
 size_flags_vertical = 3
+theme_override_styles/panel = SubResource("StyleBoxFlat_82xsv")
 
-[node name="Control" type="Control" parent="MarginContainer/HSplitContainer/VSplitContainer/PanelContainer" unique_id=781599982]
+[node name="MarginContainer" type="MarginContainer" parent="MarginContainer/HSplitContainer/VSplitContainer/PanelContainer" unique_id=1688630662]
+layout_mode = 2
+theme_override_constants/margin_left = 8
+theme_override_constants/margin_top = 8
+theme_override_constants/margin_right = 8
+theme_override_constants/margin_bottom = 8
+
+[node name="VBoxContainer" type="VBoxContainer" parent="MarginContainer/HSplitContainer/VSplitContainer/PanelContainer/MarginContainer" unique_id=1765951553]
 layout_mode = 2
 
-[node name="LivePlot" type="Control" parent="MarginContainer/HSplitContainer/VSplitContainer/PanelContainer/Control" unique_id=1770196638]
-layout_mode = 1
-anchors_preset = 15
-anchor_right = 1.0
-anchor_bottom = 1.0
-grow_horizontal = 2
-grow_vertical = 2
+[node name="LivePlot" type="Control" parent="MarginContainer/HSplitContainer/VSplitContainer/PanelContainer/MarginContainer/VBoxContainer" unique_id=1770196638]
+layout_mode = 2
+size_flags_vertical = 3
 script = ExtResource("2_rpqi1")
 
-[node name="LivePlotPauseButton" type="Button" parent="MarginContainer/HSplitContainer/VSplitContainer/PanelContainer/Control" unique_id=873270763]
-custom_minimum_size = Vector2(40, 40)
-layout_mode = 1
-anchors_preset = 3
-anchor_left = 1.0
-anchor_top = 1.0
-anchor_right = 1.0
-anchor_bottom = 1.0
-offset_left = -40.0
-offset_top = -40.0
-grow_horizontal = 0
-grow_vertical = 0
+[node name="HBoxContainer" type="HBoxContainer" parent="MarginContainer/HSplitContainer/VSplitContainer/PanelContainer/MarginContainer/VBoxContainer" unique_id=297383791]
+layout_mode = 2
+
+[node name="Control" type="Control" parent="MarginContainer/HSplitContainer/VSplitContainer/PanelContainer/MarginContainer/VBoxContainer/HBoxContainer" unique_id=1660116944]
+layout_mode = 2
+size_flags_horizontal = 3
+
+[node name="LivePlotPauseButton" type="Button" parent="MarginContainer/HSplitContainer/VSplitContainer/PanelContainer/MarginContainer/VBoxContainer/HBoxContainer" unique_id=873270763]
+custom_minimum_size = Vector2(80, 0)
+layout_mode = 2
 text = "Pause"
 autowrap_trim_flags = 0
 
@@ -115,7 +140,7 @@ visible = false
 custom_minimum_size = Vector2(0, 150)
 layout_mode = 2
 script = ExtResource("4_3hf6u")
-plot_node_path = NodePath("../../../PanelContainer/Control/LivePlot")
+plot_node_path = NodePath("../../../PanelContainer/MarginContainer/VBoxContainer/LivePlot")
 metadata/_tab_index = 0
 
 [node name="VBoxContainer" type="VBoxContainer" parent="MarginContainer/HSplitContainer/VSplitContainer/PanelContainer2/TabContainer/Signals" unique_id=143238488]
@@ -124,6 +149,7 @@ layout_mode = 2
 [node name="DriveVisuals" type="Panel" parent="MarginContainer/HSplitContainer/VSplitContainer/PanelContainer2/TabContainer" unique_id=1821666800 node_paths=PackedStringArray("content")]
 clip_contents = true
 layout_mode = 2
+theme_override_styles/panel = SubResource("StyleBoxFlat_getpj")
 script = ExtResource("3_x0cd2")
 content = NodePath("DriveFrame")
 design_size = Vector2(1560, 600)
@@ -163,41 +189,47 @@ Double-click: Reset"
 [node name="VSplitContainer2" type="VSplitContainer" parent="MarginContainer/HSplitContainer" unique_id=1750749927]
 layout_mode = 2
 size_flags_horizontal = 3
-split_offsets = PackedInt32Array(-69)
-split_offset = -69
+drag_nested_intersections = true
 
-[node name="SubViewportContainer" type="SubViewportContainer" parent="MarginContainer/HSplitContainer/VSplitContainer2" unique_id=2095275346]
+[node name="PanelContainer" type="PanelContainer" parent="MarginContainer/HSplitContainer/VSplitContainer2" unique_id=296052506]
+clip_children = 1
+layout_mode = 2
+size_flags_vertical = 3
+size_flags_stretch_ratio = 0.5
+theme_override_styles/panel = SubResource("StyleBoxFlat_074og")
+
+[node name="SubViewportContainer" type="SubViewportContainer" parent="MarginContainer/HSplitContainer/VSplitContainer2/PanelContainer" unique_id=2095275346]
 layout_mode = 2
 size_flags_vertical = 3
 stretch = true
 
-[node name="SubViewport" type="SubViewport" parent="MarginContainer/HSplitContainer/VSplitContainer2/SubViewportContainer" unique_id=1511889154]
+[node name="SubViewport" type="SubViewport" parent="MarginContainer/HSplitContainer/VSplitContainer2/PanelContainer/SubViewportContainer" unique_id=1511889154]
 handle_input_locally = false
-size = Vector2i(518, 249)
+size = Vector2i(511, 204)
 render_target_update_mode = 4
 
-[node name="ModelViewer" type="Node3D" parent="MarginContainer/HSplitContainer/VSplitContainer2/SubViewportContainer/SubViewport" unique_id=1584064627]
+[node name="ModelViewer" type="Node3D" parent="MarginContainer/HSplitContainer/VSplitContainer2/PanelContainer/SubViewportContainer/SubViewport" unique_id=1584064627]
 script = ExtResource("6_8s4c3")
 rotate_speed = 0.01
 min_pitch_deg = -60.0
 max_pitch_deg = 60.0
 max_distance_factor = 3.0
-padding = 1.0
+padding = 0.5
 smoothing = 10.0
 
-[node name="ModelRoot" type="Node3D" parent="MarginContainer/HSplitContainer/VSplitContainer2/SubViewportContainer/SubViewport/ModelViewer" unique_id=793222692]
+[node name="ModelRoot" type="Node3D" parent="MarginContainer/HSplitContainer/VSplitContainer2/PanelContainer/SubViewportContainer/SubViewport/ModelViewer" unique_id=793222692]
 
-[node name="Model" parent="MarginContainer/HSplitContainer/VSplitContainer2/SubViewportContainer/SubViewport/ModelViewer/ModelRoot" unique_id=704541539 instance=ExtResource("6_nm5af")]
+[node name="Model" parent="MarginContainer/HSplitContainer/VSplitContainer2/PanelContainer/SubViewportContainer/SubViewport/ModelViewer/ModelRoot" unique_id=704541539 instance=ExtResource("6_nm5af")]
 script = ExtResource("7_x0cd2")
 
-[node name="Pivot" type="Node3D" parent="MarginContainer/HSplitContainer/VSplitContainer2/SubViewportContainer/SubViewport/ModelViewer" unique_id=25650282]
+[node name="Pivot" type="Node3D" parent="MarginContainer/HSplitContainer/VSplitContainer2/PanelContainer/SubViewportContainer/SubViewport/ModelViewer" unique_id=25650282]
 
-[node name="Camera3D" type="Camera3D" parent="MarginContainer/HSplitContainer/VSplitContainer2/SubViewportContainer/SubViewport/ModelViewer/Pivot" unique_id=1122485836]
+[node name="Camera3D" type="Camera3D" parent="MarginContainer/HSplitContainer/VSplitContainer2/PanelContainer/SubViewportContainer/SubViewport/ModelViewer/Pivot" unique_id=1122485836]
 transform = Transform3D(0.9496989, -0.124873996, 0.28719068, 0, 0.91706014, 0.39874893, -0.3131645, -0.3786914, 0.870931, 30.142286, 42.74516, 90.92079)
 environment = SubResource("Environment_x0cd2")
 size = 12.0
 
-[node name="InfoIcon" type="Label" parent="MarginContainer/HSplitContainer/VSplitContainer2/SubViewportContainer/SubViewport" unique_id=821003517]
+[node name="InfoIcon" type="Label" parent="MarginContainer/HSplitContainer/VSplitContainer2/PanelContainer/SubViewportContainer/SubViewport" unique_id=821003517]
 anchors_preset = -1
 offset_left = 8.0
 offset_top = 8.0
@@ -210,7 +242,7 @@ horizontal_alignment = 1
 vertical_alignment = 1
 script = ExtResource("9_8s4c3")
 
-[node name="InfoLabel" type="Label" parent="MarginContainer/HSplitContainer/VSplitContainer2/SubViewportContainer/SubViewport/InfoIcon" unique_id=273954242]
+[node name="InfoLabel" type="Label" parent="MarginContainer/HSplitContainer/VSplitContainer2/PanelContainer/SubViewportContainer/SubViewport/InfoIcon" unique_id=273954242]
 visible = false
 modulate = Color(1, 1, 1, 0)
 top_level = true
@@ -242,6 +274,7 @@ unique_name_in_owner = true
 layout_mode = 2
 
 [node name="ModeSwitch" type="HBoxContainer" parent="MarginContainer/HSplitContainer/VSplitContainer2/PanelContainer2/MarginContainer/VBoxContainer/ControlStrip" unique_id=1076582926]
+visible = false
 layout_mode = 2
 
 [node name="PLC Control" type="CheckButton" parent="MarginContainer/HSplitContainer/VSplitContainer2/PanelContainer2/MarginContainer/VBoxContainer/ControlStrip/ModeSwitch" unique_id=1720970236]
@@ -256,10 +289,12 @@ layout_mode = 2
 size_flags_horizontal = 3
 
 [node name="SimPauseButton" type="Button" parent="MarginContainer/HSplitContainer/VSplitContainer2/PanelContainer2/MarginContainer/VBoxContainer/ControlStrip" unique_id=2033504525]
+custom_minimum_size = Vector2(80, 0)
 layout_mode = 2
 text = "Pause"
 
 [node name="SimStepButton" type="Button" parent="MarginContainer/HSplitContainer/VSplitContainer2/PanelContainer2/MarginContainer/VBoxContainer/ControlStrip" unique_id=675662428]
+custom_minimum_size = Vector2(50, 0)
 layout_mode = 2
 disabled = true
 text = "Step"
@@ -289,6 +324,7 @@ toggle_mode = true
 text = "Operation"
 
 [node name="PLCButton" type="Button" parent="MarginContainer/HSplitContainer/VSplitContainer2/PanelContainer2/MarginContainer/VBoxContainer/VBoxContainer/ControlButtons" unique_id=1391104727]
+visible = false
 layout_mode = 2
 toggle_mode = true
 text = "PLC"
@@ -343,13 +379,17 @@ metadata/_tab_index = 0
 [node name="ScrollContainer" type="ScrollContainer" parent="MarginContainer/HSplitContainer/VSplitContainer2/PanelContainer2/MarginContainer/VBoxContainer/VBoxContainer/TabContainer/Operation" unique_id=857131180]
 layout_mode = 2
 
-[node name="InterfaceParams" type="VBoxContainer" parent="MarginContainer/HSplitContainer/VSplitContainer2/PanelContainer2/MarginContainer/VBoxContainer/VBoxContainer/TabContainer/Operation/ScrollContainer" unique_id=1074128250]
+[node name="VBoxContainer" type="VBoxContainer" parent="MarginContainer/HSplitContainer/VSplitContainer2/PanelContainer2/MarginContainer/VBoxContainer/VBoxContainer/TabContainer/Operation/ScrollContainer" unique_id=730206410]
+layout_mode = 2
+size_flags_horizontal = 3
+
+[node name="InterfaceParams" type="VBoxContainer" parent="MarginContainer/HSplitContainer/VSplitContainer2/PanelContainer2/MarginContainer/VBoxContainer/VBoxContainer/TabContainer/Operation/ScrollContainer/VBoxContainer" unique_id=1074128250]
 unique_name_in_owner = true
 layout_mode = 2
 size_flags_horizontal = 3
 size_flags_vertical = 3
 
-[node name="SpdRef" parent="MarginContainer/HSplitContainer/VSplitContainer2/PanelContainer2/MarginContainer/VBoxContainer/VBoxContainer/TabContainer/Operation/ScrollContainer/InterfaceParams" unique_id=329968586 instance=ExtResource("11_xtmsi")]
+[node name="SpdRef" parent="MarginContainer/HSplitContainer/VSplitContainer2/PanelContainer2/MarginContainer/VBoxContainer/VBoxContainer/TabContainer/Operation/ScrollContainer/VBoxContainer/InterfaceParams" unique_id=329968586 instance=ExtResource("11_xtmsi")]
 layout_mode = 2
 label_text = "Speed reference"
 suffix = "rpm"
@@ -357,28 +397,64 @@ min_value = -500.0
 max_value = 500.0
 address = "Drive.Interface.SpdRef"
 
-[node name="AddTrq" parent="MarginContainer/HSplitContainer/VSplitContainer2/PanelContainer2/MarginContainer/VBoxContainer/VBoxContainer/TabContainer/Operation/ScrollContainer/InterfaceParams" unique_id=76243077 instance=ExtResource("11_xtmsi")]
+[node name="AddTrq" parent="MarginContainer/HSplitContainer/VSplitContainer2/PanelContainer2/MarginContainer/VBoxContainer/VBoxContainer/TabContainer/Operation/ScrollContainer/VBoxContainer/InterfaceParams" unique_id=76243077 instance=ExtResource("11_xtmsi")]
 layout_mode = 2
-label_text = "Additional Torque"
+label_text = "Additional torque"
 suffix = "Nm"
 min_value = -500.0
 max_value = 500.0
 address = "Drive.Interface.AddTrq"
 
-[node name="SPCPosLim" parent="MarginContainer/HSplitContainer/VSplitContainer2/PanelContainer2/MarginContainer/VBoxContainer/VBoxContainer/TabContainer/Operation/ScrollContainer/InterfaceParams" unique_id=382167252 instance=ExtResource("11_xtmsi")]
+[node name="SPCPosLim" parent="MarginContainer/HSplitContainer/VSplitContainer2/PanelContainer2/MarginContainer/VBoxContainer/VBoxContainer/TabContainer/Operation/ScrollContainer/VBoxContainer/InterfaceParams" unique_id=382167252 instance=ExtResource("11_xtmsi")]
 layout_mode = 2
 label_text = "Speed controller upper limit"
 suffix = "Nm"
 max_value = 500.0
 address = "Drive.Interface.SPCTrqLimPos"
 
-[node name="SPCNegLim" parent="MarginContainer/HSplitContainer/VSplitContainer2/PanelContainer2/MarginContainer/VBoxContainer/VBoxContainer/TabContainer/Operation/ScrollContainer/InterfaceParams" unique_id=1430168712 instance=ExtResource("11_xtmsi")]
+[node name="SPCNegLim" parent="MarginContainer/HSplitContainer/VSplitContainer2/PanelContainer2/MarginContainer/VBoxContainer/VBoxContainer/TabContainer/Operation/ScrollContainer/VBoxContainer/InterfaceParams" unique_id=1430168712 instance=ExtResource("11_xtmsi")]
 layout_mode = 2
 label_text = "Speed controller lower limit"
 suffix = "Nm"
 min_value = -500.0
 max_value = 0.0
 address = "Drive.Interface.SPCTrqLimNeg"
+
+[node name="HSeparator" type="HSeparator" parent="MarginContainer/HSplitContainer/VSplitContainer2/PanelContainer2/MarginContainer/VBoxContainer/VBoxContainer/TabContainer/Operation/ScrollContainer/VBoxContainer" unique_id=1940767032]
+layout_mode = 2
+
+[node name="BrakeParams" type="VBoxContainer" parent="MarginContainer/HSplitContainer/VSplitContainer2/PanelContainer2/MarginContainer/VBoxContainer/VBoxContainer/TabContainer/Operation/ScrollContainer/VBoxContainer" unique_id=764024170]
+unique_name_in_owner = true
+layout_mode = 2
+
+[node name="HBoxContainer" type="HBoxContainer" parent="MarginContainer/HSplitContainer/VSplitContainer2/PanelContainer2/MarginContainer/VBoxContainer/VBoxContainer/TabContainer/Operation/ScrollContainer/VBoxContainer/BrakeParams" unique_id=1353778788]
+layout_mode = 2
+
+[node name="Label" type="Label" parent="MarginContainer/HSplitContainer/VSplitContainer2/PanelContainer2/MarginContainer/VBoxContainer/VBoxContainer/TabContainer/Operation/ScrollContainer/VBoxContainer/BrakeParams/HBoxContainer" unique_id=1799483034]
+custom_minimum_size = Vector2(200, 0)
+layout_mode = 2
+size_flags_horizontal = 3
+text = "Motor brake"
+
+[node name="HSlider" type="HSlider" parent="MarginContainer/HSplitContainer/VSplitContainer2/PanelContainer2/MarginContainer/VBoxContainer/VBoxContainer/TabContainer/Operation/ScrollContainer/VBoxContainer/BrakeParams/HBoxContainer" unique_id=1407430187]
+visible = false
+custom_minimum_size = Vector2(150, 0)
+layout_mode = 2
+
+[node name="HBoxContainer" type="HBoxContainer" parent="MarginContainer/HSplitContainer/VSplitContainer2/PanelContainer2/MarginContainer/VBoxContainer/VBoxContainer/TabContainer/Operation/ScrollContainer/VBoxContainer/BrakeParams/HBoxContainer" unique_id=2127757650]
+custom_minimum_size = Vector2(160, 0)
+layout_mode = 2
+
+[node name="SpinBox" type="SpinBox" parent="MarginContainer/HSplitContainer/VSplitContainer2/PanelContainer2/MarginContainer/VBoxContainer/VBoxContainer/TabContainer/Operation/ScrollContainer/VBoxContainer/BrakeParams/HBoxContainer/HBoxContainer" unique_id=474529001]
+layout_mode = 2
+size_flags_horizontal = 3
+allow_greater = true
+allow_lesser = true
+suffix = "%"
+
+[node name="Button" type="Button" parent="MarginContainer/HSplitContainer/VSplitContainer2/PanelContainer2/MarginContainer/VBoxContainer/VBoxContainer/TabContainer/Operation/ScrollContainer/VBoxContainer/BrakeParams/HBoxContainer/HBoxContainer" unique_id=360020834]
+layout_mode = 2
+text = "Apply"
 
 [node name="PLC" type="MarginContainer" parent="MarginContainer/HSplitContainer/VSplitContainer2/PanelContainer2/MarginContainer/VBoxContainer/VBoxContainer/TabContainer" unique_id=712585165]
 visible = false
@@ -639,17 +715,21 @@ layout_mode = 2
 layout_mode = 2
 size_flags_vertical = 3
 
-[node name="ResetSimButton" type="HBoxContainer" parent="MarginContainer/HSplitContainer/VSplitContainer2/PanelContainer2/MarginContainer/VBoxContainer/VBoxContainer/TabContainer/Simulation/ScrollContainer/VBoxContainer" unique_id=957293803]
+[node name="SimButtons" type="HBoxContainer" parent="MarginContainer/HSplitContainer/VSplitContainer2/PanelContainer2/MarginContainer/VBoxContainer/VBoxContainer/TabContainer/Simulation/ScrollContainer/VBoxContainer" unique_id=957293803]
 unique_name_in_owner = true
 custom_minimum_size = Vector2(0, 32)
 layout_mode = 2
 
-[node name="Label" type="Label" parent="MarginContainer/HSplitContainer/VSplitContainer2/PanelContainer2/MarginContainer/VBoxContainer/VBoxContainer/TabContainer/Simulation/ScrollContainer/VBoxContainer/ResetSimButton" unique_id=1449068593]
-custom_minimum_size = Vector2(200, 0)
+[node name="Licence" type="Button" parent="MarginContainer/HSplitContainer/VSplitContainer2/PanelContainer2/MarginContainer/VBoxContainer/VBoxContainer/TabContainer/Simulation/ScrollContainer/VBoxContainer/SimButtons" unique_id=886400799]
+custom_minimum_size = Vector2(160, 0)
+layout_mode = 2
+text = "License"
+
+[node name="Control" type="Control" parent="MarginContainer/HSplitContainer/VSplitContainer2/PanelContainer2/MarginContainer/VBoxContainer/VBoxContainer/TabContainer/Simulation/ScrollContainer/VBoxContainer/SimButtons" unique_id=1129461761]
 layout_mode = 2
 size_flags_horizontal = 3
 
-[node name="Button" type="Button" parent="MarginContainer/HSplitContainer/VSplitContainer2/PanelContainer2/MarginContainer/VBoxContainer/VBoxContainer/TabContainer/Simulation/ScrollContainer/VBoxContainer/ResetSimButton" unique_id=1349211087]
+[node name="Reset" type="Button" parent="MarginContainer/HSplitContainer/VSplitContainer2/PanelContainer2/MarginContainer/VBoxContainer/VBoxContainer/TabContainer/Simulation/ScrollContainer/VBoxContainer/SimButtons" unique_id=1349211087]
 custom_minimum_size = Vector2(160, 0)
 layout_mode = 2
 text = "Reset Simulation"
@@ -662,13 +742,13 @@ drive = NodePath("Drive")
 motor = NodePath("Drive/Motor")
 gearbox = NodePath("Drive/Motor/Gearbox")
 load = NodePath("Drive/Motor/Gearbox/Load")
-plot = NodePath("../MarginContainer/HSplitContainer/VSplitContainer/PanelContainer/Control/LivePlot")
-plot_pause_button = NodePath("../MarginContainer/HSplitContainer/VSplitContainer/PanelContainer/Control/LivePlotPauseButton")
+plot = NodePath("../MarginContainer/HSplitContainer/VSplitContainer/PanelContainer/MarginContainer/VBoxContainer/LivePlot")
+plot_pause_button = NodePath("../MarginContainer/HSplitContainer/VSplitContainer/PanelContainer/MarginContainer/VBoxContainer/HBoxContainer/LivePlotPauseButton")
 signal_list = NodePath("../MarginContainer/HSplitContainer/VSplitContainer/PanelContainer2/TabContainer/Signals")
 sim_pause_button = NodePath("../MarginContainer/HSplitContainer/VSplitContainer2/PanelContainer2/MarginContainer/VBoxContainer/ControlStrip/SimPauseButton")
 sim_step_button = NodePath("../MarginContainer/HSplitContainer/VSplitContainer2/PanelContainer2/MarginContainer/VBoxContainer/ControlStrip/SimStepButton")
 diagram = NodePath("../MarginContainer/HSplitContainer/VSplitContainer/PanelContainer2/TabContainer/DriveVisuals/DriveFrame")
-visuals = NodePath("../MarginContainer/HSplitContainer/VSplitContainer2/SubViewportContainer/SubViewport/ModelViewer/ModelRoot/Model")
+visuals = NodePath("../MarginContainer/HSplitContainer/VSplitContainer2/PanelContainer/SubViewportContainer/SubViewport/ModelViewer/ModelRoot/Model")
 
 [node name="Automation" type="Node" parent="SimulationManager" unique_id=488244768]
 script = ExtResource("7_yvb8b")
