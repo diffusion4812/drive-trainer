@@ -18,8 +18,16 @@
 [ext_resource type="Script" uid="uid://cxsc5tgdtrj0i" path="res://simulation/load.gd" id="10_8xkvn"]
 [ext_resource type="Script" uid="uid://dgdyqrnjhdt66" path="res://simulation/gearbox.gd" id="10_p5x2j"]
 [ext_resource type="PackedScene" uid="uid://c5mui2b47os1j" path="res://user_interface/control/LabeledSpinBox.tscn" id="11_xtmsi"]
+[ext_resource type="Script" uid="uid://bs3yrvf3gpjkk" path="res://simulation/brake.gd" id="17_cegan"]
 
 [sub_resource type="StyleBoxFlat" id="StyleBoxFlat_82xsv"]
+bg_color = Color(0.1764706, 0.1764706, 0.1764706, 1)
+corner_radius_top_left = 4
+corner_radius_top_right = 4
+corner_radius_bottom_right = 4
+corner_radius_bottom_left = 4
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_cegan"]
 bg_color = Color(0.1764706, 0.1764706, 0.1764706, 1)
 corner_radius_top_left = 4
 corner_radius_top_right = 4
@@ -52,13 +60,18 @@ ambient_light_source = 2
 ambient_light_color = Color(1, 1, 1, 1)
 ambient_light_energy = 0.8
 ssao_enabled = true
-ssao_radius = 2.0
-ssao_power = 2.0
+ssao_radius = 0.5
+ssao_power = 2.5
+ssao_detail = 1.0
 
 [sub_resource type="StyleBoxLine" id="StyleBoxLine_5invh"]
 color = Color(0.5019608, 0.5019608, 0.5019608, 1)
 
-[node name="MainScene" type="Control" unique_id=422279125]
+[sub_resource type="StyleBoxEmpty" id="StyleBoxEmpty_cegan"]
+
+[sub_resource type="StyleBoxEmpty" id="StyleBoxEmpty_s0ufa"]
+
+[node name="MainScene" type="Control" unique_id=422279125 node_paths=PackedStringArray("_motor_brake", "_load_brake")]
 layout_mode = 3
 anchors_preset = 15
 anchor_right = 1.0
@@ -68,6 +81,8 @@ grow_vertical = 2
 size_flags_horizontal = 3
 size_flags_vertical = 3
 script = ExtResource("1_xtmsi")
+_motor_brake = NodePath("SimulationManager/Drive/Motor/Brake")
+_load_brake = NodePath("SimulationManager/Drive/Motor/Gearbox/Load/Brake")
 
 [node name="MarginContainer" type="MarginContainer" parent="." unique_id=349868497]
 layout_mode = 1
@@ -127,9 +142,11 @@ text = "Pause"
 autowrap_trim_flags = 0
 
 [node name="PanelContainer2" type="PanelContainer" parent="MarginContainer/HSplitContainer/VSplitContainer" unique_id=974776850]
+clip_children = 2
 custom_minimum_size = Vector2(0, 300)
 layout_mode = 2
 size_flags_vertical = 3
+theme_override_styles/panel = SubResource("StyleBoxFlat_cegan")
 
 [node name="TabContainer" type="TabContainer" parent="MarginContainer/HSplitContainer/VSplitContainer/PanelContainer2" unique_id=1449254972]
 layout_mode = 2
@@ -423,38 +440,73 @@ address = "Drive.Interface.SPCTrqLimNeg"
 [node name="HSeparator" type="HSeparator" parent="MarginContainer/HSplitContainer/VSplitContainer2/PanelContainer2/MarginContainer/VBoxContainer/VBoxContainer/TabContainer/Operation/ScrollContainer/VBoxContainer" unique_id=1940767032]
 layout_mode = 2
 
-[node name="BrakeParams" type="VBoxContainer" parent="MarginContainer/HSplitContainer/VSplitContainer2/PanelContainer2/MarginContainer/VBoxContainer/VBoxContainer/TabContainer/Operation/ScrollContainer/VBoxContainer" unique_id=764024170]
+[node name="MotorBrakeParams" type="VBoxContainer" parent="MarginContainer/HSplitContainer/VSplitContainer2/PanelContainer2/MarginContainer/VBoxContainer/VBoxContainer/TabContainer/Operation/ScrollContainer/VBoxContainer" unique_id=764024170]
 unique_name_in_owner = true
 layout_mode = 2
 
-[node name="HBoxContainer" type="HBoxContainer" parent="MarginContainer/HSplitContainer/VSplitContainer2/PanelContainer2/MarginContainer/VBoxContainer/VBoxContainer/TabContainer/Operation/ScrollContainer/VBoxContainer/BrakeParams" unique_id=1353778788]
+[node name="HBoxContainer" type="HBoxContainer" parent="MarginContainer/HSplitContainer/VSplitContainer2/PanelContainer2/MarginContainer/VBoxContainer/VBoxContainer/TabContainer/Operation/ScrollContainer/VBoxContainer/MotorBrakeParams" unique_id=1353778788]
 layout_mode = 2
 
-[node name="Label" type="Label" parent="MarginContainer/HSplitContainer/VSplitContainer2/PanelContainer2/MarginContainer/VBoxContainer/VBoxContainer/TabContainer/Operation/ScrollContainer/VBoxContainer/BrakeParams/HBoxContainer" unique_id=1799483034]
+[node name="Label" type="Label" parent="MarginContainer/HSplitContainer/VSplitContainer2/PanelContainer2/MarginContainer/VBoxContainer/VBoxContainer/TabContainer/Operation/ScrollContainer/VBoxContainer/MotorBrakeParams/HBoxContainer" unique_id=1799483034]
 custom_minimum_size = Vector2(200, 0)
 layout_mode = 2
 size_flags_horizontal = 3
-text = "Motor brake"
+text = "Motor holding brake"
 
-[node name="HSlider" type="HSlider" parent="MarginContainer/HSplitContainer/VSplitContainer2/PanelContainer2/MarginContainer/VBoxContainer/VBoxContainer/TabContainer/Operation/ScrollContainer/VBoxContainer/BrakeParams/HBoxContainer" unique_id=1407430187]
-visible = false
-custom_minimum_size = Vector2(150, 0)
+[node name="PanelContainer" type="PanelContainer" parent="MarginContainer/HSplitContainer/VSplitContainer2/PanelContainer2/MarginContainer/VBoxContainer/VBoxContainer/TabContainer/Operation/ScrollContainer/VBoxContainer/MotorBrakeParams/HBoxContainer" unique_id=1065308223]
+custom_minimum_size = Vector2(160, 0)
+layout_mode = 2
+theme_override_styles/panel = SubResource("StyleBoxEmpty_cegan")
+
+[node name="Button" type="Button" parent="MarginContainer/HSplitContainer/VSplitContainer2/PanelContainer2/MarginContainer/VBoxContainer/VBoxContainer/TabContainer/Operation/ScrollContainer/VBoxContainer/MotorBrakeParams/HBoxContainer/PanelContainer" unique_id=360020834]
+custom_minimum_size = Vector2(160, 0)
+layout_mode = 2
+toggle_mode = true
+text = "Apply"
+
+[node name="ProgressBar" type="ProgressBar" parent="MarginContainer/HSplitContainer/VSplitContainer2/PanelContainer2/MarginContainer/VBoxContainer/VBoxContainer/TabContainer/Operation/ScrollContainer/VBoxContainer/MotorBrakeParams/HBoxContainer/PanelContainer" unique_id=447517839]
+layout_mode = 2
+size_flags_vertical = 8
+max_value = 1.0
+show_percentage = false
+
+[node name="LoadBrakeParams" type="VBoxContainer" parent="MarginContainer/HSplitContainer/VSplitContainer2/PanelContainer2/MarginContainer/VBoxContainer/VBoxContainer/TabContainer/Operation/ScrollContainer/VBoxContainer" unique_id=537974154]
+unique_name_in_owner = true
 layout_mode = 2
 
-[node name="HBoxContainer" type="HBoxContainer" parent="MarginContainer/HSplitContainer/VSplitContainer2/PanelContainer2/MarginContainer/VBoxContainer/VBoxContainer/TabContainer/Operation/ScrollContainer/VBoxContainer/BrakeParams/HBoxContainer" unique_id=2127757650]
+[node name="HBoxContainer" type="HBoxContainer" parent="MarginContainer/HSplitContainer/VSplitContainer2/PanelContainer2/MarginContainer/VBoxContainer/VBoxContainer/TabContainer/Operation/ScrollContainer/VBoxContainer/LoadBrakeParams" unique_id=1873680638]
+layout_mode = 2
+
+[node name="Label" type="Label" parent="MarginContainer/HSplitContainer/VSplitContainer2/PanelContainer2/MarginContainer/VBoxContainer/VBoxContainer/TabContainer/Operation/ScrollContainer/VBoxContainer/LoadBrakeParams/HBoxContainer" unique_id=155100546]
+custom_minimum_size = Vector2(200, 0)
+layout_mode = 2
+size_flags_horizontal = 3
+text = "Load brake"
+
+[node name="HBoxContainer" type="HBoxContainer" parent="MarginContainer/HSplitContainer/VSplitContainer2/PanelContainer2/MarginContainer/VBoxContainer/VBoxContainer/TabContainer/Operation/ScrollContainer/VBoxContainer/LoadBrakeParams/HBoxContainer" unique_id=1108801225]
 custom_minimum_size = Vector2(160, 0)
 layout_mode = 2
 
-[node name="SpinBox" type="SpinBox" parent="MarginContainer/HSplitContainer/VSplitContainer2/PanelContainer2/MarginContainer/VBoxContainer/VBoxContainer/TabContainer/Operation/ScrollContainer/VBoxContainer/BrakeParams/HBoxContainer/HBoxContainer" unique_id=474529001]
+[node name="SpinBox" type="SpinBox" parent="MarginContainer/HSplitContainer/VSplitContainer2/PanelContainer2/MarginContainer/VBoxContainer/VBoxContainer/TabContainer/Operation/ScrollContainer/VBoxContainer/LoadBrakeParams/HBoxContainer/HBoxContainer" unique_id=312248555]
 layout_mode = 2
 size_flags_horizontal = 3
 allow_greater = true
 allow_lesser = true
 suffix = "%"
 
-[node name="Button" type="Button" parent="MarginContainer/HSplitContainer/VSplitContainer2/PanelContainer2/MarginContainer/VBoxContainer/VBoxContainer/TabContainer/Operation/ScrollContainer/VBoxContainer/BrakeParams/HBoxContainer/HBoxContainer" unique_id=360020834]
+[node name="PanelContainer" type="PanelContainer" parent="MarginContainer/HSplitContainer/VSplitContainer2/PanelContainer2/MarginContainer/VBoxContainer/VBoxContainer/TabContainer/Operation/ScrollContainer/VBoxContainer/LoadBrakeParams/HBoxContainer/HBoxContainer" unique_id=1941049825]
+layout_mode = 2
+theme_override_styles/panel = SubResource("StyleBoxEmpty_s0ufa")
+
+[node name="Button" type="Button" parent="MarginContainer/HSplitContainer/VSplitContainer2/PanelContainer2/MarginContainer/VBoxContainer/VBoxContainer/TabContainer/Operation/ScrollContainer/VBoxContainer/LoadBrakeParams/HBoxContainer/HBoxContainer/PanelContainer" unique_id=1610914562]
 layout_mode = 2
 text = "Apply"
+
+[node name="ProgressBar" type="ProgressBar" parent="MarginContainer/HSplitContainer/VSplitContainer2/PanelContainer2/MarginContainer/VBoxContainer/VBoxContainer/TabContainer/Operation/ScrollContainer/VBoxContainer/LoadBrakeParams/HBoxContainer/HBoxContainer/PanelContainer" unique_id=301506915]
+layout_mode = 2
+size_flags_vertical = 8
+max_value = 1.0
+show_percentage = false
 
 [node name="PLC" type="MarginContainer" parent="MarginContainer/HSplitContainer/VSplitContainer2/PanelContainer2/MarginContainer/VBoxContainer/VBoxContainer/TabContainer" unique_id=712585165]
 visible = false
@@ -565,7 +617,6 @@ size_flags_vertical = 3
 [node name="RatedTorque" parent="MarginContainer/HSplitContainer/VSplitContainer2/PanelContainer2/MarginContainer/VBoxContainer/VBoxContainer/TabContainer/Motor/ScrollContainer/VBoxContainer" unique_id=1300270599 instance=ExtResource("11_xtmsi")]
 layout_mode = 2
 label_text = "Rated torque"
-suffix = "Nm"
 address = "Motor.Config.RatedTorque"
 
 [node name="PolePairs" parent="MarginContainer/HSplitContainer/VSplitContainer2/PanelContainer2/MarginContainer/VBoxContainer/VBoxContainer/TabContainer/Motor/ScrollContainer/VBoxContainer" unique_id=850547144 instance=ExtResource("11_xtmsi")]
@@ -596,6 +647,33 @@ layout_mode = 2
 label_text = "Motor friction"
 suffix = "N·m·s/rad"
 address = "Motor.Config.Friction"
+
+[node name="HSeparator" type="HSeparator" parent="MarginContainer/HSplitContainer/VSplitContainer2/PanelContainer2/MarginContainer/VBoxContainer/VBoxContainer/TabContainer/Motor/ScrollContainer/VBoxContainer" unique_id=273167596]
+layout_mode = 2
+
+[node name="BrakeRatedTorque" parent="MarginContainer/HSplitContainer/VSplitContainer2/PanelContainer2/MarginContainer/VBoxContainer/VBoxContainer/TabContainer/Motor/ScrollContainer/VBoxContainer" unique_id=1610324310 instance=ExtResource("11_xtmsi")]
+layout_mode = 2
+label_text = "Rated torque"
+suffix = "N·m"
+address = "Motor Brake.Config.RatedTorque"
+
+[node name="BrakeApplyRate" parent="MarginContainer/HSplitContainer/VSplitContainer2/PanelContainer2/MarginContainer/VBoxContainer/VBoxContainer/TabContainer/Motor/ScrollContainer/VBoxContainer" unique_id=828392640 instance=ExtResource("11_xtmsi")]
+layout_mode = 2
+label_text = "Application rate"
+suffix = "N·m/s"
+address = "Motor Brake.Config.ApplyRate"
+
+[node name="BrakeReleaseRate" parent="MarginContainer/HSplitContainer/VSplitContainer2/PanelContainer2/MarginContainer/VBoxContainer/VBoxContainer/TabContainer/Motor/ScrollContainer/VBoxContainer" unique_id=1267929053 instance=ExtResource("11_xtmsi")]
+layout_mode = 2
+label_text = "Release rate"
+suffix = "N·m/s"
+address = "Motor Brake.Config.ReleaseRate"
+
+[node name="BrakeStandstillDeadband" parent="MarginContainer/HSplitContainer/VSplitContainer2/PanelContainer2/MarginContainer/VBoxContainer/VBoxContainer/TabContainer/Motor/ScrollContainer/VBoxContainer" unique_id=618163801 instance=ExtResource("11_xtmsi")]
+layout_mode = 2
+label_text = "Standstill deadband"
+suffix = "rad/s"
+address = "Motor Brake.Config.StandstillDeadband"
 
 [node name="Gearbox" type="MarginContainer" parent="MarginContainer/HSplitContainer/VSplitContainer2/PanelContainer2/MarginContainer/VBoxContainer/VBoxContainer/TabContainer" unique_id=565623196]
 visible = false
@@ -658,7 +736,6 @@ size_flags_vertical = 3
 [node name="Inertia" parent="MarginContainer/HSplitContainer/VSplitContainer2/PanelContainer2/MarginContainer/VBoxContainer/VBoxContainer/TabContainer/Load/ScrollContainer/VBoxContainer" unique_id=788602395 instance=ExtResource("11_xtmsi")]
 layout_mode = 2
 label_text = "Load inertia"
-suffix = "kg·m²"
 address = "Load.Config.Inertia"
 
 [node name="Friction" parent="MarginContainer/HSplitContainer/VSplitContainer2/PanelContainer2/MarginContainer/VBoxContainer/VBoxContainer/TabContainer/Load/ScrollContainer/VBoxContainer" unique_id=1374608593 instance=ExtResource("11_xtmsi")]
@@ -666,6 +743,33 @@ layout_mode = 2
 label_text = "Load friction"
 suffix = "N·m·s/rad"
 address = "Load.Config.Friction"
+
+[node name="HSeparator" type="HSeparator" parent="MarginContainer/HSplitContainer/VSplitContainer2/PanelContainer2/MarginContainer/VBoxContainer/VBoxContainer/TabContainer/Load/ScrollContainer/VBoxContainer" unique_id=144728288]
+layout_mode = 2
+
+[node name="BrakeRatedTorque" parent="MarginContainer/HSplitContainer/VSplitContainer2/PanelContainer2/MarginContainer/VBoxContainer/VBoxContainer/TabContainer/Load/ScrollContainer/VBoxContainer" unique_id=78688975 instance=ExtResource("11_xtmsi")]
+layout_mode = 2
+label_text = "Rated torque"
+suffix = "N·m"
+address = "Load Brake.Config.RatedTorque"
+
+[node name="BrakeApplyRate" parent="MarginContainer/HSplitContainer/VSplitContainer2/PanelContainer2/MarginContainer/VBoxContainer/VBoxContainer/TabContainer/Load/ScrollContainer/VBoxContainer" unique_id=1022086689 instance=ExtResource("11_xtmsi")]
+layout_mode = 2
+label_text = "Application rate"
+suffix = "N·m/s"
+address = "Load Brake.Config.ApplyRate"
+
+[node name="BrakeReleaseRate" parent="MarginContainer/HSplitContainer/VSplitContainer2/PanelContainer2/MarginContainer/VBoxContainer/VBoxContainer/TabContainer/Load/ScrollContainer/VBoxContainer" unique_id=451847139 instance=ExtResource("11_xtmsi")]
+layout_mode = 2
+label_text = "Release rate"
+suffix = "N·m/s"
+address = "Load Brake.Config.ReleaseRate"
+
+[node name="BrakeStandstillDeadband" parent="MarginContainer/HSplitContainer/VSplitContainer2/PanelContainer2/MarginContainer/VBoxContainer/VBoxContainer/TabContainer/Load/ScrollContainer/VBoxContainer" unique_id=752466473 instance=ExtResource("11_xtmsi")]
+layout_mode = 2
+label_text = "Standstill deadband"
+suffix = "rad/s"
+address = "Load Brake.Config.StandstillDeadband"
 
 [node name="Simulation" type="MarginContainer" parent="MarginContainer/HSplitContainer/VSplitContainer2/PanelContainer2/MarginContainer/VBoxContainer/VBoxContainer/TabContainer" unique_id=1993651489]
 visible = false
@@ -687,7 +791,6 @@ size_flags_vertical = 3
 [node name="TimeScaleSpinBox" parent="MarginContainer/HSplitContainer/VSplitContainer2/PanelContainer2/MarginContainer/VBoxContainer/VBoxContainer/TabContainer/Simulation/ScrollContainer/VBoxContainer" unique_id=222967684 instance=ExtResource("11_xtmsi")]
 layout_mode = 2
 label_text = "Time scale"
-suffix = "×"
 address = "Sim.Config.TimeScale"
 
 [node name="PhysicsRateSpinBox" parent="MarginContainer/HSplitContainer/VSplitContainer2/PanelContainer2/MarginContainer/VBoxContainer/VBoxContainer/TabContainer/Simulation/ScrollContainer/VBoxContainer" unique_id=226729043 instance=ExtResource("11_xtmsi")]
@@ -734,14 +837,16 @@ custom_minimum_size = Vector2(160, 0)
 layout_mode = 2
 text = "Reset Simulation"
 
-[node name="SimulationManager" type="Node" parent="." unique_id=597795439 node_paths=PackedStringArray("plc", "memory", "drive", "motor", "gearbox", "load", "plot", "plot_pause_button", "signal_list", "sim_pause_button", "sim_step_button", "diagram", "visuals")]
+[node name="SimulationManager" type="Node" parent="." unique_id=597795439 node_paths=PackedStringArray("plc", "memory", "_drive", "_motor", "_motor_brake", "_gearbox", "_load", "_load_brake", "plot", "plot_pause_button", "signal_list", "sim_pause_button", "sim_step_button", "diagram", "visuals")]
 script = ExtResource("2_x4av3")
 plc = NodePath("Automation")
 memory = NodePath("Automation/SimMemory")
-drive = NodePath("Drive")
-motor = NodePath("Drive/Motor")
-gearbox = NodePath("Drive/Motor/Gearbox")
-load = NodePath("Drive/Motor/Gearbox/Load")
+_drive = NodePath("Drive")
+_motor = NodePath("Drive/Motor")
+_motor_brake = NodePath("Drive/Motor/Brake")
+_gearbox = NodePath("Drive/Motor/Gearbox")
+_load = NodePath("Drive/Motor/Gearbox/Load")
+_load_brake = NodePath("Drive/Motor/Gearbox/Load/Brake")
 plot = NodePath("../MarginContainer/HSplitContainer/VSplitContainer/PanelContainer/MarginContainer/VBoxContainer/LivePlot")
 plot_pause_button = NodePath("../MarginContainer/HSplitContainer/VSplitContainer/PanelContainer/MarginContainer/VBoxContainer/HBoxContainer/LivePlotPauseButton")
 signal_list = NodePath("../MarginContainer/HSplitContainer/VSplitContainer/PanelContainer2/TabContainer/Signals")
@@ -755,7 +860,6 @@ script = ExtResource("7_yvb8b")
 max_accel = 300.0
 max_decel = 300.0
 s_jerk = 600.0
-metadata/_custom_type_script = "uid://cel1oq7vgusmi"
 
 [node name="SimMemory" type="Node" parent="SimulationManager/Automation" unique_id=959731153]
 script = ExtResource("5_5crlr")
@@ -769,6 +873,10 @@ metadata/_custom_type_script = "uid://ec5qeophhnjg"
 script = ExtResource("4_uxrcv")
 metadata/_custom_type_script = "uid://ortpcjjdcd70"
 
+[node name="Brake" type="Node" parent="SimulationManager/Drive/Motor" unique_id=1133515590]
+script = ExtResource("17_cegan")
+metadata/_custom_type_script = "uid://bs3yrvf3gpjkk"
+
 [node name="Gearbox" type="Node" parent="SimulationManager/Drive/Motor" unique_id=191777315]
 script = ExtResource("10_p5x2j")
 metadata/_custom_type_script = "uid://dgdyqrnjhdt66"
@@ -776,3 +884,7 @@ metadata/_custom_type_script = "uid://dgdyqrnjhdt66"
 [node name="Load" type="Node" parent="SimulationManager/Drive/Motor/Gearbox" unique_id=43186942]
 script = ExtResource("10_8xkvn")
 metadata/_custom_type_script = "uid://cxsc5tgdtrj0i"
+
+[node name="Brake" type="Node" parent="SimulationManager/Drive/Motor/Gearbox/Load" unique_id=393749814]
+script = ExtResource("17_cegan")
+metadata/_custom_type_script = "uid://bs3yrvf3gpjkk"

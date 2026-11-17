@@ -12,21 +12,31 @@ const TYPE_NAMES := {
 
 ## Warn when a tag is written that was never defined (catches address typos)
 @export var warn_on_undefined: bool = true
+## Clamp numeric writes to $min / $max instead of accepting any value
+@export var clamp_to_limits: bool = true
 
 var values: Dictionary = {}    # path -> current value
 var defaults: Dictionary = {}  # path -> default value
 var _types: Dictionary = {}    # path -> Variant.Type
+var _meta: Dictionary = {}     # path -> { min, max, unit, description }
 var _watchers: Dictionary = {} # path -> Array[Callable]
 
 
 # ------------------------------------------------------------ Definitions
 
 ## Register a single tag. Does not overwrite an existing live value.
-func define(path: String, default_value: Variant, type: int = TYPE_NIL) -> void:
+## meta keys (all optional): "min", "max", "unit", "description"
+func define(path: String, default_value: Variant, type: int = TYPE_NIL, meta: Dictionary = {}) -> void:
 	if type == TYPE_NIL:
 		type = typeof(default_value)
 	_types[path] = type
+	_meta[path] = meta
 	var coerced: Variant = _coerce(path, default_value)
+	if meta.has("min") or meta.has("max"):
+		if clamp_to_limits:
+			coerced = _clamp_to_meta(path, coerced)
+		if (meta.has("min") and coerced < meta["min"]) or (meta.has("max") and coerced > meta["max"]):
+			push_warning("SimMemory '%s': default of '%s' is outside its limits" % [name, path])
 	defaults[path] = coerced
 	if not values.has(path):
 		values[path] = coerced
@@ -63,9 +73,25 @@ func _define_group(group: Dictionary, prefix: String) -> void:
 					push_error("SimMemory '%s': unknown $type '%s' at '%s'" % [name, type_name, path])
 					continue
 				type = TYPE_NAMES[type_name]
-			define(path, node["$default"], type)
+			define(path, node["$default"], type, _read_meta(node))
 		else:
 			_define_group(node, path)
+
+
+## Extract the optional metadata keys from a tag definition
+func _read_meta(node: Dictionary) -> Dictionary:
+	var meta := {}
+	if node.has("$min"):
+		meta["min"] = node["$min"]
+	if node.has("$max"):
+		meta["max"] = node["$max"]
+	if node.has("$step"):
+		meta["step"] = float(node["$step"])
+	if node.has("$unit"):
+		meta["unit"] = String(node["$unit"])
+	if node.has("$description"):
+		meta["description"] = String(node["$description"])
+	return meta
 
 
 # ----------------------------------------------------------------- Access
@@ -82,6 +108,8 @@ func set_value(path: String, value) -> void:
 	if warn_on_undefined and not defaults.is_empty() and not _types.has(path):
 		push_warning("SimMemory '%s': write to undefined tag '%s'" % [name, path])
 	value = _coerce(path, value)
+	if clamp_to_limits:
+		value = _clamp_to_meta(path, value)
 	# Ignore writes that change nothing (important for simulation loops)
 	if values.has(path) and typeof(values[path]) == typeof(value) and values[path] == value:
 		return
@@ -99,18 +127,81 @@ func reset_to_defaults() -> void:
 		set_value(path, defaults[path])
 
 
-# --------------------------------------------------------------- Watchers
+# --------------------------------------------------------------- Metadata
+
+func get_min(path: String, fallback: Variant = null) -> Variant:
+	return _meta.get(path, {}).get("min", fallback)
+
+func get_max(path: String, fallback: Variant = null) -> Variant:
+	return _meta.get(path, {}).get("max", fallback)
+
+func get_unit(path: String) -> String:
+	return _meta.get(path, {}).get("unit", "")
+
+func get_description(path: String) -> String:
+	return _meta.get(path, {}).get("description", "")
+
+func get_default(path: String, fallback: Variant = null) -> Variant:
+	return defaults.get(path, fallback)
+
+func get_step(path: String) -> float:
+	if _types.get(path, TYPE_NIL) == TYPE_INT:
+		return 1.0
+	var meta: Dictionary = _meta.get(path, {})
+	if meta.has("step") and float(meta["step"]) > 0.0:
+		return float(meta["step"])
+	# Automatic: one tenth of a decade below the span, snapped to 1 / 2 / 5 x 10^n
+	var span := 0.0
+	if meta.has("min") and meta.has("max"):
+		span = absf(float(meta["max"]) - float(meta["min"]))
+	if span <= 0.0:
+		span = absf(float(defaults.get(path, 1.0)))
+	if span <= 0.0:
+		return 0.01
+	return _nice_step(span / 100.0)
+
+func _nice_step(raw: float) -> float:
+	var exponent := floorf(log(raw) / log(10.0))
+	var base := pow(10.0, exponent)
+	var m := raw / base
+	var nice := 1.0
+	if m >= 5.0:
+		nice = 5.0
+	elif m >= 2.0:
+		nice = 2.0
+	return nice * base
+
+func is_int(path: String) -> bool:
+	return _types.get(path, TYPE_NIL) == TYPE_INT
+
+## Configure a SpinBox from the tag definition: range, step, suffix and tooltip
+func apply_to_spinbox(path: String, spin: SpinBox) -> void:
+	if not has_tag(path):
+		push_warning("SimMemory '%s': cannot configure SpinBox for undefined tag '%s'" % [name, path])
+		return
+	var meta: Dictionary = _meta.get(path, {})
+	if meta.has("min"):
+		spin.min_value = float(meta["min"])
+	if meta.has("max"):
+		spin.max_value = float(meta["max"])
+	if _types.get(path) == TYPE_INT:
+		spin.step = 1.0
+		spin.rounded = true
+	var unit := get_unit(path)
+	spin.suffix = "" if unit.is_empty() else " " + unit
+	spin.tooltip_text = get_description(path)
+	spin.set_value_no_signal(float(values[path]))
+
+# ---------------------------------------------------------------- Watchers
 
 func watch(path: String, cb: Callable) -> void:
 	var list: Array = _watchers.get_or_add(path, [])
 	if not list.has(cb):
 		list.append(cb)
 
-
 func unwatch(path: String, cb: Callable) -> void:
 	if _watchers.has(path):
 		_watchers[path].erase(cb)
-
 
 ## Register a watcher and call it immediately with the current value
 func watch_now(path: String, cb: Callable) -> void:
@@ -153,3 +244,16 @@ func _coerce(path: String, value: Variant) -> Variant:
 		TYPE_STRING:
 			return str(value)
 	return value
+
+
+## Clamp numeric values to the declared $min / $max (no effect on bool/string)
+func _clamp_to_meta(path: String, value: Variant) -> Variant:
+	var t: int = _types.get(path, TYPE_NIL)
+	if t != TYPE_INT and t != TYPE_FLOAT:
+		return value
+	var meta: Dictionary = _meta.get(path, {})
+	if meta.has("min") and value < meta["min"]:
+		value = meta["min"]
+	if meta.has("max") and value > meta["max"]:
+		value = meta["max"]
+	return _coerce(path, value)

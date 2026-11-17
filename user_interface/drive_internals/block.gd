@@ -43,3 +43,6 @@ func _refresh() -> void:
 func _apply(label: Label, text: String) -> void:
 	label.text = text
 	label.visible = text != ""   # empty lines are hidden automatically
+	
+func set_line(index: int, text: String) -> void:
+	set("line%d" % index, text)   # goes through any existing setters/redraw

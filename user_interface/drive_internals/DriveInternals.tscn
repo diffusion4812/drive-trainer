@@ -2,7 +2,7 @@
 
 [ext_resource type="PackedScene" uid="uid://b403pqj0lubg3" path="res://user_interface/drive_internals/Wire.tscn" id="1_5sqyd"]
 [ext_resource type="Script" uid="uid://byclyt68i1b6y" path="res://user_interface/drive_internals/DriveInternals.gd" id="1_28tk3"]
-[ext_resource type="PackedScene" uid="uid://chdogej0jffjo" path="res://user_interface/drive_internals/FlowBlock.tscn" id="2_28tk3"]
+[ext_resource type="PackedScene" uid="uid://chdogej0jffjo" path="res://user_interface/drive_internals/block.tscn" id="2_28tk3"]
 [ext_resource type="PackedScene" uid="uid://cvun1lbhrf5ry" path="res://user_interface/drive_internals/SumJunction.tscn" id="3_20bij"]
 
 [node name="DriveFrame" type="Control" unique_id=284919952]
@@ -13,278 +13,364 @@ offset_bottom = 600.0
 mouse_filter = 2
 script = ExtResource("1_28tk3")
 
-[node name="RefBlock" parent="." unique_id=479552030 instance=ExtResource("2_28tk3")]
+[node name="SpeedRef" parent="." unique_id=479552030 instance=ExtResource("2_28tk3")]
 layout_mode = 0
 offset_left = 95.0
 offset_top = 25.0
 offset_right = 245.0
 offset_bottom = 80.0
-title = "SPEED REF"
+title = "Speed Reference"
 
-[node name="RampBlock" parent="." unique_id=1342444865 instance=ExtResource("2_28tk3")]
+[node name="SpeedRamp" parent="." unique_id=1342444865 instance=ExtResource("2_28tk3")]
 layout_mode = 0
 offset_left = 90.0
 offset_top = 120.0
 offset_right = 250.0
 offset_bottom = 230.0
-title = "SPEED RAMP"
+title = "Speed Ramp"
 
-[node name="Sum1" parent="." unique_id=1056900108 instance=ExtResource("3_20bij")]
+[node name="SpeedSum" parent="." unique_id=1056900108 instance=ExtResource("3_20bij")]
 layout_mode = 0
 offset_left = 340.0
 offset_top = 150.0
 offset_right = 380.0
 offset_bottom = 190.0
 
-[node name="Top" parent="Sum1" index="0" unique_id=969890399]
+[node name="Top" parent="SpeedSum" index="0" unique_id=969890399]
 antialiased = true
 
-[node name="Left" parent="Sum1" index="1" unique_id=456526661]
+[node name="Left" parent="SpeedSum" index="1" unique_id=456526661]
 visible = true
 
-[node name="Bottom" parent="Sum1" index="2" unique_id=1070778914]
+[node name="Bottom" parent="SpeedSum" index="2" unique_id=1070778914]
 visible = true
 current_type = 1
 
-[node name="Right" parent="Sum1" index="3" unique_id=1453869755]
+[node name="Right" parent="SpeedSum" index="3" unique_id=1453869755]
 antialiased = true
 
-[node name="PIBlock" parent="." unique_id=1067808880 instance=ExtResource("2_28tk3")]
+[node name="SpeedController" parent="." unique_id=1067808880 instance=ExtResource("2_28tk3")]
 layout_mode = 0
 offset_left = 460.0
 offset_top = 120.0
 offset_right = 620.0
 offset_bottom = 230.0
-title = "SPEED CONTROLLER"
+title = "Speed Controller"
 
-[node name="SPCLimitBlock" parent="." unique_id=1505823525 instance=ExtResource("2_28tk3")]
+[node name="TorqueLimit" parent="." unique_id=1505823525 instance=ExtResource("2_28tk3")]
 layout_mode = 0
 offset_left = 690.0
 offset_top = 120.0
 offset_right = 850.0
 offset_bottom = 230.0
-title = "SPC TORQUE LIMIT"
+title = "Torque Limiting"
 
-[node name="Sum2" parent="." unique_id=249202580 instance=ExtResource("3_20bij")]
+[node name="TorqueSum" parent="." unique_id=249202580 instance=ExtResource("3_20bij")]
 layout_mode = 0
 offset_left = 940.0
 offset_top = 150.0
 offset_right = 980.0
 offset_bottom = 190.0
 
-[node name="Top" parent="Sum2" index="0" unique_id=969890399]
+[node name="Top" parent="TorqueSum" index="0" unique_id=969890399]
 visible = true
 
-[node name="Left" parent="Sum2" index="1" unique_id=456526661]
+[node name="Left" parent="TorqueSum" index="1" unique_id=456526661]
 visible = true
 
-[node name="Bottom" parent="Sum2" index="2" unique_id=1070778914]
+[node name="Bottom" parent="TorqueSum" index="2" unique_id=1070778914]
 antialiased = true
 
-[node name="Right" parent="Sum2" index="3" unique_id=1453869755]
+[node name="Right" parent="TorqueSum" index="3" unique_id=1453869755]
 antialiased = true
 
-[node name="HWLimitBlock" parent="." unique_id=1238019855 instance=ExtResource("2_28tk3")]
+[node name="CurrentLimit" parent="." unique_id=1238019855 instance=ExtResource("2_28tk3")]
 layout_mode = 0
 offset_left = 1070.0
 offset_top = 120.0
-offset_right = 1230.0
+offset_right = 1240.0
 offset_bottom = 230.0
-title = "CURRENT LIMIT"
+title = "Current Limiting"
 
-[node name="FFBlock" parent="." unique_id=717338655 instance=ExtResource("2_28tk3")]
+[node name="AddTorque" parent="." unique_id=717338655 instance=ExtResource("2_28tk3")]
 layout_mode = 0
 offset_left = 885.0
 offset_top = 35.0
 offset_right = 1035.0
 offset_bottom = 90.0
-title = "ADD. TORQUE"
+title = "Add. Torque Ref."
 
-[node name="MotorBlock" parent="." unique_id=1727753842 instance=ExtResource("2_28tk3")]
+[node name="Motor" parent="." unique_id=1727753842 instance=ExtResource("2_28tk3")]
 layout_mode = 0
-offset_left = 1300.0
-offset_top = 110.0
-offset_right = 1520.0
-offset_bottom = 270.0
-title = "MOTOR"
+offset_left = 1305.0
+offset_top = 155.0
+offset_right = 1505.0
+offset_bottom = 305.0
+title = "Motor"
 
-[node name="LoadBlock" parent="." unique_id=2116797413 instance=ExtResource("2_28tk3")]
+[node name="MotorBrake" parent="." unique_id=849320487 instance=ExtResource("2_28tk3")]
 layout_mode = 0
-offset_left = 1155.0
-offset_top = 370.0
-offset_right = 1520.0
+offset_left = 1305.0
+offset_top = 30.0
+offset_right = 1505.0
+offset_bottom = 105.0
+title = "Brake"
+
+[node name="Gearbox" parent="." unique_id=175465816 instance=ExtResource("2_28tk3")]
+layout_mode = 0
+offset_left = 1325.0
+offset_top = 355.0
+offset_right = 1485.0
+offset_bottom = 455.0
+title = "Gearbox"
+
+[node name="Load" parent="." unique_id=2116797413 instance=ExtResource("2_28tk3")]
+layout_mode = 0
+offset_left = 1055.0
+offset_top = 280.0
+offset_right = 1255.0
+offset_bottom = 390.0
+title = "Load"
+
+[node name="LoadBrake" parent="." unique_id=25855200 instance=ExtResource("2_28tk3")]
+layout_mode = 0
+offset_left = 1055.0
+offset_top = 420.0
+offset_right = 1255.0
 offset_bottom = 495.0
-title = "GEARBOX + LOAD"
+title = "Brake"
 
 [node name="Node2D" type="Node2D" parent="." unique_id=262034985]
 
-[node name="W_nref" parent="Node2D" unique_id=810518436 instance=ExtResource("1_5sqyd")]
+[node name="SpeedReferenceToSpeedRamp" parent="Node2D" unique_id=810518436 instance=ExtResource("1_5sqyd")]
 
-[node name="Line" parent="Node2D/W_nref" index="0" unique_id=1992128540]
+[node name="Line" parent="Node2D/SpeedReferenceToSpeedRamp" index="0" unique_id=1992128540]
 position = Vector2(-10, -10)
 points = PackedVector2Array(180, 90, 180, 120)
 
-[node name="Head" parent="Node2D/W_nref" index="1" unique_id=135256717]
+[node name="Head" parent="Node2D/SpeedReferenceToSpeedRamp" index="1" unique_id=135256717]
 position = Vector2(170, 120)
 rotation = 1.5707964
 
-[node name="Tag" parent="Node2D/W_nref" index="2" unique_id=40369874]
-offset_left = 175.0
+[node name="Tag" parent="Node2D/SpeedReferenceToSpeedRamp" index="2" unique_id=40369874]
+offset_left = 180.0
 offset_top = 85.0
-offset_right = 245.0
+offset_right = 240.0
 offset_bottom = 115.0
 
-[node name="W_nramp" parent="Node2D" unique_id=1391735832 instance=ExtResource("1_5sqyd")]
+[node name="SpeedRampToSpeedSum" parent="Node2D" unique_id=1391735832 instance=ExtResource("1_5sqyd")]
 
-[node name="Line" parent="Node2D/W_nramp" index="0" unique_id=1992128540]
+[node name="Line" parent="Node2D/SpeedRampToSpeedSum" index="0" unique_id=1992128540]
 position = Vector2(-10, 0)
 points = PackedVector2Array(260, 170, 340, 170)
 
-[node name="Head" parent="Node2D/W_nramp" index="1" unique_id=135256717]
+[node name="Head" parent="Node2D/SpeedRampToSpeedSum" index="1" unique_id=135256717]
 position = Vector2(340, 170)
 
-[node name="Tag" parent="Node2D/W_nramp" index="2" unique_id=40369874]
+[node name="Tag" parent="Node2D/SpeedRampToSpeedSum" index="2" unique_id=40369874]
 offset_left = 255.0
-offset_top = 175.0
+offset_top = 135.0
 offset_right = 335.0
-offset_bottom = 200.0
+offset_bottom = 165.0
 
-[node name="W_error" parent="Node2D" unique_id=1071273817 instance=ExtResource("1_5sqyd")]
+[node name="SpeedSumToSpeedController" parent="Node2D" unique_id=1071273817 instance=ExtResource("1_5sqyd")]
 
-[node name="Line" parent="Node2D/W_error" index="0" unique_id=1992128540]
+[node name="Line" parent="Node2D/SpeedSumToSpeedController" index="0" unique_id=1992128540]
 points = PackedVector2Array(380, 170, 450, 170)
 
-[node name="Head" parent="Node2D/W_error" index="1" unique_id=135256717]
+[node name="Head" parent="Node2D/SpeedSumToSpeedController" index="1" unique_id=135256717]
 position = Vector2(460, 170)
 
-[node name="Tag" parent="Node2D/W_error" index="2" unique_id=40369874]
-offset_left = 380.0
-offset_top = 175.0
+[node name="Tag" parent="Node2D/SpeedSumToSpeedController" index="2" unique_id=40369874]
+offset_left = 385.0
+offset_top = 135.0
 offset_right = 455.0
-offset_bottom = 198.0
+offset_bottom = 165.0
 
-[node name="W_piout" parent="Node2D" unique_id=384327707 instance=ExtResource("1_5sqyd")]
+[node name="SpeedControllerToTorqueLimit" parent="Node2D" unique_id=384327707 instance=ExtResource("1_5sqyd")]
 
-[node name="Line" parent="Node2D/W_piout" index="0" unique_id=1992128540]
+[node name="Line" parent="Node2D/SpeedControllerToTorqueLimit" index="0" unique_id=1992128540]
 points = PackedVector2Array(620, 170, 680, 170)
 
-[node name="Head" parent="Node2D/W_piout" index="1" unique_id=135256717]
+[node name="Head" parent="Node2D/SpeedControllerToTorqueLimit" index="1" unique_id=135256717]
 position = Vector2(690, 170)
 
-[node name="Tag" parent="Node2D/W_piout" index="2" unique_id=40369874]
+[node name="Tag" parent="Node2D/SpeedControllerToTorqueLimit" index="2" unique_id=40369874]
 offset_left = 625.0
 offset_top = 175.0
 offset_right = 685.0
 offset_bottom = 198.0
 
-[node name="W_splimited" parent="Node2D" unique_id=1666010718 instance=ExtResource("1_5sqyd")]
+[node name="TorqueLimitToTorqueSum" parent="Node2D" unique_id=1666010718 instance=ExtResource("1_5sqyd")]
 
-[node name="Line" parent="Node2D/W_splimited" index="0" unique_id=1992128540]
+[node name="Line" parent="Node2D/TorqueLimitToTorqueSum" index="0" unique_id=1992128540]
 position = Vector2(810, 120)
 points = PackedVector2Array(40, 50, 120, 50)
 
-[node name="Head" parent="Node2D/W_splimited" index="1" unique_id=135256717]
+[node name="Head" parent="Node2D/TorqueLimitToTorqueSum" index="1" unique_id=135256717]
 position = Vector2(940, 170)
 
-[node name="Tag" parent="Node2D/W_splimited" index="2" unique_id=40369874]
+[node name="Tag" parent="Node2D/TorqueLimitToTorqueSum" index="2" unique_id=40369874]
 offset_left = 855.0
 offset_top = 175.0
 offset_right = 935.0
-offset_bottom = 198.0
+offset_bottom = 200.0
 
-[node name="W_sum" parent="Node2D" unique_id=980126610 instance=ExtResource("1_5sqyd")]
+[node name="TorqueSumToCurrentLimit" parent="Node2D" unique_id=980126610 instance=ExtResource("1_5sqyd")]
 
-[node name="Line" parent="Node2D/W_sum" index="0" unique_id=1992128540]
+[node name="Line" parent="Node2D/TorqueSumToCurrentLimit" index="0" unique_id=1992128540]
 position = Vector2(920, 160)
 points = PackedVector2Array(60, 10, 140, 10)
 
-[node name="Head" parent="Node2D/W_sum" index="1" unique_id=135256717]
+[node name="Head" parent="Node2D/TorqueSumToCurrentLimit" index="1" unique_id=135256717]
 position = Vector2(1070, 170)
 
-[node name="Tag" parent="Node2D/W_sum" index="2" unique_id=40369874]
+[node name="Tag" parent="Node2D/TorqueSumToCurrentLimit" index="2" unique_id=40369874]
 offset_left = 985.0
 offset_top = 175.0
 offset_right = 1065.0
 offset_bottom = 200.0
 
-[node name="W_iq" parent="Node2D" unique_id=585872195 instance=ExtResource("1_5sqyd")]
+[node name="CurrentLimitToMotor" parent="Node2D" unique_id=585872195 instance=ExtResource("1_5sqyd")]
 
-[node name="Line" parent="Node2D/W_iq" index="0" unique_id=1992128540]
+[node name="Line" parent="Node2D/CurrentLimitToMotor" index="0" unique_id=1992128540]
 position = Vector2(1210, 130)
-points = PackedVector2Array(20, 40, 80, 40)
+points = PackedVector2Array(30, 40, 85, 40)
 
-[node name="Head" parent="Node2D/W_iq" index="1" unique_id=135256717]
-position = Vector2(1300, 170)
+[node name="Head" parent="Node2D/CurrentLimitToMotor" index="1" unique_id=135256717]
+position = Vector2(1305, 170)
 
-[node name="Tag" parent="Node2D/W_iq" index="2" unique_id=40369874]
-offset_left = 1235.0
+[node name="Tag" parent="Node2D/CurrentLimitToMotor" index="2" unique_id=40369874]
+offset_left = 1245.0
 offset_top = 175.0
-offset_right = 1295.0
-offset_bottom = 198.0
+offset_right = 1300.0
+offset_bottom = 200.0
 
-[node name="W_ff" parent="Node2D" unique_id=1274919873 instance=ExtResource("1_5sqyd")]
+[node name="AddTorqueToTorqueSum" parent="Node2D" unique_id=1274919873 instance=ExtResource("1_5sqyd")]
 
-[node name="Line" parent="Node2D/W_ff" index="0" unique_id=1992128540]
+[node name="Line" parent="Node2D/AddTorqueToTorqueSum" index="0" unique_id=1992128540]
 position = Vector2(940, 100)
 points = PackedVector2Array(20, -10, 20, 40)
 
-[node name="Head" parent="Node2D/W_ff" index="1" unique_id=135256717]
+[node name="Head" parent="Node2D/AddTorqueToTorqueSum" index="1" unique_id=135256717]
 position = Vector2(960, 150)
 rotation = 1.5707964
 
-[node name="Tag" parent="Node2D/W_ff" index="2" unique_id=40369874]
-offset_left = 965.0
+[node name="Tag" parent="Node2D/AddTorqueToTorqueSum" index="2" unique_id=40369874]
+offset_left = 970.0
 offset_top = 95.0
-offset_right = 1035.0
+offset_right = 1030.0
 offset_bottom = 125.0
 
-[node name="W_te" parent="Node2D" unique_id=318896378 instance=ExtResource("1_5sqyd")]
+[node name="GearboxToMotor" parent="Node2D" unique_id=318896378 instance=ExtResource("1_5sqyd")]
 
-[node name="Line" parent="Node2D/W_te" index="0" unique_id=1992128540]
+[node name="Line" parent="Node2D/GearboxToMotor" index="0" unique_id=1992128540]
 position = Vector2(1340, 250)
-points = PackedVector2Array(20, 20, 20, 110)
+points = PackedVector2Array(30, 105, 30, 65)
 
-[node name="Head" parent="Node2D/W_te" index="1" unique_id=135256717]
-position = Vector2(1360, 370)
-rotation = 1.5707964
-
-[node name="Tag" parent="Node2D/W_te" index="2" unique_id=40369874]
-offset_left = 1260.0
-offset_top = 290.0
-offset_right = 1355.0
-offset_bottom = 340.0
-
-[node name="W_tload" parent="Node2D" unique_id=780845431 instance=ExtResource("1_5sqyd")]
-
-[node name="Line" parent="Node2D/W_tload" index="0" unique_id=1992128540]
-position = Vector2(1420, 180)
-points = PackedVector2Array(40, 190, 40, 100)
-
-[node name="Head" parent="Node2D/W_tload" index="1" unique_id=135256717]
-position = Vector2(1460, 270)
+[node name="Head" parent="Node2D/GearboxToMotor" index="1" unique_id=135256717]
+position = Vector2(1370, 305)
 rotation = 4.712389
 
-[node name="Tag" parent="Node2D/W_tload" index="2" unique_id=40369874]
-offset_left = 1465.0
-offset_top = 290.0
-offset_right = 1560.0
-offset_bottom = 340.0
+[node name="Tag" parent="Node2D/GearboxToMotor" index="2" unique_id=40369874]
+offset_left = 1375.0
+offset_top = 310.0
+offset_right = 1435.0
+offset_bottom = 350.0
 
-[node name="W_feedback" parent="Node2D" unique_id=1843990214 instance=ExtResource("1_5sqyd")]
+[node name="MotorToGearbox" parent="Node2D" unique_id=780845431 instance=ExtResource("1_5sqyd")]
 
-[node name="Line" parent="Node2D/W_feedback" index="0" unique_id=1992128540]
+[node name="Line" parent="Node2D/MotorToGearbox" index="0" unique_id=1992128540]
+position = Vector2(1420, 180)
+points = PackedVector2Array(20, 125, 20, 165)
+
+[node name="Head" parent="Node2D/MotorToGearbox" index="1" unique_id=135256717]
+position = Vector2(1440, 355)
+rotation = 1.5707964
+
+[node name="Tag" parent="Node2D/MotorToGearbox" index="2" unique_id=40369874]
+offset_left = 1445.0
+offset_top = 310.0
+offset_right = 1505.0
+offset_bottom = 350.0
+
+[node name="MotorToSpeedSum" parent="Node2D" unique_id=1843990214 instance=ExtResource("1_5sqyd")]
+
+[node name="Line" parent="Node2D/MotorToSpeedSum" index="0" unique_id=1992128540]
 position = Vector2(1270, 250)
-points = PackedVector2Array(30, 0, -910, 0, -910, -50)
+points = PackedVector2Array(35, 0, -910, 0, -910, -50)
 
-[node name="Head" parent="Node2D/W_feedback" index="1" unique_id=135256717]
+[node name="Head" parent="Node2D/MotorToSpeedSum" index="1" unique_id=135256717]
 position = Vector2(360, 190)
 rotation = 4.712389
 
-[node name="Tag" parent="Node2D/W_feedback" index="2" unique_id=40369874]
-offset_left = 360.0
-offset_top = 255.0
-offset_right = 415.0
-offset_bottom = 299.0
+[node name="Tag" parent="Node2D/MotorToSpeedSum" index="2" unique_id=40369874]
+offset_left = 365.0
+offset_top = 195.0
+offset_right = 455.0
+offset_bottom = 245.0
+
+[node name="MotorBrakeToMotor" parent="Node2D" unique_id=1508411937 instance=ExtResource("1_5sqyd")]
+
+[node name="Line" parent="Node2D/MotorBrakeToMotor" index="0" unique_id=1992128540]
+position = Vector2(1420, 180)
+points = PackedVector2Array(-15, -75, -15, -35)
+
+[node name="Head" parent="Node2D/MotorBrakeToMotor" index="1" unique_id=135256717]
+position = Vector2(1405, 155)
+rotation = 1.5707964
+
+[node name="Tag" parent="Node2D/MotorBrakeToMotor" index="2" unique_id=40369874]
+offset_left = 1410.0
+offset_top = 110.0
+offset_right = 1500.0
+offset_bottom = 150.0
+
+[node name="LoadBrakeToGearbox" parent="Node2D" unique_id=719985928 instance=ExtResource("1_5sqyd")]
+
+[node name="Line" parent="Node2D/LoadBrakeToGearbox" index="0" unique_id=1992128540]
+position = Vector2(1420, 180)
+points = PackedVector2Array(-165, 255, -105, 255)
+
+[node name="Head" parent="Node2D/LoadBrakeToGearbox" index="1" unique_id=135256717]
+position = Vector2(1325, 435)
+
+[node name="Tag" parent="Node2D/LoadBrakeToGearbox" index="2" unique_id=40369874]
+offset_left = 1260.0
+offset_top = 440.0
+offset_right = 1320.0
+offset_bottom = 470.0
+
+[node name="LoadToGearbox" parent="Node2D" unique_id=1567069824 instance=ExtResource("1_5sqyd")]
+
+[node name="Line" parent="Node2D/LoadToGearbox" index="0" unique_id=1992128540]
+position = Vector2(1420, 180)
+points = PackedVector2Array(-75, 175, -75, 155, -155, 155)
+
+[node name="Head" parent="Node2D/LoadToGearbox" index="1" unique_id=135256717]
+position = Vector2(1255, 335)
+rotation = 3.1415927
+
+[node name="Tag" parent="Node2D/LoadToGearbox" index="2" unique_id=40369874]
+offset_left = 1260.0
+offset_top = 340.0
+offset_right = 1320.0
+offset_bottom = 370.0
+
+[node name="GearboxToLoad" parent="Node2D" unique_id=555155291 instance=ExtResource("1_5sqyd")]
+
+[node name="Line" parent="Node2D/GearboxToLoad" index="0" unique_id=1992128540]
+position = Vector2(1425, 175)
+points = PackedVector2Array(-170, 200, -110, 200)
+
+[node name="Head" parent="Node2D/GearboxToLoad" index="1" unique_id=135256717]
+position = Vector2(1325, 375)
+
+[node name="Tag" parent="Node2D/GearboxToLoad" index="2" unique_id=40369874]
+offset_left = 1260.0
+offset_top = 380.0
+offset_right = 1320.0
+offset_bottom = 410.0
 
 [node name="AlarmAntiWindup" type="Label" parent="." unique_id=889970510]
 layout_mode = 0
@@ -314,16 +400,20 @@ offset_top = 5.0
 offset_right = 505.0
 offset_bottom = 105.0
 
-[editable path="Sum1"]
-[editable path="Sum2"]
-[editable path="Node2D/W_nref"]
-[editable path="Node2D/W_nramp"]
-[editable path="Node2D/W_error"]
-[editable path="Node2D/W_piout"]
-[editable path="Node2D/W_splimited"]
-[editable path="Node2D/W_sum"]
-[editable path="Node2D/W_iq"]
-[editable path="Node2D/W_ff"]
-[editable path="Node2D/W_te"]
-[editable path="Node2D/W_tload"]
-[editable path="Node2D/W_feedback"]
+[editable path="SpeedSum"]
+[editable path="TorqueSum"]
+[editable path="Node2D/SpeedReferenceToSpeedRamp"]
+[editable path="Node2D/SpeedRampToSpeedSum"]
+[editable path="Node2D/SpeedSumToSpeedController"]
+[editable path="Node2D/SpeedControllerToTorqueLimit"]
+[editable path="Node2D/TorqueLimitToTorqueSum"]
+[editable path="Node2D/TorqueSumToCurrentLimit"]
+[editable path="Node2D/CurrentLimitToMotor"]
+[editable path="Node2D/AddTorqueToTorqueSum"]
+[editable path="Node2D/GearboxToMotor"]
+[editable path="Node2D/MotorToGearbox"]
+[editable path="Node2D/MotorToSpeedSum"]
+[editable path="Node2D/MotorBrakeToMotor"]
+[editable path="Node2D/LoadBrakeToGearbox"]
+[editable path="Node2D/LoadToGearbox"]
+[editable path="Node2D/GearboxToLoad"]

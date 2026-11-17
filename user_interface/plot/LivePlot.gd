@@ -156,10 +156,10 @@ func _draw_v_axis(r: Rect2, x: float, id: int, v_min: float, v_max: float):
 
 func _draw_signal_line(sig: PlotSignal, r: Rect2, t0: float, t1: float, y0: float, y1: float):
 	var pts := PackedVector2Array()
-	var tr = t1 - t0
-	var yr = y1 - y0 if not is_equal_approx(y1, y0) else 1.0
+	var _tr = t1 - t0
+	var _yr = y1 - y0 if not is_equal_approx(y1, y0) else 1.0
 	for i in sig.times.size():
-		var px = r.position.x + ((sig.times[i] - t0) / tr) * r.size.x
-		var py = r.end.y - ((sig.values[i] - y0) / yr) * r.size.y
+		var px = r.position.x + ((sig.times[i] - t0) / _tr) * r.size.x
+		var py = r.end.y - ((sig.values[i] - y0) / _yr) * r.size.y
 		pts.append(Vector2(px, py))
 	draw_polyline(pts, sig.color, 1.5, true)

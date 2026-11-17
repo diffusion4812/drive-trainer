@@ -60,7 +60,7 @@ func _normalize_rig() -> void:
 # ---------------------------------------------------------------------------
 # Centring and framing
 # ---------------------------------------------------------------------------
-func _center_and_frame(model: Node3D) -> void:
+func _center_and_frame(_model: Node3D) -> void:
 	var aabb := _compute_aabb()
 	if aabb.size == Vector3.ZERO:
 		push_warning("ModelViewer: no visible geometry found.")

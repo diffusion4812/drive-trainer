@@ -1,8 +1,10 @@
 [gd_scene format=3 uid="uid://b403pqj0lubg3"]
 
+[ext_resource type="Script" uid="uid://dhj5e873vbwjn" path="res://user_interface/drive_internals/wire.gd" id="1_veybc"]
 [ext_resource type="PackedScene" uid="uid://cukrbm6uquctc" path="res://user_interface/drive_internals/SignalTag.tscn" id="1_vxbyh"]
 
 [node name="Wire" type="Node2D" unique_id=1391735832]
+script = ExtResource("1_veybc")
 
 [node name="Line" type="Line2D" parent="." unique_id=1992128540]
 width = 3.0

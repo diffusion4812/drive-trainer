@@ -9,6 +9,16 @@ extends Control
 @onready var gearbox_button: Button = %ControlButtons/GearboxButton
 @onready var load_button: Button = %ControlButtons/LoadButton
 
+@onready var motor_brake_button: Button = %MotorBrakeParams/HBoxContainer/PanelContainer/Button
+@onready var motor_brake_progress: ProgressBar = %MotorBrakeParams/HBoxContainer/PanelContainer/ProgressBar
+@onready var load_brake_spinbox: SpinBox = %LoadBrakeParams/HBoxContainer/HBoxContainer/SpinBox
+@onready var load_brake_button: Button = %LoadBrakeParams/HBoxContainer/HBoxContainer/PanelContainer/Button
+@onready var load_brake_progress: ProgressBar = %LoadBrakeParams/HBoxContainer/HBoxContainer/PanelContainer/ProgressBar
+
+@export var _motor_brake: Brake
+@export var _load_brake: Brake
+var _is_load_brake_held: bool = false
+
 const about_scene: PackedScene = preload("res://user_interface/license/license.tscn")
 
 func _ready() -> void:
@@ -49,3 +59,48 @@ func _ready() -> void:
 			gearbox_button.visible = v
 			load_button.visible = v
 	)
+
+	motor_brake_button.toggled.connect(
+		func(pressed: bool) -> void:
+			SimHub.get_store(&"Motor Brake").set_value("Interface.AppliedLevel", 1.0 if pressed else 0.0)
+	)
+
+# Apply the brake level when pressed down
+	load_brake_button.button_down.connect(
+		func() -> void:
+			_is_load_brake_held = true # Mark as held
+			SimHub.get_store(&"Load Brake").set_value("Interface.AppliedLevel", load_brake_spinbox.value / 100.0)
+	)
+	
+	# Reset or release the brake when let go
+	load_brake_button.button_up.connect(
+		func() -> void:
+			_is_load_brake_held = false # Mark as released
+			SimHub.get_store(&"Load Brake").set_value("Interface.AppliedLevel", 0.0)
+	)
+
+	# 2. Intercept GUI input events directly on the button
+	load_brake_button.gui_input.connect(
+		func(event: InputEvent) -> void:
+			# Only care about mouse wheel movements while the button is held down
+			if _is_load_brake_held and event is InputEventMouseButton and event.is_pressed():
+
+				# Scroll Up: Increase spinbox value
+				if event.button_index == MOUSE_BUTTON_WHEEL_UP:
+					load_brake_spinbox.value += 1.0 # Adjust step size as needed
+					# Update the store immediately with the new value
+					SimHub.get_store(&"Load Brake").set_value("Interface.AppliedLevel", load_brake_spinbox.value / 100.0)
+					
+				# Scroll Down: Decrease spinbox value
+				elif event.button_index == MOUSE_BUTTON_WHEEL_DOWN:
+					load_brake_spinbox.value -= 1.0 # Adjust step size as needed
+					# Update the store immediately with the new value
+					SimHub.get_store(&"Load Brake").set_value("Interface.AppliedLevel", load_brake_spinbox.value / 100.0)
+	)
+	
+	SimHub.get_store(&"Sim").watch("Config.TimeScale", func(v) -> void: Engine.time_scale = v)
+	SimHub.get_store(&"Sim").watch("Config.PhysicsRate", func(v) -> void: Engine.physics_ticks_per_second = v)
+
+func _process(_delta: float) -> void:
+	motor_brake_progress.value = _motor_brake.applied_nm / _motor_brake.max_torque_nm
+	load_brake_progress.value = _load_brake.applied_nm / _load_brake.max_torque_nm

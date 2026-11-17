@@ -48,8 +48,18 @@ signal value_changed(new_value: float)
 		if is_node_ready():
 			$SpinBox.value = v
 
+## Tooltip shown on the whole control. Overridden by the tag description if one exists
+@export_multiline var tooltip: String = "":
+	set(v):
+		tooltip = v
+		if is_node_ready():
+			_apply_tooltip(v)
+
+## Use the tag's $min, $max, $unit and $description when bound
+@export var use_tag_metadata: bool = true
+
 @export_group("Binding")
-## Full address including store prefix, e.g. "PLC.Setp.Width" or "Drive.Act.Speed"
+
 @export var address: String = "":
 	set(v):
 		address = v
@@ -68,6 +78,7 @@ func _ready() -> void:
 	$SpinBox.max_value = max_value
 	$SpinBox.step = step
 	$SpinBox.value = value
+	_apply_tooltip(tooltip)
 	_apply_editable()
 	if Engine.is_editor_hint():
 		return # SimHub autoload does not exist in the editor
@@ -90,6 +101,41 @@ func _apply_editable() -> void:
 	$SpinBox.modulate = Color.WHITE if editable else Color(1, 1, 1, 0.7)
 
 
+## Set the tooltip on the label and the spin box, so it shows anywhere on the row
+func _apply_tooltip(text: String) -> void:
+	$Label.tooltip_text = text
+	$Label.mouse_filter = Control.MOUSE_FILTER_STOP if not text.is_empty() else Control.MOUSE_FILTER_IGNORE
+	$SpinBox.tooltip_text = text
+
+
+## Configure range, unit, step and tooltip from the tag definition
+func _apply_metadata() -> void:
+	if not use_tag_metadata or _store == null or not _store.has_tag(_path):
+		return
+	var tag_min: Variant = _store.get_min(_path)
+	var tag_max: Variant = _store.get_max(_path)
+	if tag_min != null:
+		min_value = float(tag_min)
+	if tag_max != null:
+		max_value = float(tag_max)
+	# Step: explicit $step, or automatic from type and range
+	step = _store.get_step(_path)
+	if _store.is_int(_path):
+		$SpinBox.rounded = true
+	var unit := _store.get_unit(_path)
+	if not unit.is_empty():
+		suffix = " " + unit
+	var desc := _store.get_description(_path)
+	if not desc.is_empty():
+		var tip := desc
+		if tag_min != null and tag_max != null:
+			tip += "\nRange: %s to %s" % [tag_min, tag_max]
+		var def_val: Variant = _store.get_default(_path)
+		if def_val != null:
+			tip += "\nDefault: %s" % str(def_val)
+		_apply_tooltip(tip)
+
+
 # ---------------------------------------------------------------- Binding
 
 func bind_address() -> void:
@@ -104,8 +150,13 @@ func bind_address() -> void:
 	_path = r.path
 	if not _store.has_tag(_path):
 		push_warning("LabeledSpinBox '%s': tag '%s' is not defined" % [name, address])
+
+	_syncing = true # range changes below can clamp the old value and emit value_changed
+	_apply_metadata()
+	_syncing = false
+
 	_store.watch(_path, _on_tag_changed)
-	_on_tag_changed(_store.get_value(_path, value)) # initial sync
+	_on_tag_changed(_store.get_value(_path, value)) # initial sync, guarded internally
 
 
 func _unbind() -> void:
