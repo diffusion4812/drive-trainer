@@ -46,7 +46,7 @@ var _panning: bool = false
 
 func _ready() -> void:
 	_normalize_rig()
-	_center_and_frame(model)
+	_center_and_frame()
 
 
 ## Force the rig into a known state so the orbit centre, model and camera axis coincide.
@@ -60,7 +60,7 @@ func _normalize_rig() -> void:
 # ---------------------------------------------------------------------------
 # Centring and framing
 # ---------------------------------------------------------------------------
-func _center_and_frame(_model: Node3D) -> void:
+func _center_and_frame() -> void:
 	var aabb := _compute_aabb()
 	if aabb.size == Vector3.ZERO:
 		push_warning("ModelViewer: no visible geometry found.")
