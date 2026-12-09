@@ -1,0 +1,26 @@
+[gd_resource type="Resource" script_class="ScenarioDefinition" format=3 uid="uid://bfixxot8dano1"]
+
+[ext_resource type="Script" uid="uid://dbcne73pxilb8" path="res://scenarios/components/scenario_definition.gd" id="1_jngrr"]
+[ext_resource type="Script" uid="uid://dnphw7w73bjwx" path="res://scenarios/components/settings_tab_entry.gd" id="2_deitp"]
+[ext_resource type="Script" uid="uid://d0rk63t8ma2w0" path="res://scenarios/components/store_definition.gd" id="3_dsytd"]
+
+[sub_resource type="Resource" id="Resource_5vw27"]
+script = ExtResource("2_deitp")
+scene_path = "uid://bu2nqsqryhiok"
+title = "Operation"
+metadata/_custom_type_script = "uid://dnphw7w73bjwx"
+
+[sub_resource type="Resource" id="Resource_w26jk"]
+script = ExtResource("3_dsytd")
+store_name = &"Sim"
+definition_path = "res://scenarios/flywheel/stores/sim_defaults.json"
+metadata/_custom_type_script = "uid://d0rk63t8ma2w0"
+
+[resource]
+script = ExtResource("1_jngrr")
+id = &"flywheel"
+display_name = "Flywheel"
+model_3d_path = "uid://ce28pu2nxmwsd"
+settings_tabs = Array[ExtResource("2_deitp")]([SubResource("Resource_5vw27")])
+stores = Array[ExtResource("3_dsytd")]([SubResource("Resource_w26jk")])
+metadata/_custom_type_script = "uid://dbcne73pxilb8"

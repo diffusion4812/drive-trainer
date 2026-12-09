@@ -154,10 +154,6 @@ func _process(_dt):
 	if not plot_paused:
 		_push_plot_data()
 
-	visuals.motor_speed = _motor.omega_r
-	visuals.load_speed  = _gearbox.get_output_speed(_motor.omega_r)
-	visuals.gear_ratio  = _gearbox.ratio
-
 	_update_diagram()
 
 func _push_plot_data() -> void:

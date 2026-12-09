@@ -1,0 +1,36 @@
+{
+	"Config": {
+		"Ratio": {
+			"$type": "float",
+			"$default": -5.0,
+			"$min": -100.0,
+			"$max": 100.0,
+			"$unit": "",
+			"$description": "Gear ratio (motor speed / output speed). A negative value reverses the direction of rotation. Must not be zero."
+		},
+		"Efficiency": {
+			"$type": "float",
+			"$default": 0.96,
+			"$min": 0.5,
+			"$max": 1.0,
+			"$unit": "",
+			"$description": "Mechanical efficiency of the gearbox (0.5 to 1.0). Losses are applied to the transmitted torque."
+		},
+		"Inertia": {
+			"$type": "float",
+			"$default": 0.02,
+			"$min": 0.0,
+			"$max": 100.0,
+			"$unit": "kg·m²",
+			"$description": "Gearbox moment of inertia, referred to the motor shaft."
+		},
+		"Friction": {
+			"$type": "float",
+			"$default": 0.005,
+			"$min": 0.0,
+			"$max": 1.0,
+			"$unit": "Nm·s/rad",
+			"$description": "Viscous friction coefficient of the gearbox."
+		}
+	}
+}

@@ -1,0 +1,53 @@
+{
+  "Config": {
+	"RatedTorque": {
+	  "$type": "float",
+	  "$default": 480.0,
+	  "$min": 1.0,
+	  "$max": 10000.0,
+	  "$step": 1.0,
+	  "$unit": "Nm",
+	  "$description": "Rated motor shaft torque at rated current and speed."
+	},
+	"PolePairs": {
+	  "$type": "int",
+	  "$default": 2,
+	  "$min": 1,
+	  "$max": 12,
+	  "$unit": "",
+	  "$description": "Number of pole pairs. Synchronous speed = 60 x f / pole pairs."
+	},
+	"MagInd": {
+	  "$type": "float",
+	  "$default": 0.12,
+	  "$min": 0.001,
+	  "$max": 5.0,
+	  "$unit": "H",
+	  "$description": "Magnetizing inductance (Lm) of the motor. Together with the magnetizing current it determines the flux level."
+	},
+	"MagCurr": {
+	  "$type": "float",
+	  "$default": 8.0,
+	  "$min": 0.1,
+	  "$max": 500.0,
+	  "$unit": "A",
+	  "$description": "Rated magnetizing (d-axis) current, id_rated. Sets the rated flux of the motor."
+	},
+	"Inertia": {
+	  "$type": "float",
+	  "$default": 0.06,
+	  "$min": 0.0001,
+	  "$max": 100.0,
+	  "$unit": "kg·m²",
+	  "$description": "Motor moment of inertia"
+	},
+	"Friction": {
+	  "$type": "float",
+	  "$default": 0.008,
+	  "$min": 0.0,
+	  "$max": 1.0,
+	  "$unit": "Nm·s/rad",
+	  "$description": "Motor friction coefficient"
+	}
+  }
+}

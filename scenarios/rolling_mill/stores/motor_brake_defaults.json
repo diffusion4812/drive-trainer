@@ -1,0 +1,31 @@
+{
+  "Interface": {
+	"AppliedLevel": {
+	  "$type": "float", "$default": 0.0,
+	  "$min": 0.0, "$max": 1.0, "$unit": "",
+	  "$description": "Brake application level. 0 = released, 1 = fully applied. A holding brake is normally switched fully on or off."
+	}
+  },
+  "Config": {
+	"RatedTorque": {
+	  "$type": "float", "$default": 100.0,
+	  "$min": 0.0, "$max": 5000.0, "$unit": "Nm",
+	  "$description": "Maximum holding torque at the motor shaft. Should be above the motor rated torque."
+	},
+	"ApplyRate": {
+	  "$type": "float", "$default": 1000.0,
+	  "$min": 1.0, "$max": 100000.0, "$unit": "Nm/s",
+	  "$description": "Rate at which the brake torque builds up when applied. High values give a fast brake."
+	},
+	"ReleaseRate": {
+	  "$type": "float", "$default": 1000.0,
+	  "$min": 1.0, "$max": 100000.0, "$unit": "Nm/s",
+	  "$description": "Rate at which the brake torque falls when released."
+	},
+	"StandstillDeadband": {
+	  "$type": "float", "$default": 0.1,
+	  "$min": 0.01, "$max": 10.0, "$unit": "rad/s",
+	  "$description": "Speed band around zero in which the brake holds. Smaller values grip closer to zero speed, but can cause chatter."
+	}
+  }
+}

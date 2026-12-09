@@ -1,25 +1,27 @@
 extends Node
 
-## Fires for any change in any store, with the full address ("PLC.Cmd.Inv.SwOn")
 signal any_tag_changed(address: String, value: Variant)
-
-## Store name -> definition file. Add new memories here.
-const STORE_DEFINITIONS := {
-	&"Drive": "res://data/drive_defaults.json",
-	&"Motor": "res://data/motor_defaults.json",
-	&"Motor Brake": "res://data/motor_brake_defaults.json",
-	&"Gearbox": "res://data/gearbox_defaults.json",
-	&"Load": "res://data/load_defaults.json",
-	&"Load Brake": "res://data/load_brake_defaults.json",
-	&"PLC": "res://data/plc_defaults.json",
-	&"Sim": "res://data/sim_defaults.json"
-}
 
 var _stores: Dictionary = {} # StringName -> SimMemory
 
-func _ready() -> void:
-	for store_name: StringName in STORE_DEFINITIONS:
-		add_store(store_name).load_definitions(STORE_DEFINITIONS[store_name])
+## Replaces all stores with the given set.
+func load_stores(definitions: Array[StoreDefinition]) -> void:
+	_remove_all_stores()
+	for def in definitions:
+		if def.store_name == &"" or def.definition_path.is_empty():
+			push_warning("SimHub: incomplete store definition skipped")
+			continue
+		if _stores.has(def.store_name):
+			push_warning("SimHub: duplicate store '%s' skipped" % def.store_name)
+			continue
+		var store: SimMemory = add_store(def.store_name)
+		store.load_definitions(def.definition_path)
+
+func _remove_all_stores() -> void:
+	for s: SimMemory in _stores.values():
+		remove_child(s)
+		s.queue_free()
+	_stores.clear()
 
 func add_store(store_name: StringName) -> SimMemory:
 	var s := SimMemory.new()

@@ -1,0 +1,51 @@
+{
+  "Interface": {
+	"SpdRef": {
+	  "$type": "float", "$default": 0.0,
+	  "$min": -3000.0, "$max": 3000.0, "$step": 0.1, "$unit": "rpm",
+	  "$description": "Speed reference to the drive. The sign sets the direction of rotation. It is limited by the acceleration ramp."
+	},
+	"AddTrq": {
+	  "$type": "float", "$default": 0.0,
+	  "$min": -1000.0, "$max": 1000.0, "$unit": "Nm",
+	  "$description": "Additional torque reference added to the output of the speed controller (torque feed-forward)."
+	},
+	"SPCTrqLimPos": {
+	  "$type": "float", "$default": 50.0,
+	  "$min": 0.0, "$max": 1000.0, "$unit": "Nm",
+	  "$description": "Positive torque limit of the speed controller output."
+	},
+	"SPCTrqLimNeg": {
+	  "$type": "float", "$default": -50.0,
+	  "$min": -1000.0, "$max": 0.0, "$unit": "Nm",
+	  "$description": "Negative torque limit of the speed controller output. Must be zero or below."
+	}
+  },
+  "Config": {
+	"SpeedKp": {
+	  "$type": "float", "$default": 1.44,
+	  "$min": 0.0, "$max": 100.0, "$unit": "Nm/(rad/s)",
+	  "$description": "Proportional gain of the speed controller. Higher values react faster, but can cause oscillation."
+	},
+	"SpeedKi": {
+	  "$type": "float", "$default": 7.2,
+	  "$min": 0.0, "$max": 500.0, "$unit": "Nm/rad",
+	  "$description": "Integral gain of the speed controller. Removes steady-state error, but increases overshoot and wind-up."
+	},
+	"SpeedRamp": {
+	  "$type": "float", "$default": 200.0,
+	  "$min": 1.0, "$max": 10000.0, "$unit": "rpm/s",
+	  "$description": "Acceleration and deceleration ramp applied to the speed reference."
+	},
+	"MaxCurrent": {
+	  "$type": "float", "$default": 50.0,
+	  "$min": 1.0, "$max": 1000.0, "$unit": "A",
+	  "$description": "Maximum drive output current. Limits the available motor torque."
+	},
+	"TorqueConstant": {
+	  "$type": "float", "$default": 2.88,
+	  "$min": 0.01, "$max": 100.0, "$unit": "Nm/A",
+	  "$description": "Torque produced per ampere of torque-producing current. Derived from the motor data, normally not edited."
+	}
+  }
+}

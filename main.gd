@@ -1,106 +1,272 @@
 extends Control
 
+# --- Scenario selection ---
+@onready var scenario_selection_container: Control = %ScenarioSelectionContainer
+@onready var scenario_option_button: OptionButton = %ScenarioOptionButton/OptionButton
+@onready var model_viewport_container: SubViewportContainer = %ModelViewportContainer
+
+# --- Hosts ---
+@onready var sim_root: Node = %SimRoot
+@onready var model_3d_host: Node = %Model3DHost
+@onready var drive_state_host: Control = %DriveStateHost
+@onready var settings_host: VBoxContainer = %SettingsHost
+@onready var tab_container: TabContainer = %SettingsHost/Tabs
+@onready var simulation_tab: Control = %SettingsHost/Tabs/Simulation
+@onready var tab_button_bar: HBoxContainer = %SettingsHost/Buttons
+
+# --- Generic controls ---
+@onready var pause_button: Button = %ControlStrip/SimPauseButton
+@onready var step_button: Button = %ControlStrip/SimStepButton
 @onready var license_button: Button = %SimButtons/Licence
 @onready var reset_button: Button = %SimButtons/Reset
 @onready var enable_advanced_checkbox: CheckButton = %AdvancedFeaturesCheckbox/CheckButton
 
-@onready var drive_button: Button = %ControlButtons/DriveButton
-@onready var motor_button: Button = %ControlButtons/MotorButton
-@onready var gearbox_button: Button = %ControlButtons/GearboxButton
-@onready var load_button: Button = %ControlButtons/LoadButton
+const ABOUT_SCENE: PackedScene = preload("res://user_interface/license/license.tscn")
 
-@onready var motor_brake_button: Button = %MotorBrakeParams/HBoxContainer/PanelContainer/Button
-@onready var motor_brake_progress: ProgressBar = %MotorBrakeParams/HBoxContainer/PanelContainer/ProgressBar
-@onready var load_brake_spinbox: SpinBox = %LoadBrakeParams/HBoxContainer/HBoxContainer/SpinBox
-@onready var load_brake_button: Button = %LoadBrakeParams/HBoxContainer/HBoxContainer/PanelContainer/Button
-@onready var load_brake_progress: ProgressBar = %LoadBrakeParams/HBoxContainer/HBoxContainer/PanelContainer/ProgressBar
+var _current_scenario_id: StringName = &""
+var _loaded_nodes: Array[Node] = []
+var _paused: bool = false
+var _stepping: bool = false
+var _tab_button_group: ButtonGroup = ButtonGroup.new()
+var _tab_entries: Array[Dictionary] = []  # {"node": Control, "title": String, "advanced": bool}
 
-@export var _motor_brake: Brake
-@export var _load_brake: Brake
-var _is_load_brake_held: bool = false
-
-const about_scene: PackedScene = preload("res://user_interface/license/license.tscn")
 
 func _ready() -> void:
-	license_button.pressed.connect(func() -> void:
-		var popup = about_scene.instantiate()
-		get_tree().root.add_child(popup)
-		
-		# 1. Find the RichTextLabel inside your pop-up scene
-		var label: RichTextLabel = popup.get_node("RichTextLabel") 
-		label.clear() # Clear any placeholder text
-		
-		# 2. Automatically generate the main Godot MIT License text
-		label.append_text("[b]Godot Engine Copyright & License[/b]\n")
-		label.append_text("—".repeat(40) + "\n\n")
-		label.append_text(Engine.get_license_text() + "\n\n")
-		
-		# 3. Automatically append all required third-party component licenses
-		label.append_text("[b]Third-Party Engine Components[/b]\n")
-		label.append_text("—".repeat(40) + "\n")
-		
-		var copyright_info: Array = Engine.get_copyright_info()
-		for component in copyright_info:
-			label.append_text("\n[b]" + component["name"] + "[/b]\n")
-			for part in component["parts"]:
-				for holder in part["copyright"]:
-					label.append_text("© " + holder + "\n")
-				label.append_text("License: " + part["license"] + "\n")
-		
-		# 4. Open the window
-		popup.popup_centered()
+	_populate_scenario_ui()
+
+	# Scenario selection from the settings dropdown
+	scenario_option_button.item_selected.connect(func(idx: int) -> void:
+		_select_scenario(scenario_option_button.get_item_metadata(idx))
 	)
 
+	# Generic controls
+	pause_button.toggled.connect(_set_paused)
+	step_button.pressed.connect(_step_once)
+	step_button.disabled = true
+	license_button.pressed.connect(_show_license)
 	reset_button.pressed.connect(func() -> void: SimHub.reset_all())
-	enable_advanced_checkbox.toggled.connect(
-		func(v) -> void:
-			drive_button.visible = v
-			motor_button.visible = v
-			gearbox_button.visible = v
-			load_button.visible = v
+
+	enable_advanced_checkbox.toggled.connect(func(_v: bool) -> void:
+		_rebuild_tab_buttons()
 	)
 
-	motor_brake_button.toggled.connect(
-		func(pressed: bool) -> void:
-			SimHub.get_store(&"Motor Brake").set_value("Interface.AppliedLevel", 1.0 if pressed else 0.0)
-	)
+	# Tab bar: the TabContainer hides its own tabs, the buttons drive it
+	_tab_button_group.allow_unpress = false
+	_rebuild_tab_buttons()
 
-# Apply the brake level when pressed down
-	load_brake_button.button_down.connect(
-		func() -> void:
-			_is_load_brake_held = true # Mark as held
-			SimHub.get_store(&"Load Brake").set_value("Interface.AppliedLevel", load_brake_spinbox.value / 100.0)
-	)
-	
-	# Reset or release the brake when let go
-	load_brake_button.button_up.connect(
-		func() -> void:
-			_is_load_brake_held = false # Mark as released
-			SimHub.get_store(&"Load Brake").set_value("Interface.AppliedLevel", 0.0)
-	)
 
-	# 2. Intercept GUI input events directly on the button
-	load_brake_button.gui_input.connect(
-		func(event: InputEvent) -> void:
-			# Only care about mouse wheel movements while the button is held down
-			if _is_load_brake_held and event is InputEventMouseButton and event.is_pressed():
+# ---------------------------------------------------------------------------
+# Scenario selection UI
+# ---------------------------------------------------------------------------
 
-				# Scroll Up: Increase spinbox value
-				if event.button_index == MOUSE_BUTTON_WHEEL_UP:
-					load_brake_spinbox.value += 1.0 # Adjust step size as needed
-					# Update the store immediately with the new value
-					SimHub.get_store(&"Load Brake").set_value("Interface.AppliedLevel", load_brake_spinbox.value / 100.0)
-					
-				# Scroll Down: Decrease spinbox value
-				elif event.button_index == MOUSE_BUTTON_WHEEL_DOWN:
-					load_brake_spinbox.value -= 1.0 # Adjust step size as needed
-					# Update the store immediately with the new value
-					SimHub.get_store(&"Load Brake").set_value("Interface.AppliedLevel", load_brake_spinbox.value / 100.0)
-	)
-	
-	SimHub.get_store(&"Sim").watch("Config.TimeScale", func(v) -> void: Engine.time_scale = v)
-	SimHub.get_store(&"Sim").watch("Config.PhysicsRate", func(v) -> void: Engine.physics_ticks_per_second = v)
+func _populate_scenario_ui() -> void:
+	scenario_option_button.clear()
+	for child in scenario_selection_container.get_children():
+		child.queue_free()
 
-func _process(_delta: float) -> void:
-	motor_brake_progress.value = _motor_brake.applied_nm / _motor_brake.max_torque_nm
-	load_brake_progress.value = _load_brake.applied_nm / _load_brake.max_torque_nm
+	for def in ScenarioRegistry.DEFINITIONS:
+		# Settings dropdown
+		scenario_option_button.add_item(def.display_name)
+		scenario_option_button.set_item_metadata(scenario_option_button.item_count - 1, def.id)
+
+		# Start screen button
+		var button := Button.new()
+		button.size_flags_horizontal = Control.SIZE_EXPAND_FILL
+		button.text = def.display_name
+		button.tooltip_text = def.description
+		button.icon = def.thumbnail
+		button.pressed.connect(_select_scenario.bind(def.id))
+		scenario_selection_container.add_child(button)
+
+	# No scenario is active yet
+	scenario_option_button.select(-1)
+
+
+func _select_item_by_id(option_button: OptionButton, id: StringName) -> void:
+	if String(id).is_empty():
+		option_button.select(-1)
+		return
+	for i in option_button.item_count:
+		if option_button.get_item_metadata(i) == id:
+			option_button.select(i)
+			return
+	push_warning("Scenario ID '%s' not found in OptionButton." % id)
+
+
+# ---------------------------------------------------------------------------
+# Scenario loading
+# ---------------------------------------------------------------------------
+
+func _select_scenario(id: StringName) -> void:
+	if id == _current_scenario_id:
+		return
+
+	var def: ScenarioDefinition = ScenarioRegistry.get_by_id(id)
+	if def == null:
+		push_error("Unknown scenario: %s" % id)
+		return
+
+	# 1. Tear down the previous scenario
+	_unload_scenario()
+	pause_button.button_pressed = false  # Triggers _set_paused(false)
+
+	# 2. Replace all stores with the scenario's set
+	SimHub.load_stores(def.stores)
+	_current_scenario_id = id
+
+	var sim_store: SimMemory = SimHub.get_store(&"Sim")
+	if sim_store == null:
+		push_error("Scenario '%s' does not define a 'Sim' store" % id)
+		return
+	_bind_sim_watchers(sim_store)
+	sim_store.set_value("Config.TimeScale", def.default_time_scale)
+	sim_store.set_value("Config.PhysicsRate", def.default_physics_rate)
+
+	# 3. Mount: simulation first, so the other scenes can find it
+	_mount(def.simulation_path, sim_root)
+	_mount(def.model_3d_path, model_3d_host)
+	_mount(def.drive_state_path, drive_state_host)
+
+	_tab_entries.clear()
+	for entry in def.settings_tabs:
+		var node: Node = _mount(entry.scene_path, tab_container)
+		if node == null:
+			continue
+		_tab_entries.append({
+			"node": node,
+			"title": entry.title if not entry.title.is_empty() else String(node.name),
+			"advanced": entry.advanced,
+		})
+
+	# 4. Keep the generic tab last, then rebuild the button bar to match
+	tab_container.move_child(simulation_tab, tab_container.get_child_count() - 1)
+	_rebuild_tab_buttons()
+
+	_select_item_by_id(scenario_option_button, id)
+
+	scenario_selection_container.hide()
+	model_viewport_container.show()
+
+
+func _bind_sim_watchers(sim_store: SimMemory) -> void:
+	sim_store.watch("Config.TimeScale", func(v) -> void: Engine.time_scale = v)
+	sim_store.watch("Config.PhysicsRate", func(v) -> void: Engine.physics_ticks_per_second = v)
+
+
+func _mount(path: String, host: Node) -> Node:
+	if path.is_empty():
+		return null
+	var scene: PackedScene = load(path)
+	if scene == null:
+		push_error("Could not load: %s" % path)
+		return null
+	var node: Node = scene.instantiate()
+	host.add_child(node)
+	_loaded_nodes.append(node)
+	return node
+
+
+func _unload_scenario() -> void:
+	# Reverse order: presentation first, simulation last
+	for i in range(_loaded_nodes.size() - 1, -1, -1):
+		var node: Node = _loaded_nodes[i]
+		if is_instance_valid(node):
+			node.get_parent().remove_child(node)
+			node.queue_free()
+	_loaded_nodes.clear()
+	_tab_entries.clear()
+
+
+# ---------------------------------------------------------------------------
+# Tab button bar
+# ---------------------------------------------------------------------------
+
+func _rebuild_tab_buttons() -> void:
+	for child in tab_button_bar.get_children():
+		tab_button_bar.remove_child(child)
+		child.queue_free()
+
+	var show_advanced: bool = enable_advanced_checkbox.button_pressed
+	var first_button: Button = null
+
+	for entry in _tab_entries:
+		if entry["advanced"] and not show_advanced:
+			continue
+		var button: Button = _create_tab_button(entry["title"], entry["node"])
+		if first_button == null:
+			first_button = button
+
+	# Generic tab is always last
+	var sim_button: Button = _create_tab_button("Simulation", simulation_tab)
+
+	var initial: Button = first_button if first_button != null else sim_button
+	initial.set_pressed_no_signal(true)
+	_show_tab(initial.get_meta(&"tab_node"))
+
+
+func _create_tab_button(title: String, tab: Control) -> Button:
+	var button := Button.new()
+	button.text = title
+	button.toggle_mode = true
+	button.button_group = _tab_button_group
+	button.size_flags_horizontal = Control.SIZE_EXPAND_FILL
+	button.set_meta(&"tab_node", tab)
+	button.pressed.connect(_show_tab.bind(tab))
+	settings_host.style_tab_button(button)
+	tab_button_bar.add_child(button)
+	return button
+
+
+func _show_tab(tab: Control) -> void:
+	var idx: int = tab_container.get_tab_idx_from_control(tab)
+	if idx >= 0:
+		tab_container.current_tab = idx
+
+
+# ---------------------------------------------------------------------------
+# Pause and step
+# ---------------------------------------------------------------------------
+
+func _set_paused(paused: bool) -> void:
+	_paused = paused
+	sim_root.process_mode = Node.PROCESS_MODE_DISABLED if paused else Node.PROCESS_MODE_INHERIT
+	step_button.disabled = not paused
+
+
+func _step_once() -> void:
+	if not _paused or _stepping:
+		return
+	_stepping = true
+	sim_root.process_mode = Node.PROCESS_MODE_INHERIT
+	await get_tree().physics_frame
+	sim_root.process_mode = Node.PROCESS_MODE_DISABLED
+	_stepping = false
+
+
+# ---------------------------------------------------------------------------
+# Licence popup
+# ---------------------------------------------------------------------------
+
+func _show_license() -> void:
+	var popup: Window = ABOUT_SCENE.instantiate()
+	get_tree().root.add_child(popup)
+	popup.close_requested.connect(popup.queue_free)
+
+	var label: RichTextLabel = popup.get_node("RichTextLabel")
+	label.clear()
+
+	label.append_text("[b]Godot Engine Copyright & License[/b]\n")
+	label.append_text("—".repeat(40) + "\n\n")
+	label.append_text(Engine.get_license_text() + "\n\n")
+
+	label.append_text("[b]Third-Party Engine Components[/b]\n")
+	label.append_text("—".repeat(40) + "\n")
+
+	for component in Engine.get_copyright_info():
+		label.append_text("\n[b]" + component["name"] + "[/b]\n")
+		for part in component["parts"]:
+			for holder in part["copyright"]:
+				label.append_text("© " + holder + "\n")
+			label.append_text("License: " + part["license"] + "\n")
+
+	popup.popup_centered()

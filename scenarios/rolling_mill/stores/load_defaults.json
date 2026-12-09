@@ -1,0 +1,20 @@
+{
+	"Config": {
+		"Inertia": {
+			"$type": "float",
+			"$default": 35.0,
+			"$min": 0.001,
+			"$max": 10000.0,
+			"$unit": "kg·m²",
+			"$description": "Load moment of inertia at the output shaft. It is reflected to the motor through the gear ratio squared."
+		},
+		"Friction": {
+			"$type": "float",
+			"$default": 0.06,
+			"$min": 0.0,
+			"$max": 100.0,
+			"$unit": "Nm·s/rad",
+			"$description": "Viscous friction coefficient of the load at the output shaft."
+		}
+	}
+}

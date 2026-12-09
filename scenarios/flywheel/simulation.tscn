@@ -1,0 +1,41 @@
+[gd_scene format=3 uid="uid://ps5f5yg0euok"]
+
+[ext_resource type="Script" uid="uid://dfi2im13n2fdh" path="res://scenarios/flywheel/simulation.gd" id="1_5qiwk"]
+[ext_resource type="Script" uid="uid://ec5qeophhnjg" path="res://simulation/drive.gd" id="1_tn2gb"]
+[ext_resource type="Script" uid="uid://ortpcjjdcd70" path="res://simulation/motor.gd" id="2_l7a6q"]
+[ext_resource type="Script" uid="uid://bs3yrvf3gpjkk" path="res://simulation/brake.gd" id="3_rq6ok"]
+[ext_resource type="Script" uid="uid://dgdyqrnjhdt66" path="res://simulation/gearbox.gd" id="4_y8rsh"]
+[ext_resource type="Script" uid="uid://cxsc5tgdtrj0i" path="res://simulation/rotational_load.gd" id="5_cjody"]
+
+[node name="Simulation" type="Node" unique_id=275982366 node_paths=PackedStringArray("drive", "motor", "motor_brake", "gearbox", "rotational_load", "load_brake")]
+script = ExtResource("1_5qiwk")
+drive = NodePath("Drive")
+motor = NodePath("Drive/Motor")
+motor_brake = NodePath("Drive/Motor/MotorBrake")
+gearbox = NodePath("Drive/Motor/Gearbox")
+rotational_load = NodePath("Drive/Motor/Gearbox/RotationalLoad")
+load_brake = NodePath("Drive/Motor/Gearbox/LoadBrake")
+
+[node name="Drive" type="Node" parent="." unique_id=1436477092]
+script = ExtResource("1_tn2gb")
+metadata/_custom_type_script = "uid://ec5qeophhnjg"
+
+[node name="Motor" type="Node" parent="Drive" unique_id=289035152]
+script = ExtResource("2_l7a6q")
+metadata/_custom_type_script = "uid://ortpcjjdcd70"
+
+[node name="MotorBrake" type="Node" parent="Drive/Motor" unique_id=1133250877]
+script = ExtResource("3_rq6ok")
+metadata/_custom_type_script = "uid://bs3yrvf3gpjkk"
+
+[node name="Gearbox" type="Node" parent="Drive/Motor" unique_id=993633358]
+script = ExtResource("4_y8rsh")
+metadata/_custom_type_script = "uid://dgdyqrnjhdt66"
+
+[node name="RotationalLoad" type="Node" parent="Drive/Motor/Gearbox" unique_id=1707678875]
+script = ExtResource("5_cjody")
+metadata/_custom_type_script = "uid://cxsc5tgdtrj0i"
+
+[node name="LoadBrake" type="Node" parent="Drive/Motor/Gearbox" unique_id=1313636653]
+script = ExtResource("3_rq6ok")
+metadata/_custom_type_script = "uid://bs3yrvf3gpjkk"

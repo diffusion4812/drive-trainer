@@ -1,0 +1,71 @@
+[gd_scene format=3 uid="uid://crcgw4rtop8mk"]
+
+[ext_resource type="PackedScene" uid="uid://c5mui2b47os1j" path="res://user_interface/control/LabeledSpinBox.tscn" id="1_c1x7j"]
+
+[node name="ScrollContainer" type="ScrollContainer" unique_id=1344313134]
+
+[node name="VBoxContainer" type="VBoxContainer" parent="." unique_id=949252697]
+layout_mode = 2
+size_flags_horizontal = 3
+size_flags_vertical = 3
+
+[node name="RatedTorque" parent="VBoxContainer" unique_id=329968586 instance=ExtResource("1_c1x7j")]
+layout_mode = 2
+label_text = "Rated torque"
+address = "Motor.Config.RatedTorque"
+
+[node name="PolePairs" parent="VBoxContainer" unique_id=1249296166 instance=ExtResource("1_c1x7j")]
+layout_mode = 2
+label_text = "Pole pairs"
+address = "Motor.Config.PolePairs"
+
+[node name="MagInductance" parent="VBoxContainer" unique_id=821724441 instance=ExtResource("1_c1x7j")]
+layout_mode = 2
+label_text = "Magnetising inductance"
+suffix = "H"
+address = "Motor.Config.MagInd"
+
+[node name="MagCurrent" parent="VBoxContainer" unique_id=2114890708 instance=ExtResource("1_c1x7j")]
+layout_mode = 2
+label_text = "Magnetising current"
+suffix = "A"
+address = "Motor.Config.MagCurr"
+
+[node name="Inertia" parent="VBoxContainer" unique_id=1463648202 instance=ExtResource("1_c1x7j")]
+layout_mode = 2
+label_text = "Motor inertia"
+suffix = "kg·m²"
+address = "Motor.Config.Inertia"
+
+[node name="Friction" parent="VBoxContainer" unique_id=872459444 instance=ExtResource("1_c1x7j")]
+layout_mode = 2
+label_text = "Motor friction"
+suffix = "N·m·s/rad"
+address = "Motor.Config.Friction"
+
+[node name="HSeparator" type="HSeparator" parent="VBoxContainer" unique_id=2005988653]
+layout_mode = 2
+
+[node name="BrakeRatedTorque" parent="VBoxContainer" unique_id=250827107 instance=ExtResource("1_c1x7j")]
+layout_mode = 2
+label_text = "Rated torque"
+suffix = "N·m"
+address = "Motor Brake.Config.RatedTorque"
+
+[node name="BrakeApplyRate" parent="VBoxContainer" unique_id=23140406 instance=ExtResource("1_c1x7j")]
+layout_mode = 2
+label_text = "Application rate"
+suffix = "N·m/s"
+address = "Motor Brake.Config.ApplyRate"
+
+[node name="BrakeReleaseRate" parent="VBoxContainer" unique_id=1616998644 instance=ExtResource("1_c1x7j")]
+layout_mode = 2
+label_text = "Release rate"
+suffix = "N·m/s"
+address = "Motor Brake.Config.ReleaseRate"
+
+[node name="BrakeStandstillDeadband" parent="VBoxContainer" unique_id=1822216738 instance=ExtResource("1_c1x7j")]
+layout_mode = 2
+label_text = "Standstill deadband"
+suffix = "rad/s"
+address = "Motor Brake.Config.StandstillDeadband"

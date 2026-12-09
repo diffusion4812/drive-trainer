@@ -1,0 +1,14 @@
+[gd_scene format=3 uid="uid://ce28pu2nxmwsd"]
+
+[ext_resource type="PackedScene" uid="uid://0s0kln03ebx" path="res://scenarios/components/motor.glb" id="1_336mh"]
+[ext_resource type="PackedScene" uid="uid://6dpr38ot78g6" path="res://scenarios/components/gearbox.glb" id="2_os4do"]
+[ext_resource type="PackedScene" uid="uid://qhp20lfugo8k" path="res://scenarios/components/flywheel.glb" id="3_tlaw2"]
+
+[node name="Flywheel" type="Node3D" unique_id=1009825607]
+
+[node name="motor" parent="." unique_id=476743167 instance=ExtResource("1_336mh")]
+
+[node name="gearbox" parent="." unique_id=1997074901 instance=ExtResource("2_os4do")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.2, 0, 0)
+
+[node name="flywheel" parent="." unique_id=471166574 instance=ExtResource("3_tlaw2")]

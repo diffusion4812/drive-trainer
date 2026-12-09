@@ -55,6 +55,26 @@ func load_definitions(file_path: String) -> bool:
 	return true
 
 
+## Removes all tags, definitions and watchers whose owners are gone.
+## Keeps watchers that are still valid (e.g. those registered by main.gd).
+func clear_definitions() -> void:
+	values.clear()
+	defaults.clear()
+	_types.clear()
+	_meta.clear()
+	_prune_watchers()
+
+
+func _prune_watchers() -> void:
+	for path in _watchers.keys():
+		var list: Array = _watchers[path]
+		for i in range(list.size() - 1, -1, -1):
+			if not list[i].is_valid():
+				list.remove_at(i)
+		if list.is_empty():
+			_watchers.erase(path)
+
+
 func _define_group(group: Dictionary, prefix: String) -> void:
 	for key in group:
 		var key_str := String(key)
@@ -126,6 +146,19 @@ func reset_to_defaults() -> void:
 	for path in defaults:
 		set_value(path, defaults[path])
 
+
+## Replace all definitions with a new set and push the defaults to watchers.
+func reload_definitions(file_path: String) -> bool:
+	clear_definitions()
+	if not load_definitions(file_path):
+		return false
+	for path in defaults:
+		values[path] = defaults[path]
+		tag_changed.emit(path, values[path])
+		for cb: Callable in _watchers.get(path, []).duplicate():
+			if cb.is_valid():
+				cb.call(values[path])
+	return true
 
 # --------------------------------------------------------------- Metadata
 
