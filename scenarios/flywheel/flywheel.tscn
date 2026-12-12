@@ -1,10 +1,15 @@
 [gd_scene format=3 uid="uid://ce28pu2nxmwsd"]
 
 [ext_resource type="PackedScene" uid="uid://0s0kln03ebx" path="res://scenarios/components/motor.glb" id="1_336mh"]
+[ext_resource type="Script" uid="uid://bqfds55hnloba" path="res://scenarios/flywheel/flywheel.gd" id="1_plggb"]
 [ext_resource type="PackedScene" uid="uid://6dpr38ot78g6" path="res://scenarios/components/gearbox.glb" id="2_os4do"]
 [ext_resource type="PackedScene" uid="uid://qhp20lfugo8k" path="res://scenarios/components/flywheel.glb" id="3_tlaw2"]
 
-[node name="Flywheel" type="Node3D" unique_id=1009825607]
+[node name="Flywheel" type="Node3D" unique_id=1009825607 node_paths=PackedStringArray("motor", "gearbox", "flywheel")]
+script = ExtResource("1_plggb")
+motor = NodePath("motor")
+gearbox = NodePath("gearbox")
+flywheel = NodePath("flywheel")
 
 [node name="motor" parent="." unique_id=476743167 instance=ExtResource("1_336mh")]
 
@@ -12,3 +17,7 @@
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.2, 0, 0)
 
 [node name="flywheel" parent="." unique_id=471166574 instance=ExtResource("3_tlaw2")]
+
+[node name="DirectionalLight3D" type="DirectionalLight3D" parent="." unique_id=1315761500]
+transform = Transform3D(1, 0, 0, 0, -4.371139e-08, 1, 0, -1, -4.371139e-08, 0, 0, 0)
+shadow_enabled = true

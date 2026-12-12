@@ -14,5 +14,6 @@ metadata/_custom_type_script = "uid://d0rk63t8ma2w0"
 script = ExtResource("1_avxjx")
 id = &"rolling_mill"
 display_name = "Rolling Mill"
+model_3d_path = "uid://c42hfphbdoxdx"
 stores = Array[ExtResource("3_owml3")]([SubResource("Resource_5vw27")])
 metadata/_custom_type_script = "uid://dbcne73pxilb8"

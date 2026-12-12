@@ -1,7 +1,13 @@
 class_name Gearbox extends Node
 
 ## Transmission properties
-var ratio      : float = -5.0    # Reduction ratio (e.g., 5:1)
+var ratio      : float = -5.0:    # Reduction ratio (e.g., 5:1)
+	set(v):
+		if is_zero_approx(v):
+			ratio = 0.00001
+		else:
+			ratio = v
+
 var efficiency : float = 0.96   # 0.0 to 1.0
 var inertia    : float = 0.02   # Internal gears inertia (kg·m²)
 var friction   : float = 0.005  # Internal viscous friction

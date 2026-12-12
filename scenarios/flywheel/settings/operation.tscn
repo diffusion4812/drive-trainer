@@ -7,25 +7,57 @@
 
 [sub_resource type="StyleBoxEmpty" id="StyleBoxEmpty_ggsr7"]
 
-[node name="ScrollContainer" type="ScrollContainer" unique_id=2014293101]
+[node name="MarginContainer" type="MarginContainer" unique_id=1301868509]
 anchors_preset = 15
 anchor_right = 1.0
 anchor_bottom = 1.0
 grow_horizontal = 2
 grow_vertical = 2
+theme_override_constants/margin_left = 8
+theme_override_constants/margin_top = 8
+theme_override_constants/margin_right = 8
+theme_override_constants/margin_bottom = 8
 script = ExtResource("1_0kudr")
 
-[node name="VBoxContainer" type="VBoxContainer" parent="." unique_id=1764295364]
+[node name="ScrollContainer" type="ScrollContainer" parent="." unique_id=2014293101]
+layout_mode = 2
+
+[node name="VBoxContainer" type="VBoxContainer" parent="ScrollContainer" unique_id=1764295364]
 layout_mode = 2
 size_flags_horizontal = 3
 
-[node name="InterfaceParams" type="VBoxContainer" parent="VBoxContainer" unique_id=1917955063]
+[node name="InterfaceParams" type="VBoxContainer" parent="ScrollContainer/VBoxContainer" unique_id=1917955063]
 unique_name_in_owner = true
 layout_mode = 2
 size_flags_horizontal = 3
 size_flags_vertical = 3
 
-[node name="SpdRef" parent="VBoxContainer/InterfaceParams" unique_id=329968586 instance=ExtResource("1_ggsr7")]
+[node name="DriveState" type="HBoxContainer" parent="ScrollContainer/VBoxContainer/InterfaceParams" unique_id=1843433230]
+layout_mode = 2
+
+[node name="Label" type="Label" parent="ScrollContainer/VBoxContainer/InterfaceParams/DriveState" unique_id=644858403]
+custom_minimum_size = Vector2(200, 0)
+layout_mode = 2
+size_flags_horizontal = 3
+text = "Drive state"
+
+[node name="HBoxContainer" type="HBoxContainer" parent="ScrollContainer/VBoxContainer/InterfaceParams/DriveState" unique_id=1794481321]
+custom_minimum_size = Vector2(160, 0)
+layout_mode = 2
+
+[node name="RunButton" type="Button" parent="ScrollContainer/VBoxContainer/InterfaceParams/DriveState/HBoxContainer" unique_id=1666973420]
+layout_mode = 2
+size_flags_horizontal = 3
+toggle_mode = true
+text = "Run"
+
+[node name="IdleButton" type="Button" parent="ScrollContainer/VBoxContainer/InterfaceParams/DriveState/HBoxContainer" unique_id=300962303]
+layout_mode = 2
+size_flags_horizontal = 3
+toggle_mode = true
+text = "Idle"
+
+[node name="SpdRef" parent="ScrollContainer/VBoxContainer/InterfaceParams" unique_id=329968586 instance=ExtResource("1_ggsr7")]
 layout_mode = 2
 label_text = "Speed reference"
 suffix = "rpm"
@@ -33,7 +65,7 @@ min_value = -500.0
 max_value = 500.0
 address = "Drive.Interface.SpdRef"
 
-[node name="AddTrq" parent="VBoxContainer/InterfaceParams" unique_id=94360672 instance=ExtResource("1_ggsr7")]
+[node name="AddTrq" parent="ScrollContainer/VBoxContainer/InterfaceParams" unique_id=94360672 instance=ExtResource("1_ggsr7")]
 layout_mode = 2
 label_text = "Additional torque"
 suffix = "Nm"
@@ -41,14 +73,14 @@ min_value = -500.0
 max_value = 500.0
 address = "Drive.Interface.AddTrq"
 
-[node name="SPCPosLim" parent="VBoxContainer/InterfaceParams" unique_id=1519865362 instance=ExtResource("1_ggsr7")]
+[node name="SPCPosLim" parent="ScrollContainer/VBoxContainer/InterfaceParams" unique_id=1519865362 instance=ExtResource("1_ggsr7")]
 layout_mode = 2
 label_text = "Speed controller upper limit"
 suffix = "Nm"
 max_value = 500.0
 address = "Drive.Interface.SPCTrqLimPos"
 
-[node name="SPCNegLim" parent="VBoxContainer/InterfaceParams" unique_id=2015384908 instance=ExtResource("1_ggsr7")]
+[node name="SPCNegLim" parent="ScrollContainer/VBoxContainer/InterfaceParams" unique_id=2015384908 instance=ExtResource("1_ggsr7")]
 layout_mode = 2
 label_text = "Speed controller lower limit"
 suffix = "Nm"
@@ -56,72 +88,72 @@ min_value = -500.0
 max_value = 0.0
 address = "Drive.Interface.SPCTrqLimNeg"
 
-[node name="HSeparator" type="HSeparator" parent="VBoxContainer" unique_id=416424544]
+[node name="HSeparator" type="HSeparator" parent="ScrollContainer/VBoxContainer" unique_id=416424544]
 layout_mode = 2
 
-[node name="MotorBrakeParams" type="VBoxContainer" parent="VBoxContainer" unique_id=875001097]
+[node name="MotorBrakeParams" type="VBoxContainer" parent="ScrollContainer/VBoxContainer" unique_id=875001097]
 unique_name_in_owner = true
 layout_mode = 2
 
-[node name="HBoxContainer" type="HBoxContainer" parent="VBoxContainer/MotorBrakeParams" unique_id=236688991]
+[node name="HBoxContainer" type="HBoxContainer" parent="ScrollContainer/VBoxContainer/MotorBrakeParams" unique_id=236688991]
 layout_mode = 2
 
-[node name="Label" type="Label" parent="VBoxContainer/MotorBrakeParams/HBoxContainer" unique_id=1754572159]
+[node name="Label" type="Label" parent="ScrollContainer/VBoxContainer/MotorBrakeParams/HBoxContainer" unique_id=1754572159]
 custom_minimum_size = Vector2(200, 0)
 layout_mode = 2
 size_flags_horizontal = 3
 text = "Motor holding brake"
 
-[node name="PanelContainer" type="PanelContainer" parent="VBoxContainer/MotorBrakeParams/HBoxContainer" unique_id=574544661]
+[node name="PanelContainer" type="PanelContainer" parent="ScrollContainer/VBoxContainer/MotorBrakeParams/HBoxContainer" unique_id=574544661]
 custom_minimum_size = Vector2(160, 0)
 layout_mode = 2
 theme_override_styles/panel = SubResource("StyleBoxEmpty_0kudr")
 
-[node name="Button" type="Button" parent="VBoxContainer/MotorBrakeParams/HBoxContainer/PanelContainer" unique_id=136562140]
+[node name="Button" type="Button" parent="ScrollContainer/VBoxContainer/MotorBrakeParams/HBoxContainer/PanelContainer" unique_id=136562140]
 custom_minimum_size = Vector2(160, 0)
 layout_mode = 2
 toggle_mode = true
 text = "Apply"
 
-[node name="ProgressBar" type="ProgressBar" parent="VBoxContainer/MotorBrakeParams/HBoxContainer/PanelContainer" unique_id=272750712]
+[node name="ProgressBar" type="ProgressBar" parent="ScrollContainer/VBoxContainer/MotorBrakeParams/HBoxContainer/PanelContainer" unique_id=272750712]
 layout_mode = 2
 size_flags_vertical = 8
 max_value = 1.0
 show_percentage = false
 
-[node name="LoadBrakeParams" type="VBoxContainer" parent="VBoxContainer" unique_id=687177214]
+[node name="LoadBrakeParams" type="VBoxContainer" parent="ScrollContainer/VBoxContainer" unique_id=687177214]
 unique_name_in_owner = true
 layout_mode = 2
 
-[node name="HBoxContainer" type="HBoxContainer" parent="VBoxContainer/LoadBrakeParams" unique_id=1110858236]
+[node name="HBoxContainer" type="HBoxContainer" parent="ScrollContainer/VBoxContainer/LoadBrakeParams" unique_id=1110858236]
 layout_mode = 2
 
-[node name="Label" type="Label" parent="VBoxContainer/LoadBrakeParams/HBoxContainer" unique_id=1918467940]
+[node name="Label" type="Label" parent="ScrollContainer/VBoxContainer/LoadBrakeParams/HBoxContainer" unique_id=1918467940]
 custom_minimum_size = Vector2(200, 0)
 layout_mode = 2
 size_flags_horizontal = 3
 text = "Load brake"
 
-[node name="HBoxContainer" type="HBoxContainer" parent="VBoxContainer/LoadBrakeParams/HBoxContainer" unique_id=1841982656]
+[node name="HBoxContainer" type="HBoxContainer" parent="ScrollContainer/VBoxContainer/LoadBrakeParams/HBoxContainer" unique_id=1841982656]
 custom_minimum_size = Vector2(160, 0)
 layout_mode = 2
 
-[node name="SpinBox" type="SpinBox" parent="VBoxContainer/LoadBrakeParams/HBoxContainer/HBoxContainer" unique_id=1622058485]
+[node name="SpinBox" type="SpinBox" parent="ScrollContainer/VBoxContainer/LoadBrakeParams/HBoxContainer/HBoxContainer" unique_id=1622058485]
 layout_mode = 2
 size_flags_horizontal = 3
 allow_greater = true
 allow_lesser = true
 suffix = "%"
 
-[node name="PanelContainer" type="PanelContainer" parent="VBoxContainer/LoadBrakeParams/HBoxContainer/HBoxContainer" unique_id=1004654480]
+[node name="PanelContainer" type="PanelContainer" parent="ScrollContainer/VBoxContainer/LoadBrakeParams/HBoxContainer/HBoxContainer" unique_id=1004654480]
 layout_mode = 2
 theme_override_styles/panel = SubResource("StyleBoxEmpty_ggsr7")
 
-[node name="Button" type="Button" parent="VBoxContainer/LoadBrakeParams/HBoxContainer/HBoxContainer/PanelContainer" unique_id=787615622]
+[node name="Button" type="Button" parent="ScrollContainer/VBoxContainer/LoadBrakeParams/HBoxContainer/HBoxContainer/PanelContainer" unique_id=787615622]
 layout_mode = 2
 text = "Apply"
 
-[node name="ProgressBar" type="ProgressBar" parent="VBoxContainer/LoadBrakeParams/HBoxContainer/HBoxContainer/PanelContainer" unique_id=536950114]
+[node name="ProgressBar" type="ProgressBar" parent="ScrollContainer/VBoxContainer/LoadBrakeParams/HBoxContainer/HBoxContainer/PanelContainer" unique_id=536950114]
 layout_mode = 2
 size_flags_vertical = 8
 max_value = 1.0

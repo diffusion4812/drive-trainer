@@ -2,12 +2,11 @@
 
 [ext_resource type="Script" uid="uid://2n1ltdp7frdd" path="res://main.gd" id="1_xtmsi"]
 [ext_resource type="Script" uid="uid://d8xda6ygh22h" path="res://user_interface/plot/LivePlot.gd" id="2_rpqi1"]
-[ext_resource type="Script" uid="uid://dpu35bio27g2h" path="res://user_interface/drive.gd" id="3_x0cd2"]
+[ext_resource type="Script" uid="uid://dpu35bio27g2h" path="res://user_interface/drive_state_container.gd" id="3_x0cd2"]
 [ext_resource type="Script" uid="uid://tvx6l01sgpor" path="res://user_interface/plot/LivePlotSignalList.gd" id="4_3hf6u"]
 [ext_resource type="Script" uid="uid://b6mdcx4jkq7de" path="res://scenarios/components/orbit_controller.gd" id="6_8s4c3"]
 [ext_resource type="Script" uid="uid://c57ssgb2vkj05" path="res://scenarios/components/information_icon.gd" id="9_8s4c3"]
 [ext_resource type="Script" uid="uid://brk0ct2abrcxp" path="res://user_interface/control/TabContainerButtons.gd" id="10_3slyh"]
-[ext_resource type="PackedScene" uid="uid://c5mui2b47os1j" path="res://user_interface/control/LabeledSpinBox.tscn" id="11_xtmsi"]
 
 [sub_resource type="StyleBoxFlat" id="StyleBoxFlat_82xsv"]
 bg_color = Color(0.1764706, 0.1764706, 0.1764706, 1)
@@ -144,18 +143,21 @@ plot_node_path = NodePath("../../../PanelContainer/MarginContainer/VBoxContainer
 metadata/_tab_index = 0
 
 [node name="VBoxContainer" type="VBoxContainer" parent="MarginContainer/HSplitContainer/VSplitContainer/PanelContainer2/TabContainer/Signals" unique_id=143238488]
+visible = false
 layout_mode = 2
 
-[node name="DriveVisuals" type="Panel" parent="MarginContainer/HSplitContainer/VSplitContainer/PanelContainer2/TabContainer" unique_id=1821666800]
+[node name="DriveVisuals" type="Panel" parent="MarginContainer/HSplitContainer/VSplitContainer/PanelContainer2/TabContainer" unique_id=1821666800 node_paths=PackedStringArray("content")]
 clip_contents = true
 layout_mode = 2
 theme_override_styles/panel = SubResource("StyleBoxFlat_getpj")
 script = ExtResource("3_x0cd2")
-design_size = Vector2(1560, 600)
+content = NodePath("DriveStateHost")
+background_color = Color(0.12941177, 0.12941177, 0.12941177, 1)
 max_zoom = 4.0
 metadata/_tab_index = 1
 
 [node name="DriveStateHost" type="Control" parent="MarginContainer/HSplitContainer/VSplitContainer/PanelContainer2/TabContainer/DriveVisuals" unique_id=688473352]
+unique_name_in_owner = true
 anchors_preset = 0
 offset_right = 40.0
 offset_bottom = 40.0
@@ -197,9 +199,19 @@ size_flags_vertical = 3
 size_flags_stretch_ratio = 0.5
 theme_override_styles/panel = SubResource("StyleBoxFlat_074og")
 
-[node name="ScenarioSelectionContainer" type="HBoxContainer" parent="MarginContainer/HSplitContainer/VSplitContainer2/PanelContainer" unique_id=1487468077]
+[node name="ScenarioSelectionVBoxContainer" type="VBoxContainer" parent="MarginContainer/HSplitContainer/VSplitContainer2/PanelContainer" unique_id=971341336]
 unique_name_in_owner = true
 layout_mode = 2
+
+[node name="Label" type="Label" parent="MarginContainer/HSplitContainer/VSplitContainer2/PanelContainer/ScenarioSelectionVBoxContainer" unique_id=1134414220]
+layout_mode = 2
+text = "Scenario"
+horizontal_alignment = 1
+
+[node name="ScenarioSelectionHBoxContainer" type="HBoxContainer" parent="MarginContainer/HSplitContainer/VSplitContainer2/PanelContainer/ScenarioSelectionVBoxContainer" unique_id=1487468077]
+unique_name_in_owner = true
+layout_mode = 2
+size_flags_vertical = 3
 
 [node name="ModelViewportContainer" type="SubViewportContainer" parent="MarginContainer/HSplitContainer/VSplitContainer2/PanelContainer" unique_id=2095275346]
 unique_name_in_owner = true
@@ -343,16 +355,43 @@ layout_mode = 2
 size_flags_horizontal = 3
 size_flags_vertical = 3
 
-[node name="TimeScaleSpinBox" parent="MarginContainer/HSplitContainer/VSplitContainer2/PanelContainer2/MarginContainer/VBoxContainer/SettingsHost/Tabs/Simulation/ScrollContainer/VBoxContainer" unique_id=222967684 instance=ExtResource("11_xtmsi")]
+[node name="TimeScaleSpinBox" type="HBoxContainer" parent="MarginContainer/HSplitContainer/VSplitContainer2/PanelContainer2/MarginContainer/VBoxContainer/SettingsHost/Tabs/Simulation/ScrollContainer/VBoxContainer" unique_id=222967684]
+unique_name_in_owner = true
+custom_minimum_size = Vector2(0, 32)
 layout_mode = 2
-label_text = "Time scale"
-address = "Sim.Config.TimeScale"
 
-[node name="PhysicsRateSpinBox" parent="MarginContainer/HSplitContainer/VSplitContainer2/PanelContainer2/MarginContainer/VBoxContainer/SettingsHost/Tabs/Simulation/ScrollContainer/VBoxContainer" unique_id=226729043 instance=ExtResource("11_xtmsi")]
+[node name="Label" type="Label" parent="MarginContainer/HSplitContainer/VSplitContainer2/PanelContainer2/MarginContainer/VBoxContainer/SettingsHost/Tabs/Simulation/ScrollContainer/VBoxContainer/TimeScaleSpinBox" unique_id=932703059]
+custom_minimum_size = Vector2(200, 0)
 layout_mode = 2
-label_text = "Physics rate"
+size_flags_horizontal = 3
+text = "Time scale"
+
+[node name="SpinBox" type="SpinBox" parent="MarginContainer/HSplitContainer/VSplitContainer2/PanelContainer2/MarginContainer/VBoxContainer/SettingsHost/Tabs/Simulation/ScrollContainer/VBoxContainer/TimeScaleSpinBox" unique_id=1700645416]
+custom_minimum_size = Vector2(160, 0)
+layout_mode = 2
+max_value = 3.0
+step = 0.05
+allow_greater = true
+allow_lesser = true
+format = "%.1f"
+
+[node name="PhysicsRateSpinBox" type="HBoxContainer" parent="MarginContainer/HSplitContainer/VSplitContainer2/PanelContainer2/MarginContainer/VBoxContainer/SettingsHost/Tabs/Simulation/ScrollContainer/VBoxContainer" unique_id=226729043]
+unique_name_in_owner = true
+custom_minimum_size = Vector2(0, 32)
+layout_mode = 2
+
+[node name="Label" type="Label" parent="MarginContainer/HSplitContainer/VSplitContainer2/PanelContainer2/MarginContainer/VBoxContainer/SettingsHost/Tabs/Simulation/ScrollContainer/VBoxContainer/PhysicsRateSpinBox" unique_id=997915179]
+custom_minimum_size = Vector2(200, 0)
+layout_mode = 2
+size_flags_horizontal = 3
+text = "Physics rate"
+
+[node name="SpinBox" type="SpinBox" parent="MarginContainer/HSplitContainer/VSplitContainer2/PanelContainer2/MarginContainer/VBoxContainer/SettingsHost/Tabs/Simulation/ScrollContainer/VBoxContainer/PhysicsRateSpinBox" unique_id=839064311]
+custom_minimum_size = Vector2(160, 0)
+layout_mode = 2
+allow_greater = true
+allow_lesser = true
 suffix = "fps"
-address = "Sim.Config.PhysicsRate"
 
 [node name="AdvancedFeaturesCheckbox" type="HBoxContainer" parent="MarginContainer/HSplitContainer/VSplitContainer2/PanelContainer2/MarginContainer/VBoxContainer/SettingsHost/Tabs/Simulation/ScrollContainer/VBoxContainer" unique_id=1273085596]
 unique_name_in_owner = true

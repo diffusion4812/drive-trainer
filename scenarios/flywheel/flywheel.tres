@@ -10,17 +10,77 @@ scene_path = "uid://bu2nqsqryhiok"
 title = "Operation"
 metadata/_custom_type_script = "uid://dnphw7w73bjwx"
 
-[sub_resource type="Resource" id="Resource_w26jk"]
+[sub_resource type="Resource" id="Resource_dsytd"]
+script = ExtResource("2_deitp")
+scene_path = "uid://bi32oi6jmfklg"
+title = "Drive"
+advanced = true
+metadata/_custom_type_script = "uid://dnphw7w73bjwx"
+
+[sub_resource type="Resource" id="Resource_kek77"]
+script = ExtResource("2_deitp")
+scene_path = "uid://crcgw4rtop8mk"
+title = "Motor"
+advanced = true
+metadata/_custom_type_script = "uid://dnphw7w73bjwx"
+
+[sub_resource type="Resource" id="Resource_4c57u"]
+script = ExtResource("2_deitp")
+scene_path = "uid://bu5uhcwy4wow"
+title = "Gearbox"
+advanced = true
+metadata/_custom_type_script = "uid://dnphw7w73bjwx"
+
+[sub_resource type="Resource" id="Resource_efxa6"]
+script = ExtResource("2_deitp")
+scene_path = "uid://4antnl2kladr"
+title = "Load"
+advanced = true
+metadata/_custom_type_script = "uid://dnphw7w73bjwx"
+
+[sub_resource type="Resource" id="Resource_tp4qk"]
 script = ExtResource("3_dsytd")
-store_name = &"Sim"
-definition_path = "res://scenarios/flywheel/stores/sim_defaults.json"
+store_name = &"Drive"
+definition_path = "res://scenarios/flywheel/stores/drive_defaults.json"
+metadata/_custom_type_script = "uid://d0rk63t8ma2w0"
+
+[sub_resource type="Resource" id="Resource_ieo5e"]
+script = ExtResource("3_dsytd")
+store_name = &"Motor"
+definition_path = "res://scenarios/flywheel/stores/motor_defaults.json"
+metadata/_custom_type_script = "uid://d0rk63t8ma2w0"
+
+[sub_resource type="Resource" id="Resource_rvm1k"]
+script = ExtResource("3_dsytd")
+store_name = &"Motor Brake"
+definition_path = "res://scenarios/flywheel/stores/motor_brake_defaults.json"
+metadata/_custom_type_script = "uid://d0rk63t8ma2w0"
+
+[sub_resource type="Resource" id="Resource_80vy1"]
+script = ExtResource("3_dsytd")
+store_name = &"Gearbox"
+definition_path = "res://scenarios/flywheel/stores/gearbox_defaults.json"
+metadata/_custom_type_script = "uid://d0rk63t8ma2w0"
+
+[sub_resource type="Resource" id="Resource_dg77c"]
+script = ExtResource("3_dsytd")
+store_name = &"Load"
+definition_path = "res://scenarios/flywheel/stores/load_defaults.json"
+metadata/_custom_type_script = "uid://d0rk63t8ma2w0"
+
+[sub_resource type="Resource" id="Resource_ycdy4"]
+script = ExtResource("3_dsytd")
+store_name = &"Load Brake"
+definition_path = "res://scenarios/flywheel/stores/load_brake_defaults.json"
 metadata/_custom_type_script = "uid://d0rk63t8ma2w0"
 
 [resource]
 script = ExtResource("1_jngrr")
 id = &"flywheel"
 display_name = "Flywheel"
+simulation_path = "uid://ps5f5yg0euok"
 model_3d_path = "uid://ce28pu2nxmwsd"
-settings_tabs = Array[ExtResource("2_deitp")]([SubResource("Resource_5vw27")])
-stores = Array[ExtResource("3_dsytd")]([SubResource("Resource_w26jk")])
+drive_state_path = "uid://b64qxyn3jkkkw"
+settings_tabs = Array[ExtResource("2_deitp")]([SubResource("Resource_5vw27"), SubResource("Resource_dsytd"), SubResource("Resource_kek77"), SubResource("Resource_4c57u"), SubResource("Resource_efxa6")])
+stores = Array[ExtResource("3_dsytd")]([SubResource("Resource_tp4qk"), SubResource("Resource_ieo5e"), SubResource("Resource_rvm1k"), SubResource("Resource_80vy1"), SubResource("Resource_dg77c"), SubResource("Resource_ycdy4")])
 metadata/_custom_type_script = "uid://dbcne73pxilb8"

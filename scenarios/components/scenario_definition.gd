@@ -1,4 +1,3 @@
-# res://scenarios/scenario_definition.gd
 class_name ScenarioDefinition
 extends Resource
 
@@ -13,8 +12,5 @@ extends Resource
 @export_file("*.tscn") var drive_state_path: String # -> DriveStateHost
 @export var settings_tabs: Array[SettingsTabEntry] = []
 
-@export_group("Simulation Defaults")
-@export var default_time_scale: float = 1.0
-@export var default_physics_rate: int = 120
-
+@export_group("Stores")
 @export var stores: Array[StoreDefinition] = []

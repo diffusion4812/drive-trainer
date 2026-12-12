@@ -1,7 +1,8 @@
 extends Control
 
 # --- Scenario selection ---
-@onready var scenario_selection_container: Control = %ScenarioSelectionContainer
+@onready var scenario_selection_vbox_container: VBoxContainer = %ScenarioSelectionVBoxContainer
+@onready var scenario_selection_hbox_container: HBoxContainer = %ScenarioSelectionHBoxContainer
 @onready var scenario_option_button: OptionButton = %ScenarioOptionButton/OptionButton
 @onready var model_viewport_container: SubViewportContainer = %ModelViewportContainer
 
@@ -19,6 +20,8 @@ extends Control
 @onready var step_button: Button = %ControlStrip/SimStepButton
 @onready var license_button: Button = %SimButtons/Licence
 @onready var reset_button: Button = %SimButtons/Reset
+@onready var time_scale_spinbox: SpinBox = %TimeScaleSpinBox/SpinBox
+@onready var physics_rate_spinbox: SpinBox = %PhysicsRateSpinBox/SpinBox
 @onready var enable_advanced_checkbox: CheckButton = %AdvancedFeaturesCheckbox/CheckButton
 
 const ABOUT_SCENE: PackedScene = preload("res://user_interface/license/license.tscn")
@@ -46,6 +49,11 @@ func _ready() -> void:
 	license_button.pressed.connect(_show_license)
 	reset_button.pressed.connect(func() -> void: SimHub.reset_all())
 
+	time_scale_spinbox.value_changed.connect(func(v: float) -> void: Engine.time_scale = v)
+	time_scale_spinbox.set_value_no_signal(Engine.time_scale)
+	physics_rate_spinbox.value_changed.connect(func(v: float) -> void: Engine.physics_ticks_per_second = int(v))
+	physics_rate_spinbox.set_value_no_signal(float(Engine.physics_ticks_per_second))
+
 	enable_advanced_checkbox.toggled.connect(func(_v: bool) -> void:
 		_rebuild_tab_buttons()
 	)
@@ -54,14 +62,13 @@ func _ready() -> void:
 	_tab_button_group.allow_unpress = false
 	_rebuild_tab_buttons()
 
-
 # ---------------------------------------------------------------------------
 # Scenario selection UI
 # ---------------------------------------------------------------------------
 
 func _populate_scenario_ui() -> void:
 	scenario_option_button.clear()
-	for child in scenario_selection_container.get_children():
+	for child in scenario_selection_hbox_container.get_children():
 		child.queue_free()
 
 	for def in ScenarioRegistry.DEFINITIONS:
@@ -76,7 +83,7 @@ func _populate_scenario_ui() -> void:
 		button.tooltip_text = def.description
 		button.icon = def.thumbnail
 		button.pressed.connect(_select_scenario.bind(def.id))
-		scenario_selection_container.add_child(button)
+		scenario_selection_hbox_container.add_child(button)
 
 	# No scenario is active yet
 	scenario_option_button.select(-1)
@@ -114,14 +121,6 @@ func _select_scenario(id: StringName) -> void:
 	SimHub.load_stores(def.stores)
 	_current_scenario_id = id
 
-	var sim_store: SimMemory = SimHub.get_store(&"Sim")
-	if sim_store == null:
-		push_error("Scenario '%s' does not define a 'Sim' store" % id)
-		return
-	_bind_sim_watchers(sim_store)
-	sim_store.set_value("Config.TimeScale", def.default_time_scale)
-	sim_store.set_value("Config.PhysicsRate", def.default_physics_rate)
-
 	# 3. Mount: simulation first, so the other scenes can find it
 	_mount(def.simulation_path, sim_root)
 	_mount(def.model_3d_path, model_3d_host)
@@ -144,14 +143,8 @@ func _select_scenario(id: StringName) -> void:
 
 	_select_item_by_id(scenario_option_button, id)
 
-	scenario_selection_container.hide()
+	scenario_selection_vbox_container.hide()
 	model_viewport_container.show()
-
-
-func _bind_sim_watchers(sim_store: SimMemory) -> void:
-	sim_store.watch("Config.TimeScale", func(v) -> void: Engine.time_scale = v)
-	sim_store.watch("Config.PhysicsRate", func(v) -> void: Engine.physics_ticks_per_second = v)
-
 
 func _mount(path: String, host: Node) -> Node:
 	if path.is_empty():
@@ -197,6 +190,9 @@ func _rebuild_tab_buttons() -> void:
 			first_button = button
 
 	# Generic tab is always last
+	var spacer: Control = Control.new()
+	spacer.size_flags_horizontal = Control.SIZE_EXPAND_FILL
+	tab_button_bar.add_child(spacer)
 	var sim_button: Button = _create_tab_button("Simulation", simulation_tab)
 
 	var initial: Button = first_button if first_button != null else sim_button
@@ -209,7 +205,7 @@ func _create_tab_button(title: String, tab: Control) -> Button:
 	button.text = title
 	button.toggle_mode = true
 	button.button_group = _tab_button_group
-	button.size_flags_horizontal = Control.SIZE_EXPAND_FILL
+	#button.size_flags_horizontal = Control.SIZE_EXPAND_FILL
 	button.set_meta(&"tab_node", tab)
 	button.pressed.connect(_show_tab.bind(tab))
 	settings_host.style_tab_button(button)

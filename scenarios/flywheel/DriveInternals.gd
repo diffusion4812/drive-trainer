@@ -36,8 +36,8 @@ const BLOCKS := {
 		1: ["%.0f rpm/s", ["ramp_rpm_s"]],
 	},
 	"SpeedController": {
-		1: ["P %.1f Nm", ["spc_nm_p"]],
-		2: ["I %.1f Nm", ["spc_nm_i"]],
+		1: ["P: %.1f Nm", ["spc_nm_p"]],
+		2: ["I: %.1f Nm", ["spc_nm_i"]],
 	},
 	"TorqueLimit": {
 		1: ["pos: %.0f Nm", ["spc_limit_p_nm"]],
@@ -90,11 +90,18 @@ const STATUS := [
 const STATUS_IDLE := {"text": "All limiters inactive: Iq = PI output + feedforward", "col": COL_GREY}
 
 # ── Runtime state ──────────────────────────────────────────────────────────
+var _sim: FlywheelSimulation
 var _nodes: Dictionary = {}    # node name -> Node (only nodes that were found)
 var _styles: Dictionary = {}   # block name -> {sb, border, fill}
 var _warned: Dictionary = {}   # signal keys already reported as missing
 
 func _ready() -> void:
+	_sim = get_tree().get_first_node_in_group(&"scenario_simulation") as FlywheelSimulation
+	if _sim == null:
+		push_error("%s requires a FlywheelSimulation in group 'scenario_simulation'" % name)
+		set_process(false)
+		return
+
 	var names: Array = []
 	names.append_array(WIRES.keys())
 	names.append_array(BLOCKS.keys())
@@ -121,10 +128,9 @@ func _ready() -> void:
 		block.add_theme_stylebox_override("panel", sb)
 		_styles[block_name] = {"sb": sb, "border": sb.border_color, "fill": sb.bg_color}
 
-# ── Update: the simulation manager passes one dictionary per frame ─────────
-# Units: speeds in rpm, currents in A, torques in Nm.
-func refresh(sig: Dictionary) -> void:
-	var v := _with_derived(sig)
+# ── Per-frame update: pulls signals directly from the simulation ───────────
+func _process(_delta: float) -> void:
+	var v := _with_derived(_collect_signals())
 
 	# Wires
 	for wire_name in WIRES:
@@ -161,7 +167,40 @@ func refresh(sig: Dictionary) -> void:
 		msgs.append(STATUS_IDLE)
 	_set_status(msgs)
 
-# ── Public one-off setters (also usable from outside, colour included) ─────
+# ── Signal source ──────────────────────────────────────────────────────────
+# Units: speeds in rpm, currents in A, torques in Nm.
+# ADAPT THIS to the real FlywheelSimulation API.
+func _collect_signals() -> Dictionary:
+	return {
+		"speed_ref":    _sim.drive.speed_ref_rpm,
+		"ramp_rpm_s": _sim.drive.accel_ramp_rpm_s,
+		"speed_ramped": _sim.drive.ramped_ref_rpm,
+		"speed_error":     _sim.drive.diag_error_rpm,
+		"spc_nm_p": _sim.drive.diag_trq_p,
+		"spc_nm_i": _sim.drive.diag_trq_i,
+		"spc_nm_sum":     _sim.drive.diag_trq_pi_raw,
+		"spc_limit_p_nm": _sim.drive.spc_trqlim_p,
+		"spc_limit_n_nm": _sim.drive.spc_trqlim_n,
+		"spc_nm_lim":     _sim.drive.diag_trq_pi_limited,
+		"integrator_clamped": _sim.drive.diag_integrator_clamped,
+		
+		"add_torque_nm":     _sim.drive.diag_trq_ff,
+		"torque_ref_sum":     _sim.drive.diag_trq_sum,
+		"iq_sum": _sim.drive.diag_iq_cmd,
+		"current_limit_a": _sim.drive.max_current_a,
+		"iq_out":     _sim.drive.diag_iq_out,
+		
+		"motor_torque_nm":     _sim.motor.electromagnetic_torque,
+		"load_torque_refl_nm":     _sim.t_reflected,
+		"load_torque_nm": _sim.t_load_raw,
+		"speed_act":    _sim.motor.get_speed_rpm(),
+		
+		"gear_ratio": _sim.gearbox.ratio,
+		
+		"load_speed_rpm": _sim.gearbox.get_output_speed(_sim.motor.get_speed_rpm())
+	}
+
+# ── Public one-off setters ─────────────────────────────────────────────────
 func set_wire(wire_name: String, text: String, col: Color) -> void:
 	var w: Node = _nodes.get(wire_name)
 	if w != null:
