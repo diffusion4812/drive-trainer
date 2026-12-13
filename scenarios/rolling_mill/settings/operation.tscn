@@ -1,0 +1,151 @@
+[gd_scene format=3 uid="uid://hfybutqou15"]
+
+[ext_resource type="Script" uid="uid://duhwa7yacr36o" path="res://scenarios/rolling_mill/settings/operation.gd" id="1_lfqiq"]
+[ext_resource type="PackedScene" uid="uid://c5mui2b47os1j" path="res://user_interface/control/LabeledSpinBox.tscn" id="2_o15q5"]
+
+[sub_resource type="StyleBoxEmpty" id="StyleBoxEmpty_0kudr"]
+
+[node name="MarginContainer" type="MarginContainer" unique_id=1301868509]
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+theme_override_constants/margin_left = 8
+theme_override_constants/margin_top = 8
+theme_override_constants/margin_right = 8
+theme_override_constants/margin_bottom = 8
+script = ExtResource("1_lfqiq")
+
+[node name="ScrollContainer" type="ScrollContainer" parent="." unique_id=2014293101]
+layout_mode = 2
+
+[node name="VBoxContainer" type="VBoxContainer" parent="ScrollContainer" unique_id=1764295364]
+layout_mode = 2
+size_flags_horizontal = 3
+
+[node name="InterfaceParams" type="VBoxContainer" parent="ScrollContainer/VBoxContainer" unique_id=1917955063]
+unique_name_in_owner = true
+layout_mode = 2
+size_flags_horizontal = 3
+size_flags_vertical = 3
+
+[node name="DriveState" type="HBoxContainer" parent="ScrollContainer/VBoxContainer/InterfaceParams" unique_id=1843433230]
+layout_mode = 2
+
+[node name="Label" type="Label" parent="ScrollContainer/VBoxContainer/InterfaceParams/DriveState" unique_id=644858403]
+custom_minimum_size = Vector2(200, 0)
+layout_mode = 2
+size_flags_horizontal = 3
+text = "Drive state"
+
+[node name="HBoxContainer" type="HBoxContainer" parent="ScrollContainer/VBoxContainer/InterfaceParams/DriveState" unique_id=1794481321]
+custom_minimum_size = Vector2(160, 0)
+layout_mode = 2
+
+[node name="RunButton" type="Button" parent="ScrollContainer/VBoxContainer/InterfaceParams/DriveState/HBoxContainer" unique_id=1666973420]
+layout_mode = 2
+size_flags_horizontal = 3
+toggle_mode = true
+text = "Run"
+
+[node name="IdleButton" type="Button" parent="ScrollContainer/VBoxContainer/InterfaceParams/DriveState/HBoxContainer" unique_id=300962303]
+layout_mode = 2
+size_flags_horizontal = 3
+toggle_mode = true
+text = "Idle"
+
+[node name="SpdRef" parent="ScrollContainer/VBoxContainer/InterfaceParams" unique_id=329968586 instance=ExtResource("2_o15q5")]
+layout_mode = 2
+label_text = "Speed reference"
+suffix = "rpm"
+min_value = -500.0
+max_value = 500.0
+address = "Drive.Interface.SpdRef"
+
+[node name="AddTrq" parent="ScrollContainer/VBoxContainer/InterfaceParams" unique_id=94360672 instance=ExtResource("2_o15q5")]
+layout_mode = 2
+label_text = "Additional torque"
+suffix = "Nm"
+min_value = -500.0
+max_value = 500.0
+address = "Drive.Interface.AddTrq"
+
+[node name="SPCPosLim" parent="ScrollContainer/VBoxContainer/InterfaceParams" unique_id=1519865362 instance=ExtResource("2_o15q5")]
+layout_mode = 2
+label_text = "Speed controller upper limit"
+suffix = "Nm"
+max_value = 500.0
+address = "Drive.Interface.SPCTrqLimPos"
+
+[node name="SPCNegLim" parent="ScrollContainer/VBoxContainer/InterfaceParams" unique_id=2015384908 instance=ExtResource("2_o15q5")]
+layout_mode = 2
+label_text = "Speed controller lower limit"
+suffix = "Nm"
+min_value = -500.0
+max_value = 0.0
+address = "Drive.Interface.SPCTrqLimNeg"
+
+[node name="HSeparator" type="HSeparator" parent="ScrollContainer/VBoxContainer" unique_id=416424544]
+layout_mode = 2
+
+[node name="MotorBrakeParams" type="VBoxContainer" parent="ScrollContainer/VBoxContainer" unique_id=875001097]
+unique_name_in_owner = true
+layout_mode = 2
+
+[node name="HBoxContainer" type="HBoxContainer" parent="ScrollContainer/VBoxContainer/MotorBrakeParams" unique_id=236688991]
+layout_mode = 2
+
+[node name="Label" type="Label" parent="ScrollContainer/VBoxContainer/MotorBrakeParams/HBoxContainer" unique_id=1754572159]
+custom_minimum_size = Vector2(200, 0)
+layout_mode = 2
+size_flags_horizontal = 3
+text = "Motor holding brake"
+
+[node name="PanelContainer" type="PanelContainer" parent="ScrollContainer/VBoxContainer/MotorBrakeParams/HBoxContainer" unique_id=574544661]
+custom_minimum_size = Vector2(160, 0)
+layout_mode = 2
+theme_override_styles/panel = SubResource("StyleBoxEmpty_0kudr")
+
+[node name="Button" type="Button" parent="ScrollContainer/VBoxContainer/MotorBrakeParams/HBoxContainer/PanelContainer" unique_id=136562140]
+custom_minimum_size = Vector2(160, 0)
+layout_mode = 2
+toggle_mode = true
+text = "Apply"
+
+[node name="ProgressBar" type="ProgressBar" parent="ScrollContainer/VBoxContainer/MotorBrakeParams/HBoxContainer/PanelContainer" unique_id=272750712]
+layout_mode = 2
+size_flags_vertical = 8
+max_value = 1.0
+show_percentage = false
+
+[node name="LoadBrakeParams" type="VBoxContainer" parent="ScrollContainer/VBoxContainer" unique_id=687177214]
+unique_name_in_owner = true
+layout_mode = 2
+
+[node name="HSeparator2" type="HSeparator" parent="ScrollContainer/VBoxContainer" unique_id=1063316843]
+layout_mode = 2
+
+[node name="StripSpeed" parent="ScrollContainer/VBoxContainer" unique_id=1356571059 instance=ExtResource("2_o15q5")]
+layout_mode = 2
+label_text = "Rolling speed reference"
+suffix = "m/s"
+min_value = -10.0
+max_value = 10.0
+address = "Mill Stand.Interface.SpdRef"
+
+[node name="StripSpeed2" parent="ScrollContainer/VBoxContainer" unique_id=906228063 instance=ExtResource("2_o15q5")]
+layout_mode = 2
+label_text = "Rolling speed reference ramp"
+suffix = "m/s"
+min_value = -10.0
+max_value = 10.0
+address = "Mill Stand.Config.Ramp"
+
+[node name="StripSpeed3" parent="ScrollContainer/VBoxContainer" unique_id=928223038 instance=ExtResource("2_o15q5")]
+layout_mode = 2
+label_text = "Forward slip"
+suffix = "%"
+min_value = -10.0
+max_value = 10.0
+address = "Mill Stand.Config.ForwardSlip"

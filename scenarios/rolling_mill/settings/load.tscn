@@ -1,0 +1,48 @@
+[gd_scene format=3 uid="uid://bsmlho1ujjgyv"]
+
+[ext_resource type="PackedScene" uid="uid://c5mui2b47os1j" path="res://user_interface/control/LabeledSpinBox.tscn" id="1_ifapf"]
+
+[node name="ScrollContainer" type="ScrollContainer" unique_id=90316995]
+
+[node name="VBoxContainer" type="VBoxContainer" parent="." unique_id=192709460]
+layout_mode = 2
+size_flags_horizontal = 3
+size_flags_vertical = 3
+
+[node name="Inertia" parent="VBoxContainer" unique_id=329968586 instance=ExtResource("1_ifapf")]
+layout_mode = 2
+label_text = "Load inertia"
+address = "Load.Config.Inertia"
+
+[node name="Friction" parent="VBoxContainer" unique_id=1259068580 instance=ExtResource("1_ifapf")]
+layout_mode = 2
+label_text = "Load friction"
+suffix = "N·m·s/rad"
+address = "Load.Config.Friction"
+
+[node name="HSeparator" type="HSeparator" parent="VBoxContainer" unique_id=1263625173]
+layout_mode = 2
+
+[node name="BrakeRatedTorque" parent="VBoxContainer" unique_id=683871845 instance=ExtResource("1_ifapf")]
+layout_mode = 2
+label_text = "Rated torque"
+suffix = "N·m"
+address = "Load Brake.Config.RatedTorque"
+
+[node name="BrakeApplyRate" parent="VBoxContainer" unique_id=1970727398 instance=ExtResource("1_ifapf")]
+layout_mode = 2
+label_text = "Application rate"
+suffix = "N·m/s"
+address = "Load Brake.Config.ApplyRate"
+
+[node name="BrakeReleaseRate" parent="VBoxContainer" unique_id=1179771090 instance=ExtResource("1_ifapf")]
+layout_mode = 2
+label_text = "Release rate"
+suffix = "N·m/s"
+address = "Load Brake.Config.ReleaseRate"
+
+[node name="BrakeStandstillDeadband" parent="VBoxContainer" unique_id=562532186 instance=ExtResource("1_ifapf")]
+layout_mode = 2
+label_text = "Standstill deadband"
+suffix = "rad/s"
+address = "Load Brake.Config.StandstillDeadband"

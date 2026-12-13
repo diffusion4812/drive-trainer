@@ -1,63 +1,18 @@
 extends Node3D
 
-# ── Runtime state ──────────────────────────────────────────────────────────
-var _sim: FlywheelSimulation
-var motor_speed: float = 0.0
-var load_speed: float = 0.0
-var gear_ratio: float = 1.0
+const INPUT_PIVOT := "Input_Shaft_Pivot"
+const OUTPUT_PIVOT := "Reduced_Output_Pivot"
 
 @export var motor: Node3D
-var motor_shaft_pivot
-
 @export var gearbox: Node3D
-var gearbox_input_shaft_pivot
-var gearbox_output_shaft_pivot
-
 @export var flywheel: Node3D
-var load_shaft_pivot
 
-func _find_motor_pivot() -> void:
-	motor_shaft_pivot = motor.find_child(
-		"Input_Shaft_Pivot",
-		true,
-		false
-	) as Node3D
+var _sim: FlywheelSimulation
 
-	if motor_shaft_pivot == null:
-		push_error("Reduced_Output_Pivot was not found inside the motor GLB instance.")
-		set_process(false)
-
-func _find_gearbox_pivots() -> void:
-	gearbox_input_shaft_pivot = gearbox.find_child(
-		"Input_Shaft_Pivot",
-		true,
-		false
-	) as Node3D
-
-	gearbox_output_shaft_pivot = gearbox.find_child(
-		"Reduced_Output_Pivot",
-		true,
-		false
-	) as Node3D
-
-	if gearbox_input_shaft_pivot == null:
-		push_error("Input_Shaft_Pivot was not found inside the gearbox GLB instance.")
-		set_process(false)
-	if gearbox_output_shaft_pivot == null:
-		push_error("Reduced_Output_Pivot was not found inside the gearbox GLB instance.")
-		set_process(false)
-
-func _find_load_pivot() -> void:
-	load_shaft_pivot = flywheel.find_child(
-		"Reduced_Output_Pivot",
-		true,
-		false
-	) as Node3D
-
-	if load_shaft_pivot == null:
-		push_error("Reduced_Output_Pivot was not found inside the load GLB instance.")
-		set_process(false)
-	
+var _motor_shaft: RotatingShaft
+var _gearbox_input_shaft: RotatingShaft
+var _gearbox_output_shaft: RotatingShaft
+var _load_shaft: RotatingShaft
 
 func _ready() -> void:
 	_sim = get_tree().get_first_node_in_group(&"scenario_simulation") as FlywheelSimulation
@@ -66,27 +21,25 @@ func _ready() -> void:
 		set_process(false)
 		return
 
-	_find_motor_pivot()
-	_find_gearbox_pivots()
-	_find_load_pivot()
+	_motor_shaft          = _make_shaft(motor, INPUT_PIVOT, "Motor")
+	_gearbox_input_shaft  = _make_shaft(gearbox, INPUT_PIVOT, "Gearbox")
+	_gearbox_output_shaft = _make_shaft(gearbox, OUTPUT_PIVOT, "Gearbox")
+	_load_shaft           = _make_shaft(flywheel, OUTPUT_PIVOT, "Flywheel")
+
+	var shafts := [_motor_shaft, _gearbox_input_shaft, _gearbox_output_shaft, _load_shaft]
+	for shaft in shafts:
+		if not shaft.is_valid():
+			set_process(false)
+			return
+
+func _make_shaft(model: Node3D, pivot_name: String, context: String) -> RotatingShaft:
+	return RotatingShaft.new(PivotFinder.find_pivot(model, pivot_name, context))
 
 func _process(delta: float) -> void:
-	motor_shaft_pivot.rotate_object_local(
-		Vector3.RIGHT,
-		_sim.motor.omega_r * delta
-	)
+	var omega_in: float = _sim.motor.omega_r
+	var omega_out: float = _sim.gearbox.get_output_speed(omega_in)
 
-	gearbox_input_shaft_pivot.rotate_object_local(
-		Vector3.RIGHT,
-		_sim.motor.omega_r * delta
-	)
-
-	gearbox_output_shaft_pivot.rotate_object_local(
-		Vector3.RIGHT,
-		_sim.gearbox.get_output_speed(_sim.motor.omega_r) * delta
-	)
-
-	load_shaft_pivot.rotate_object_local(
-		Vector3.RIGHT,
-		_sim.gearbox.get_output_speed(_sim.motor.omega_r) * delta
-	)
+	_motor_shaft.spin(omega_in, delta)
+	_gearbox_input_shaft.spin(omega_in, delta)
+	_gearbox_output_shaft.spin(omega_out, delta)
+	_load_shaft.spin(omega_out, delta)

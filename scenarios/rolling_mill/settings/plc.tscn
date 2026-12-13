@@ -1,0 +1,13 @@
+[gd_scene format=3 uid="uid://d1b0lk6ofdx7w"]
+
+[node name="ScrollContainer" type="ScrollContainer" unique_id=1871068742]
+
+[node name="VBoxContainer" type="VBoxContainer" parent="." unique_id=283673216]
+layout_mode = 2
+
+[node name="HBoxContainer" type="HBoxContainer" parent="VBoxContainer" unique_id=773035290]
+layout_mode = 2
+
+[node name="Label" type="Label" parent="VBoxContainer/HBoxContainer" unique_id=1247588298]
+layout_mode = 2
+text = "PLC tab"

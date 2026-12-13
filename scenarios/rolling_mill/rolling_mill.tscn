@@ -1,27 +1,46 @@
 [gd_scene format=3 uid="uid://c42hfphbdoxdx"]
 
+[ext_resource type="Script" uid="uid://b0ex60tupab74" path="res://scenarios/rolling_mill/rolling_mill.gd" id="1_apfva"]
 [ext_resource type="PackedScene" uid="uid://0s0kln03ebx" path="res://scenarios/components/motor.glb" id="1_auyna"]
 [ext_resource type="PackedScene" uid="uid://bs1637j0lws7w" path="res://scenarios/components/millstand.glb" id="2_apfva"]
 [ext_resource type="PackedScene" uid="uid://3cn3hvtfgv8d" path="res://scenarios/components/deflector.glb" id="3_s3jyh"]
 [ext_resource type="PackedScene" uid="uid://b3tdkmbj5hl0a" path="res://scenarios/components/coiler.glb" id="4_0jmim"]
 [ext_resource type="PackedScene" uid="uid://6dpr38ot78g6" path="res://scenarios/components/gearbox.glb" id="5_8ip2w"]
+[ext_resource type="Script" uid="uid://b6qls1g0l4neo" path="res://scenarios/rolling_mill/strip_layout.gd" id="7_s3jyh"]
 
-[node name="RollingMill" type="Node3D" unique_id=1990293546]
-
-[node name="motor" parent="." unique_id=972831145 instance=ExtResource("1_auyna")]
-transform = Transform3D(-4.371139e-08, 0, -1, 0, 1, 0, 1, 0, -4.371139e-08, 9, 0.5, -3.25)
-
-[node name="millstand" parent="." unique_id=812472558 instance=ExtResource("2_apfva")]
-
-[node name="deflector" parent="." unique_id=408614824 instance=ExtResource("3_s3jyh")]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 4, 0, 0)
-
-[node name="coiler" parent="." unique_id=176483284 instance=ExtResource("4_0jmim")]
-transform = Transform3D(-1, 0, 8.742278e-08, 0, 1, 0, -8.742278e-08, 0, -1, 14, 0, 0)
-
-[node name="gearbox" parent="." unique_id=617052706 instance=ExtResource("5_8ip2w")]
-transform = Transform3D(1.3113416e-07, 0, -1, 0, 1, 0, 1, 0, 1.3113416e-07, 9, 0.5, -3)
+[node name="RollingMill" type="Node3D" unique_id=1990293546 node_paths=PackedStringArray("millstand", "deflector", "motor", "gearbox", "coiler", "strip_layout")]
+script = ExtResource("1_apfva")
+millstand = NodePath("millstand")
+deflector = NodePath("deflector")
+motor = NodePath("motor")
+gearbox = NodePath("Gearbox")
+coiler = NodePath("coiler")
+strip_layout = NodePath("StripLayout")
 
 [node name="DirectionalLight3D" type="DirectionalLight3D" parent="." unique_id=877117778]
 transform = Transform3D(1, 0, 0, 0, -4.371139e-08, 1, 0, -1, -4.371139e-08, 0, 0, 0)
 shadow_enabled = true
+
+[node name="motor" parent="." unique_id=972831145 instance=ExtResource("1_auyna")]
+transform = Transform3D(-4.371139e-08, 0, -1, 0, 1, 0, 1, 0, -4.371139e-08, 9, 0.5, -3.15)
+
+[node name="millstand" parent="." unique_id=812472558 instance=ExtResource("2_apfva")]
+transform = Transform3D(-4.371139e-08, 0, 1, 0, 1, 0, -1, 0, -4.371139e-08, 0, 0, 0)
+
+[node name="deflector" parent="." unique_id=408614824 instance=ExtResource("3_s3jyh")]
+transform = Transform3D(-4.371139e-08, 0, -1, 0, 1, 0, 1, 0, -4.371139e-08, 4, 0, 0)
+
+[node name="coiler" parent="." unique_id=176483284 instance=ExtResource("4_0jmim")]
+transform = Transform3D(-4.371139e-08, 0, -1, 0, 1, 0, 1, 0, -4.371139e-08, 9, 0, 0)
+
+[node name="Gearbox" parent="." unique_id=617052706 instance=ExtResource("5_8ip2w")]
+transform = Transform3D(1.3113416e-07, 0, -1, 0, 1, 0, 1, 0, 1.3113416e-07, 9, 0.5, -3.05)
+
+[node name="StripLayout" type="Node3D" parent="." unique_id=371578939 node_paths=PackedStringArray("mill_stand", "deflector_roll", "coiler_mandrel")]
+script = ExtResource("7_s3jyh")
+mill_stand = NodePath("../millstand")
+deflector_roll = NodePath("../deflector")
+coiler_mandrel = NodePath("../coiler")
+strip_width = 1.2
+mandrel_radius = 0.18
+metadata/_custom_type_script = "uid://b6qls1g0l4neo"

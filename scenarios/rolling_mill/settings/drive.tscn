@@ -1,0 +1,72 @@
+[gd_scene format=3 uid="uid://bxjeu3n56jb3j"]
+
+[ext_resource type="PackedScene" uid="uid://c5mui2b47os1j" path="res://user_interface/control/LabeledSpinBox.tscn" id="1_6kvim"]
+
+[node name="MarginContainer" type="MarginContainer" unique_id=258963324]
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+theme_override_constants/margin_left = 8
+theme_override_constants/margin_top = 8
+theme_override_constants/margin_right = 8
+theme_override_constants/margin_bottom = 8
+
+[node name="ScrollContainer" type="ScrollContainer" parent="." unique_id=1925266019]
+layout_mode = 2
+
+[node name="VBoxContainer" type="VBoxContainer" parent="ScrollContainer" unique_id=1704292052]
+layout_mode = 2
+size_flags_horizontal = 3
+size_flags_vertical = 3
+
+[node name="SpeedKp" parent="ScrollContainer/VBoxContainer" unique_id=329968586 instance=ExtResource("1_6kvim")]
+layout_mode = 2
+label_text = "Speed Kp"
+suffix = "N·m/rpm"
+address = "Drive.Config.SpeedKp"
+
+[node name="SpeedKi" parent="ScrollContainer/VBoxContainer" unique_id=493357513 instance=ExtResource("1_6kvim")]
+layout_mode = 2
+label_text = "Speed Ki"
+suffix = "N·m/(rpm·s)"
+address = "Drive.Config.SpeedKi"
+
+[node name="SpeedRamp" parent="ScrollContainer/VBoxContainer" unique_id=377358856 instance=ExtResource("1_6kvim")]
+layout_mode = 2
+label_text = "Speed ramp"
+suffix = "rpm/s"
+address = "Drive.Config.SpeedRamp"
+
+[node name="MaxCurrent" parent="ScrollContainer/VBoxContainer" unique_id=1847372333 instance=ExtResource("1_6kvim")]
+layout_mode = 2
+label_text = "Maximum current"
+suffix = "A"
+address = "Drive.Config.MaxCurrent"
+
+[node name="TorqueConstant" parent="ScrollContainer/VBoxContainer" unique_id=2006560683 instance=ExtResource("1_6kvim")]
+layout_mode = 2
+label_text = "Torque constant"
+editable = false
+suffix = "N·m/A"
+address = "Drive.Config.TorqueConstant"
+
+[node name="Control" type="Control" parent="ScrollContainer/VBoxContainer" unique_id=294430136]
+layout_mode = 2
+size_flags_vertical = 3
+
+[node name="AutotuneButton" type="HBoxContainer" parent="ScrollContainer/VBoxContainer" unique_id=1790939226]
+unique_name_in_owner = true
+custom_minimum_size = Vector2(0, 32)
+layout_mode = 2
+
+[node name="Label" type="Label" parent="ScrollContainer/VBoxContainer/AutotuneButton" unique_id=1327192092]
+custom_minimum_size = Vector2(200, 0)
+layout_mode = 2
+size_flags_horizontal = 3
+
+[node name="Button" type="Button" parent="ScrollContainer/VBoxContainer/AutotuneButton" unique_id=1637859579]
+custom_minimum_size = Vector2(160, 0)
+layout_mode = 2
+text = "Autotune Drive"

@@ -4,16 +4,89 @@
 [ext_resource type="Script" uid="uid://dnphw7w73bjwx" path="res://scenarios/components/settings_tab_entry.gd" id="2_gqx56"]
 [ext_resource type="Script" uid="uid://d0rk63t8ma2w0" path="res://scenarios/components/store_definition.gd" id="3_owml3"]
 
+[sub_resource type="Resource" id="Resource_gqx56"]
+script = ExtResource("2_gqx56")
+scene_path = "uid://hfybutqou15"
+title = "Operation"
+metadata/_custom_type_script = "uid://dnphw7w73bjwx"
+
+[sub_resource type="Resource" id="Resource_owml3"]
+script = ExtResource("2_gqx56")
+scene_path = "uid://bxjeu3n56jb3j"
+title = "Drive"
+advanced = true
+metadata/_custom_type_script = "uid://dnphw7w73bjwx"
+
+[sub_resource type="Resource" id="Resource_daiyk"]
+script = ExtResource("2_gqx56")
+scene_path = "uid://w38evcmca0av"
+title = "Motor"
+advanced = true
+metadata/_custom_type_script = "uid://dnphw7w73bjwx"
+
+[sub_resource type="Resource" id="Resource_b31f7"]
+script = ExtResource("2_gqx56")
+scene_path = "uid://bnpkkxnokisld"
+title = "Gearbox"
+advanced = true
+metadata/_custom_type_script = "uid://dnphw7w73bjwx"
+
+[sub_resource type="Resource" id="Resource_uq0ua"]
+script = ExtResource("2_gqx56")
+scene_path = "uid://bsmlho1ujjgyv"
+title = "Load"
+advanced = true
+metadata/_custom_type_script = "uid://dnphw7w73bjwx"
+
+[sub_resource type="Resource" id="Resource_lfqiq"]
+script = ExtResource("3_owml3")
+store_name = &"Mill Stand"
+definition_path = "res://scenarios/rolling_mill/stores/mill_stand_defaults.json"
+metadata/_custom_type_script = "uid://d0rk63t8ma2w0"
+
 [sub_resource type="Resource" id="Resource_5vw27"]
 script = ExtResource("3_owml3")
-store_name = &"Sim"
-definition_path = "res://scenarios/rolling_mill/stores/sim_defaults.json"
+store_name = &"Drive"
+definition_path = "res://scenarios/rolling_mill/stores/drive_defaults.json"
+metadata/_custom_type_script = "uid://d0rk63t8ma2w0"
+
+[sub_resource type="Resource" id="Resource_x52sg"]
+script = ExtResource("3_owml3")
+store_name = &"Motor"
+definition_path = "res://scenarios/rolling_mill/stores/motor_defaults.json"
+metadata/_custom_type_script = "uid://d0rk63t8ma2w0"
+
+[sub_resource type="Resource" id="Resource_o1l0l"]
+script = ExtResource("3_owml3")
+store_name = &"Motor Brake"
+definition_path = "res://scenarios/rolling_mill/stores/motor_brake_defaults.json"
+metadata/_custom_type_script = "uid://d0rk63t8ma2w0"
+
+[sub_resource type="Resource" id="Resource_aam6n"]
+script = ExtResource("3_owml3")
+store_name = &"Gearbox"
+definition_path = "res://scenarios/rolling_mill/stores/gearbox_defaults.json"
+metadata/_custom_type_script = "uid://d0rk63t8ma2w0"
+
+[sub_resource type="Resource" id="Resource_12qfg"]
+script = ExtResource("3_owml3")
+store_name = &"Load"
+definition_path = "res://scenarios/rolling_mill/stores/load_defaults.json"
+metadata/_custom_type_script = "uid://d0rk63t8ma2w0"
+
+[sub_resource type="Resource" id="Resource_isltp"]
+script = ExtResource("3_owml3")
+store_name = &"Load Brake"
+definition_path = "res://scenarios/rolling_mill/stores/load_brake_defaults.json"
 metadata/_custom_type_script = "uid://d0rk63t8ma2w0"
 
 [resource]
 script = ExtResource("1_avxjx")
 id = &"rolling_mill"
 display_name = "Rolling Mill"
+simulation_path = "uid://dm14fmfjqa3ge"
 model_3d_path = "uid://c42hfphbdoxdx"
-stores = Array[ExtResource("3_owml3")]([SubResource("Resource_5vw27")])
+drive_state_path = "uid://ddn122uugbrye"
+settings_tabs = Array[ExtResource("2_gqx56")]([SubResource("Resource_gqx56"), SubResource("Resource_owml3"), SubResource("Resource_daiyk"), SubResource("Resource_b31f7"), SubResource("Resource_uq0ua")])
+stores = Array[ExtResource("3_owml3")]([SubResource("Resource_lfqiq"), SubResource("Resource_5vw27"), SubResource("Resource_x52sg"), SubResource("Resource_o1l0l"), SubResource("Resource_aam6n"), SubResource("Resource_12qfg"), SubResource("Resource_isltp")])
 metadata/_custom_type_script = "uid://dbcne73pxilb8"

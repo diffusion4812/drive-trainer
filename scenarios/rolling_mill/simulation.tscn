@@ -1,0 +1,48 @@
+[gd_scene format=3 uid="uid://dm14fmfjqa3ge"]
+
+[ext_resource type="Script" uid="uid://cn3hcvv6mrtvi" path="res://scenarios/rolling_mill/simulation.gd" id="1_d3kvv"]
+[ext_resource type="Script" uid="uid://k61t86oxo25n" path="res://simulation/millstand.gd" id="2_3fojy"]
+[ext_resource type="Script" uid="uid://ec5qeophhnjg" path="res://simulation/drive.gd" id="2_ottpq"]
+[ext_resource type="Script" uid="uid://ortpcjjdcd70" path="res://simulation/motor.gd" id="3_3fojy"]
+[ext_resource type="Script" uid="uid://c5fujfep7j1b8" path="res://simulation/deflector.gd" id="3_8rska"]
+[ext_resource type="Script" uid="uid://bs3yrvf3gpjkk" path="res://simulation/brake.gd" id="4_8rska"]
+[ext_resource type="Script" uid="uid://dgdyqrnjhdt66" path="res://simulation/gearbox.gd" id="5_sg070"]
+[ext_resource type="Script" uid="uid://baikcvqgq017g" path="res://simulation/coiler.gd" id="6_d3kvv"]
+
+[node name="Simulation" type="Node" unique_id=275982366 node_paths=PackedStringArray("millstand", "deflector", "drive", "motor", "motor_brake", "gearbox", "coiler")]
+script = ExtResource("1_d3kvv")
+millstand = NodePath("Millstand")
+deflector = NodePath("Deflector")
+drive = NodePath("Drive")
+motor = NodePath("Drive/Motor")
+motor_brake = NodePath("Drive/Motor/MotorBrake")
+gearbox = NodePath("Drive/Motor/Gearbox")
+coiler = NodePath("Drive/Motor/Gearbox/Coiler")
+
+[node name="Millstand" type="Node" parent="." unique_id=380514008]
+script = ExtResource("2_3fojy")
+metadata/_custom_type_script = "uid://k61t86oxo25n"
+
+[node name="Deflector" type="Node" parent="." unique_id=601535662]
+script = ExtResource("3_8rska")
+metadata/_custom_type_script = "uid://c5fujfep7j1b8"
+
+[node name="Drive" type="Node" parent="." unique_id=1436477092]
+script = ExtResource("2_ottpq")
+metadata/_custom_type_script = "uid://ec5qeophhnjg"
+
+[node name="Motor" type="Node" parent="Drive" unique_id=289035152]
+script = ExtResource("3_3fojy")
+metadata/_custom_type_script = "uid://ortpcjjdcd70"
+
+[node name="MotorBrake" type="Node" parent="Drive/Motor" unique_id=1133250877]
+script = ExtResource("4_8rska")
+metadata/_custom_type_script = "uid://bs3yrvf3gpjkk"
+
+[node name="Gearbox" type="Node" parent="Drive/Motor" unique_id=993633358]
+script = ExtResource("5_sg070")
+metadata/_custom_type_script = "uid://dgdyqrnjhdt66"
+
+[node name="Coiler" type="Node" parent="Drive/Motor/Gearbox" unique_id=1062523782]
+script = ExtResource("6_d3kvv")
+metadata/_custom_type_script = "uid://baikcvqgq017g"
