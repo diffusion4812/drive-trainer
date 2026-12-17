@@ -40,8 +40,8 @@ metadata/_custom_type_script = "uid://dnphw7w73bjwx"
 
 [sub_resource type="Resource" id="Resource_lfqiq"]
 script = ExtResource("3_owml3")
-store_name = &"Mill Stand"
-definition_path = "res://scenarios/rolling_mill/stores/mill_stand_defaults.json"
+store_name = &"Rolling Mill"
+definition_path = "res://scenarios/rolling_mill/stores/rolling_mill_defaults.json"
 metadata/_custom_type_script = "uid://d0rk63t8ma2w0"
 
 [sub_resource type="Resource" id="Resource_5vw27"]

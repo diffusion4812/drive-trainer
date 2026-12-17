@@ -25,6 +25,8 @@ func _ready() -> void:
 		set_process(false)
 		return
 
+	_sim.strip_layout = strip_layout
+
 	_motor_shaft          = _make_shaft(motor, "Input_Shaft_Pivot", "Motor")
 	_gearbox_input_shaft  = _make_shaft(gearbox, "Input_Shaft_Pivot", "Gearbox")
 	_gearbox_output_shaft = _make_shaft(gearbox, "Reduced_Output_Pivot", "Gearbox")
@@ -54,5 +56,5 @@ func _process(delta: float) -> void:
 	_deflector_pivot.spin(_sim.deflector.omega, delta)
 	_coiler_pivot.spin(omega_out, delta)
 
-	strip_layout.set_speeds(_sim.millstand.get_strip_speed(), _sim.coiler.get_strip_speed())
 	strip_layout.set_coil_size(_sim.coiler.get_outer_radius())
+	strip_layout.update_visuals(delta)

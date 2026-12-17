@@ -3,8 +3,18 @@ extends MeshInstance3D
 
 const SHADER := preload("res://scenarios/components/strip_scroll.gdshader")
 
-@export var width: float = 1.0
-@export var thickness: float = 0.005  # keeps the strip just off the roll surfaces
+## Strip width along the roll axis (m). Editable at runtime.
+@export var width: float = 1.0:
+	set(v):
+		width = maxf(v, 0.001)
+		_rebuild()
+
+## Strip thickness (m); keeps the strip just off the roll surfaces. Editable at runtime.
+@export var thickness: float = 0.005:
+	set(v):
+		thickness = maxf(v, 0.0)
+		_rebuild()
+
 @export var tile_length: float = 0.5:
 	set(v):
 		tile_length = maxf(v, 0.001)
@@ -12,8 +22,14 @@ const SHADER := preload("res://scenarios/components/strip_scroll.gdshader")
 			_mat.set_shader_parameter("tile_length", tile_length)
 
 @export_group("Geometry")
-@export var straight_subdivisions: int = 24
-@export_range(1.0, 15.0) var arc_step_deg: float = 4.0
+@export var straight_subdivisions: int = 24:
+	set(v):
+		straight_subdivisions = maxi(v, 1)
+		_replan()
+@export_range(1.0, 15.0) var arc_step_deg: float = 4.0:
+	set(v):
+		arc_step_deg = maxf(v, 1.0)
+		_replan()
 
 @export_group("Tension")
 @export var strain_rate_gain: float = 1.0
@@ -35,6 +51,22 @@ var _travel: float = 0.0
 var _strain: float = 0.0
 var _time: float = 0.0
 
+# Cached polyline from the last successful update_path() (used by _rebuild)
+var _pts: Array[Vector2] = []
+var _s: PackedFloat32Array = PackedFloat32Array()
+var _t_peak: float = 0.5
+var _has_path: bool = false
+
+# Cached update_path() inputs (used by _replan)
+var _has_args: bool = false
+var _arg_a: Vector3
+var _arg_defl_top: Vector3
+var _arg_defl_radius: float
+var _arg_coil_center: Vector3
+var _arg_coil_radius: float
+var _arg_roll_axis: Vector3
+var _arg_overwind: bool
+
 func _init() -> void:
 	top_level = true  # vertices are built in world space
 	mesh = _mesh
@@ -48,6 +80,7 @@ func _ready() -> void:
 
 ## Pattern travel, anchored at the mill (material is fed in at mill speed).
 func advance(v_mill: float, delta: float) -> void:
+	_time += delta
 	_travel = fmod(_travel + v_mill * delta, tile_length)
 	_mat.set_shader_parameter("scroll", _travel)
 
@@ -56,7 +89,6 @@ func update_tension(v_mill: float, v_coil: float, delta: float) -> void:
 	var l := maxf(path_length, 0.0001)
 	_strain += strain_rate_gain * (v_coil - v_mill) / l * delta
 	_strain = clampf(_strain, -max_slack_strain, max_tension_strain)
-	_time += delta
 
 	var t := _strain / max_tension_strain if _strain >= 0.0 else _strain / max_slack_strain
 	tension = clampf(t, -1.0, 1.0)
@@ -66,6 +98,25 @@ func update_tension(v_mill: float, v_coil: float, delta: float) -> void:
 func set_tension(p_tension: float) -> void:
 	tension = clampf(p_tension, -1.0, 1.0)
 	_mat.set_shader_parameter("tension", tension)
+
+# ── Dynamic dimensions ────────────────────────────────────────────────────
+
+## Convenience: change several dimensions at once with a single rebuild.
+func set_dimensions(p_width: float, p_thickness: float) -> void:
+	width = maxf(p_width, 0.001)
+	thickness = maxf(p_thickness, 0.0)
+	# The setters have already rebuilt; no additional call is required.
+
+## Rebuilds the mesh from the cached polyline (cheap; no path recomputation).
+func _rebuild() -> void:
+	if _has_path:
+		_build_mesh(_pts, _s, _t_peak)
+
+## Recomputes the full path from the cached update_path() inputs.
+func _replan() -> void:
+	if _has_args:
+		update_path(_arg_a, _arg_defl_top, _arg_defl_radius, _arg_coil_center,
+				_arg_coil_radius, _arg_roll_axis, _arg_overwind)
 
 # ── Geometry ──────────────────────────────────────────────────────────────
 
@@ -82,9 +133,20 @@ func _to3(q: Vector2) -> Vector3:
 func update_path(a: Vector3, defl_top: Vector3, defl_radius: float,
 		coil_center: Vector3, coil_radius: float,
 		roll_axis: Vector3, overwind: bool) -> void:
+	# Cache inputs so that setters can re-plan without the caller
+	_arg_a = a
+	_arg_defl_top = defl_top
+	_arg_defl_radius = defl_radius
+	_arg_coil_center = coil_center
+	_arg_coil_radius = coil_radius
+	_arg_roll_axis = roll_axis
+	_arg_overwind = overwind
+	_has_args = true
+
 	_axis = roll_axis.normalized()
 	var ex := (coil_center - a).slide(_axis)
 	if ex.length_squared() < 0.000001:
+		_has_path = false
 		visible = false
 		return
 	ex = ex.normalized()
@@ -139,6 +201,12 @@ func update_path(a: Vector3, defl_top: Vector3, defl_radius: float,
 	path_length = s[s.size() - 1]
 	var t_peak := 0.5 * (s[arc_first] + s[arc_last]) / maxf(path_length, 0.0001)
 	t_peak = clampf(t_peak, 0.01, 0.99)
+
+	# Cache for width/thickness rebuilds
+	_pts = pts
+	_s = s
+	_t_peak = t_peak
+	_has_path = true
 
 	_build_mesh(pts, s, t_peak)
 

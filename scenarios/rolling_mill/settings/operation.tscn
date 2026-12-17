@@ -74,14 +74,14 @@ address = "Drive.Interface.AddTrq"
 [node name="SPCPosLim" parent="ScrollContainer/VBoxContainer/InterfaceParams" unique_id=1519865362 instance=ExtResource("2_o15q5")]
 layout_mode = 2
 label_text = "Speed controller upper limit"
-suffix = "Nm"
+suffix = "kNm"
 max_value = 500.0
 address = "Drive.Interface.SPCTrqLimPos"
 
 [node name="SPCNegLim" parent="ScrollContainer/VBoxContainer/InterfaceParams" unique_id=2015384908 instance=ExtResource("2_o15q5")]
 layout_mode = 2
 label_text = "Speed controller lower limit"
-suffix = "Nm"
+suffix = "kNm"
 min_value = -500.0
 max_value = 0.0
 address = "Drive.Interface.SPCTrqLimNeg"
@@ -132,20 +132,36 @@ label_text = "Rolling speed reference"
 suffix = "m/s"
 min_value = -10.0
 max_value = 10.0
-address = "Mill Stand.Interface.SpdRef"
+address = "Rolling Mill.Interface.SpdRef"
 
-[node name="StripSpeed2" parent="ScrollContainer/VBoxContainer" unique_id=906228063 instance=ExtResource("2_o15q5")]
+[node name="StripSpeedRamp" parent="ScrollContainer/VBoxContainer" unique_id=906228063 instance=ExtResource("2_o15q5")]
 layout_mode = 2
 label_text = "Rolling speed reference ramp"
 suffix = "m/s"
 min_value = -10.0
 max_value = 10.0
-address = "Mill Stand.Config.Ramp"
+address = "Rolling Mill.Config.AccRef"
 
-[node name="StripSpeed3" parent="ScrollContainer/VBoxContainer" unique_id=928223038 instance=ExtResource("2_o15q5")]
+[node name="ForwardSlip" parent="ScrollContainer/VBoxContainer" unique_id=928223038 instance=ExtResource("2_o15q5")]
 layout_mode = 2
 label_text = "Forward slip"
 suffix = "%"
 min_value = -10.0
 max_value = 10.0
-address = "Mill Stand.Config.ForwardSlip"
+address = "Rolling Mill.Config.ForwardSlip"
+
+[node name="StripThickness" parent="ScrollContainer/VBoxContainer" unique_id=1071907019 instance=ExtResource("2_o15q5")]
+layout_mode = 2
+label_text = "Strip thickness"
+suffix = "mm"
+min_value = -10.0
+max_value = 10.0
+address = "Rolling Mill.Config.StripThickness"
+
+[node name="StripWidth" parent="ScrollContainer/VBoxContainer" unique_id=1408861858 instance=ExtResource("2_o15q5")]
+layout_mode = 2
+label_text = "Strip width"
+suffix = "mm"
+min_value = -10.0
+max_value = 10.0
+address = "Rolling Mill.Config.StripWidth"

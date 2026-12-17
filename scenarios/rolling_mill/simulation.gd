@@ -13,13 +13,37 @@ var t_load_raw: float = 0.0
 var t_reflected: float = 0.0
 var deflector_strip_speed: float = 0.0
 
+var strip_layout: StripLayout
+var strip_brake_torque: float = 0.0
+var motor_acceleration: float = 0.0
+
+class RollingMillDiagnostics extends DriveDiagnostics:
+	var strip_slack_m: float
+	var strip_stretch_m: float
+	var strip_tension_n: float
+	var strip_brake_torque_nm: float
+	var mill_speed_m_s: float
+	var coil_speed_m_s: float
+
+var _diagnostics := RollingMillDiagnostics.new()
+
+func get_diagnostics() -> DriveDiagnostics:
+	_diagnostics.update(drive, motor, gearbox, t_load_raw, t_reflected, motor_acceleration)
+	_diagnostics.strip_slack_m = strip_layout.slack_length
+	_diagnostics.strip_stretch_m = strip_layout.stretch_length
+	_diagnostics.strip_tension_n = strip_layout.tension_force
+	_diagnostics.strip_brake_torque_nm = strip_brake_torque
+	_diagnostics.mill_speed_m_s = millstand.get_strip_speed()
+	_diagnostics.coil_speed_m_s = coiler.get_strip_speed()
+	return _diagnostics
+
 func _ready() -> void:
 	var drive_store := SimHub.get_store(&"Drive")
 	var motor_store := SimHub.get_store(&"Motor")
 	var motor_brake_store := SimHub.get_store(&"Motor Brake")
 	var gearbox_store := SimHub.get_store(&"Gearbox")
 	var load_store := SimHub.get_store(&"Load")
-	var mill_store := SimHub.get_store(&"Mill Stand")
+	var rolling_mill_store := SimHub.get_store(&"Rolling Mill")
 
 	# Drive
 	drive_store.bind_property("Interface.State", drive, &"state")
@@ -55,10 +79,12 @@ func _ready() -> void:
 	load_store.bind_property("Config.Inertia", coiler, &"base_inertia")
 	load_store.bind_property("Config.Friction", coiler, &"friction")
 
-	# Mill stand (tag names are assumptions, adapt to your store)
-	mill_store.bind_property("Interface.SpdRef", millstand, &"speed_ref_rpm")
-	mill_store.bind_property("Config.Ramp", millstand, &"accel_rpm_s")
-	mill_store.bind_property("Config.ForwardSlip", millstand, &"forward_slip")
+	# Rolling mill
+	rolling_mill_store.bind_property("Interface.SpdRef", millstand, &"speed_ref_rpm")
+	rolling_mill_store.bind_property("Config.AccRef", millstand, &"accel_rpm_s")
+	rolling_mill_store.bind_property("Config.ForwardSlip", millstand, &"forward_slip")
+	rolling_mill_store.bind_property("Config.StripThickness", coiler, &"strip_thickness")
+	rolling_mill_store.bind_property("Config.StripWidth", coiler, &"strip_width")
 
 	# Derived value: must come AFTER all motor properties have been applied
 	motor_store.tag_changed.connect(_update_torque_constant)
@@ -68,6 +94,14 @@ func _update_torque_constant(_path: String = "", _value: Variant = null) -> void
 	SimHub.get_store(&"Drive").set_value("Config.TorqueConstant", drive.kt)
 
 func _physics_process(delta: float) -> void:
+	if not is_instance_valid(strip_layout):
+		push_error("%s requires a StripLayout from the rolling mill model" % name)
+		set_physics_process(false)
+		return
+	if delta <= 0.0:
+		return
+	var previous_motor_speed := motor.omega_r
+
 	# 1. Inertia felt at the motor shaft (includes the growing coil)
 	var reflected_j = gearbox.get_reflected_inertia(coiler.inertia)
 
@@ -90,6 +124,30 @@ func _physics_process(delta: float) -> void:
 
 	# 6. Strip line
 	millstand.step(delta)
+	# Use the newly integrated speed, not the previous tick's gearbox output.
+	out_speed = gearbox.get_output_speed(motor.omega_r)
+	var radius := coiler.get_outer_radius()
+	var mill_speed := millstand.get_strip_speed()
+	var coil_speed: float = out_speed * radius
+	strip_layout.set_speeds(mill_speed, coil_speed)
+	var effective_mass: float = motor.total_system_inertia \
+			* (gearbox.ratio / radius) ** 2 * gearbox.efficiency
+	var length_change := strip_layout.step(delta, effective_mass)
+	var damped_coil_speed := mill_speed - length_change / delta
+	strip_brake_torque = 0.0
+	if strip_layout.tension_force > 0.0:
+		var damped_out_speed := damped_coil_speed / radius
+		var damped_motor_speed: float = damped_out_speed * gearbox.ratio
+		var reaction: float = (motor.omega_r - damped_motor_speed) \
+				* motor.total_system_inertia / delta
+		strip_brake_torque = reaction * gearbox.ratio * gearbox.efficiency
+		t_load_raw += strip_brake_torque
+		t_reflected += reaction
+		motor.set_load_torque(t_reflected)
+		motor.omega_r = damped_motor_speed
+		out_speed = damped_out_speed
 	coiler.step(out_speed, delta)
+	motor_acceleration = (motor.omega_r - previous_motor_speed) / delta
 	deflector_strip_speed = 0.5 * (millstand.get_strip_speed() + coiler.get_strip_speed())
 	deflector.step(deflector_strip_speed, delta)
+	stepped.emit(delta)

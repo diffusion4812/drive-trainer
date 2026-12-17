@@ -12,6 +12,12 @@ const STRIP_PIVOT := "Strip Pivot"
 @export var mandrel_radius: float = 0.3
 @export var overwind: bool = true
 
+@export_group("Strip elasticity")
+## Longitudinal spring stiffness (N/m); higher values allow less stretch.
+@export_range(1.0, 1000000.0) var strip_stiffness: float = 200000.0
+## Fraction of critical damping; below 1 permits a small, decaying rebound.
+@export_range(0.0, 2.0) var damping_ratio: float = 0.5
+
 var _mill_top: Node3D
 var _deflector_top: Node3D
 var _mandrel_pivot: Node3D
@@ -21,6 +27,12 @@ var _coil: CoilMesh
 
 var _v_mill: float = 0.0
 var _v_coil: float = 0.0
+
+## Excess material above the taut path length (m).
+var slack_length: float = 0.0
+var stretch_length: float = 0.0
+var delta_strip_length: float = 0.0
+var tension_force: float = 0.0
 
 func _ready() -> void:
 	_mill_top = PivotFinder.find_pivot(mill_stand, STRIP_PIVOT, "Mill stand")
@@ -54,9 +66,38 @@ func set_speeds(v_mill: float, v_coil: float) -> void:
 	_v_mill = v_mill
 	_v_coil = v_coil
 
-func _process(delta: float) -> void:
+## Integrates elastic material balance using the coupled drive's linear mass (kg).
+## Returns the actual change in free strip length (m), including elastic stretch.
+func step(delta: float, effective_mass: float) -> float:
+	var free_length := slack_length - stretch_length
+	var relative_speed := _v_coil - _v_mill
+	var predicted_stretch := relative_speed * delta - free_length
+	tension_force = 0.0
+	if predicted_stretch > 0.0:
+		var damping := 2.0 * damping_ratio * sqrt(strip_stiffness * effective_mass)
+		# Implicit spring/damper integration remains stable as coil inertia changes.
+		tension_force = maxf((strip_stiffness * predicted_stretch + damping * relative_speed) \
+				/ (1.0 + (strip_stiffness * delta * delta + damping * delta) / effective_mass), 0.0)
+		# Damping must release at slack, not pull across an untensioned span.
+		tension_force = minf(tension_force, predicted_stretch * effective_mass / (delta * delta))
+		_v_coil -= tension_force * delta / effective_mass
+	delta_strip_length = (_v_mill - _v_coil) * delta
+	var next_length := free_length + delta_strip_length
+	slack_length = maxf(next_length, 0.0)
+	stretch_length = maxf(-next_length, 0.0)
+	return delta_strip_length
+
+## Presentation only: never changes the simulated material balance.
+func update_visuals(delta: float) -> void:
+	if _strip == null or _coil == null:
+		return
 	var roll_axis := coiler_mandrel.global_transform.basis.x.normalized()  # adapt to your model
 
+	var slack_capacity := maxf(_strip.path_length * _strip.max_slack_strain, 0.0001)
+	var stretch_capacity := maxf(_strip.path_length * _strip.max_tension_strain, 0.0001)
+	_strip.set_tension(stretch_length / stretch_capacity if stretch_length > 0.0 \
+			else -slack_length / slack_capacity)
+	_strip.advance(_v_mill, delta)
 	_strip.update_path(
 		_mill_top.global_position,
 		_deflector_top.global_position,
@@ -66,5 +107,3 @@ func _process(delta: float) -> void:
 		roll_axis,
 		overwind
 	)
-	_strip.advance(_v_mill, delta)
-	_strip.update_tension(_v_mill, _v_coil, delta)
