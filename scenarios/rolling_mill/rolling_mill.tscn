@@ -31,7 +31,7 @@ transform = Transform3D(-4.371139e-08, 0, 1, 0, 1, 0, -1, 0, -4.371139e-08, 0, 0
 transform = Transform3D(-4.371139e-08, 0, -1, 0, 1, 0, 1, 0, -4.371139e-08, 4, 0, 0)
 
 [node name="coiler" parent="." unique_id=176483284 instance=ExtResource("4_0jmim")]
-transform = Transform3D(-4.371139e-08, 0, -1, 0, 1, 0, 1, 0, -4.371139e-08, 9, 0, 0)
+transform = Transform3D(-4.371139e-08, 0, -1, 0, 1, 0, 1, 0, -4.371139e-08, 9, 0, -0.15)
 
 [node name="Gearbox" parent="." unique_id=617052706 instance=ExtResource("5_8ip2w")]
 transform = Transform3D(1.3113416e-07, 0, -1, 0, 1, 0, 1, 0, 1.3113416e-07, 9, 0.5, -3.05)
@@ -41,6 +41,5 @@ script = ExtResource("7_s3jyh")
 mill_stand = NodePath("../millstand")
 deflector_roll = NodePath("../deflector")
 coiler_mandrel = NodePath("../coiler")
-strip_width = 1.2
 mandrel_radius = 0.18
 metadata/_custom_type_script = "uid://b6qls1g0l4neo"

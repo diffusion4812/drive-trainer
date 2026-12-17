@@ -56,5 +56,5 @@ func _process(delta: float) -> void:
 	_deflector_pivot.spin(_sim.deflector.omega, delta)
 	_coiler_pivot.spin(omega_out, delta)
 
-	strip_layout.set_coil_size(_sim.coiler.get_outer_radius())
-	strip_layout.update_visuals(delta)
+	strip_layout.set_coil_size(_sim.coiler.strip_width, _sim.coiler.get_outer_radius())
+	strip_layout.update_visuals(_sim.coiler.strip_thickness, _sim.coiler.strip_width, delta)

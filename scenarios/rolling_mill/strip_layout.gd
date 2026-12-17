@@ -7,7 +7,6 @@ const STRIP_PIVOT := "Strip Pivot"
 @export var deflector_roll: Node3D
 @export var coiler_mandrel: Node3D
 
-@export var strip_width: float = 1.0
 @export var deflector_radius: float = 0.3
 @export var mandrel_radius: float = 0.3
 @export var overwind: bool = true
@@ -44,14 +43,12 @@ func _ready() -> void:
 		return
 
 	_strip = StripPath.new()
-	_strip.width = strip_width
 	add_child(_strip)
 
 	_coil = CoilMesh.new()
 	_mandrel_pivot.add_child(_coil)
-	_coil.set_dimensions(mandrel_radius, mandrel_radius + 0.01, strip_width)
 
-func set_coil_size(p_outer_radius: float) -> void:
+func set_coil_size(strip_width: float, p_outer_radius: float) -> void:
 	if _coil:
 		_coil.set_dimensions(mandrel_radius, p_outer_radius, strip_width)
 
@@ -88,13 +85,15 @@ func step(delta: float, effective_mass: float) -> float:
 	return delta_strip_length
 
 ## Presentation only: never changes the simulated material balance.
-func update_visuals(delta: float) -> void:
+func update_visuals(strip_thickness: float, strip_width: float, delta: float) -> void:
 	if _strip == null or _coil == null:
 		return
 	var roll_axis := coiler_mandrel.global_transform.basis.x.normalized()  # adapt to your model
 
 	var slack_capacity := maxf(_strip.path_length * _strip.max_slack_strain, 0.0001)
 	var stretch_capacity := maxf(_strip.path_length * _strip.max_tension_strain, 0.0001)
+	_strip.thickness = strip_thickness
+	_strip.width     = strip_width
 	_strip.set_tension(stretch_length / stretch_capacity if stretch_length > 0.0 \
 			else -slack_length / slack_capacity)
 	_strip.advance(_v_mill, delta)
