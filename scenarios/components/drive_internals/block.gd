@@ -45,4 +45,6 @@ func _apply(label: Label, text: String) -> void:
 	label.visible = text != ""   # empty lines are hidden automatically
 	
 func set_line(index: int, text: String) -> void:
+	if get("line%d" % index) == text:
+		return
 	set("line%d" % index, text)   # goes through any existing setters/redraw
