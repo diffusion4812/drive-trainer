@@ -28,6 +28,8 @@ func _ready() -> void:
 		SimHub.get_store(&"Drive").set_value("Interface.State", Drive.State.IDLE)
 		drive_run_button.button_pressed = false
 	)
+	drive_run_button.button_pressed = true if SimHub.get_store(&"Drive").get_value("Interface.State", false) else false
+	drive_idle_button.button_pressed = false if SimHub.get_store(&"Drive").get_value("Interface.State", true) else true
 
 	motor_brake_button.toggled.connect(func(pressed: bool) -> void:
 		SimHub.get_store(&"Motor Brake").set_value("Interface.AppliedLevel", 1.0 if pressed else 0.0)
