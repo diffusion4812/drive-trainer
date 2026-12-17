@@ -2,14 +2,14 @@
   "Interface": {
 	"SpdRef": {
 	  "$type": "float", "$default": 0.0,
-	  "$min": -1000.0, "$max": 1000.0, "$step": 0.1, "$unit": "rpm",
+	  "$min": -20.0, "$max": 50.0, "$step": 0.1, "$unit": "rpm",
 	  "$description": ""
 	}
   },
   "Config": {
-	"Ramp": {
+	"AccRef": {
 	  "$type": "float", "$default": 0.0,
-	  "$min": -1000.0, "$max": 1000.0, "$step": 0.1, "$unit": "rpm/s²",
+	  "$min": 0.0, "$max": 10.0, "$step": 0.01, "$unit": "rpm/s²",
 	  "$description": ""
 	},
 	"ForwardSlip": {
