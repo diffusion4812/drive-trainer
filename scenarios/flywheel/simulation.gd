@@ -10,6 +10,12 @@ extends ScenarioSimulation
 
 var t_load_raw: float = 0.0
 var t_reflected: float = 0.0
+var motor_acceleration: float = 0.0
+var _diagnostics := DriveDiagnostics.new()
+
+func get_diagnostics() -> DriveDiagnostics:
+	_diagnostics.update(drive, motor, gearbox, t_load_raw, t_reflected, motor_acceleration)
+	return _diagnostics
 
 func _ready() -> void:
 	var drive_store := SimHub.get_store(&"Drive")
@@ -68,6 +74,7 @@ func _update_torque_constant(_path: String = "", _value: Variant = null) -> void
 	SimHub.get_store(&"Drive").set_value("Config.TorqueConstant", drive.kt)
 
 func _physics_process(delta: float) -> void:
+	var previous_motor_speed := motor.omega_r
 	# 1. Calculate how much inertia is "felt" at the motor shaft
 	var reflected_j = gearbox.get_reflected_inertia(rotational_load.inertia)
 
@@ -87,3 +94,5 @@ func _physics_process(delta: float) -> void:
 	drive.step(motor.get_speed_rpm(), delta)
 	motor.set_load_torque(t_reflected)
 	motor.step(drive.iq_output, delta)
+	motor_acceleration = (motor.omega_r - previous_motor_speed) / delta
+	stepped.emit(delta)
