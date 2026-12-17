@@ -3,13 +3,13 @@ extends MeshInstance3D
 
 const SHADER := preload("res://scenarios/components/strip_scroll.gdshader")
 
-## Strip width along the roll axis (m). Editable at runtime.
+## Strip width along the roll axis (m).
 @export var width: float = 1.0:
 	set(v):
 		width = maxf(v, 0.001)
 		_rebuild()
 
-## Strip thickness (m); keeps the strip just off the roll surfaces. Editable at runtime.
+## Strip thickness (m); keeps the strip just off the roll surfaces.
 @export var thickness: float = 0.005:
 	set(v):
 		thickness = maxf(v, 0.0)
@@ -37,9 +37,9 @@ const SHADER := preload("res://scenarios/components/strip_scroll.gdshader")
 @export var max_tension_strain: float = 0.02
 
 @export_group("Slack visuals")
-@export var max_lift: float = 0.3          # metres above the taut path at full slack
-@export var wobble_amount: float = 0.05
-@export var wobble_speed: float = 3.0
+@export var max_lift: float = 0.8          # metres above the taut path at full slack
+@export var wobble_amount: float = 0.04
+@export var wobble_speed: float = 1.5
 @export var wobble_waves: float = 2.0
 
 var tension: float = 0.0      # normalised, -1 slack ... +1 over-tension
