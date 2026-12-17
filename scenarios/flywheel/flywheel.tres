@@ -3,6 +3,57 @@
 [ext_resource type="Script" uid="uid://dbcne73pxilb8" path="res://scenarios/components/scenario_definition.gd" id="1_jngrr"]
 [ext_resource type="Script" uid="uid://dnphw7w73bjwx" path="res://scenarios/components/settings_tab_entry.gd" id="2_deitp"]
 [ext_resource type="Script" uid="uid://d0rk63t8ma2w0" path="res://scenarios/components/store_definition.gd" id="3_dsytd"]
+[ext_resource type="Script" uid="uid://caexknxd48w1m" path="res://scenarios/components/plot_signal_definition.gd" id="4_plot"]
+
+[sub_resource type="Resource" id="Plot_motor_speed"]
+script = ExtResource("4_plot")
+diagnostic = &"speed_act"
+title = "Motor speed (rpm)"
+color = Color(0.35, 0.6, 0.95, 1)
+
+[sub_resource type="Resource" id="Plot_speed_ref"]
+script = ExtResource("4_plot")
+diagnostic = &"speed_ref"
+title = "Speed reference (rpm)"
+color = Color(0.6, 0.8, 1, 1)
+enabled = false
+
+[sub_resource type="Resource" id="Plot_motor_torque"]
+script = ExtResource("4_plot")
+diagnostic = &"motor_torque_nm"
+title = "Motor torque (Nm)"
+color = Color(0.75, 0.55, 0.95, 1)
+axis = 1
+
+[sub_resource type="Resource" id="Plot_load_torque"]
+script = ExtResource("4_plot")
+diagnostic = &"load_torque_nm"
+title = "Load torque (Nm)"
+color = Color(0.9, 0.65, 0.3, 1)
+axis = 1
+
+[sub_resource type="Resource" id="Plot_torque_ref"]
+script = ExtResource("4_plot")
+diagnostic = &"torque_ref_sum"
+title = "Torque reference (Nm)"
+color = Color(0.9, 0.85, 0.3, 1)
+axis = 1
+enabled = false
+
+[sub_resource type="Resource" id="Plot_current"]
+script = ExtResource("4_plot")
+diagnostic = &"iq_out"
+title = "Motor current (A)"
+color = Color(0.3, 0.85, 0.8, 1)
+axis = 2
+enabled = false
+
+[sub_resource type="Resource" id="Plot_load_speed"]
+script = ExtResource("4_plot")
+diagnostic = &"load_speed_rpm"
+title = "Load speed (rpm)"
+color = Color(0.3, 0.8, 0.4, 1)
+enabled = false
 
 [sub_resource type="Resource" id="Resource_5vw27"]
 script = ExtResource("2_deitp")
@@ -83,4 +134,5 @@ model_3d_path = "uid://ce28pu2nxmwsd"
 drive_state_path = "uid://b64qxyn3jkkkw"
 settings_tabs = Array[ExtResource("2_deitp")]([SubResource("Resource_5vw27"), SubResource("Resource_dsytd"), SubResource("Resource_kek77"), SubResource("Resource_4c57u"), SubResource("Resource_efxa6")])
 stores = Array[ExtResource("3_dsytd")]([SubResource("Resource_tp4qk"), SubResource("Resource_ieo5e"), SubResource("Resource_rvm1k"), SubResource("Resource_80vy1"), SubResource("Resource_dg77c"), SubResource("Resource_ycdy4")])
+plot_signals = Array[ExtResource("4_plot")]([SubResource("Plot_motor_speed"), SubResource("Plot_speed_ref"), SubResource("Plot_motor_torque"), SubResource("Plot_load_torque"), SubResource("Plot_torque_ref"), SubResource("Plot_current"), SubResource("Plot_load_speed")])
 metadata/_custom_type_script = "uid://dbcne73pxilb8"

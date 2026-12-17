@@ -23,6 +23,8 @@ extends Control
 @onready var time_scale_spinbox: SpinBox = %TimeScaleSpinBox/SpinBox
 @onready var physics_rate_spinbox: SpinBox = %PhysicsRateSpinBox/SpinBox
 @onready var enable_advanced_checkbox: CheckButton = %AdvancedFeaturesCheckbox/CheckButton
+@onready var live_plot: LivePlot = %LivePlot
+@onready var plot_pause_button: Button = %LivePlotPauseButton
 
 const ABOUT_SCENE: PackedScene = preload("res://user_interface/license/license.tscn")
 
@@ -47,7 +49,12 @@ func _ready() -> void:
 	step_button.pressed.connect(_step_once)
 	step_button.disabled = true
 	license_button.pressed.connect(_show_license)
-	reset_button.pressed.connect(func() -> void: SimHub.reset_all())
+	reset_button.pressed.connect(func() -> void:
+		SimHub.reset_all()
+		live_plot.clear_data())
+	plot_pause_button.toggled.connect(func(paused: bool) -> void:
+		live_plot.set_capture_paused(paused)
+		plot_pause_button.text = "Resume" if paused else "Pause")
 
 	time_scale_spinbox.value_changed.connect(func(v: float) -> void: Engine.time_scale = v)
 	time_scale_spinbox.set_value_no_signal(Engine.time_scale)
@@ -122,9 +129,15 @@ func _select_scenario(id: StringName) -> void:
 	_current_scenario_id = id
 
 	# 3. Mount: simulation first, so the other scenes can find it
-	_mount(def.simulation_path, sim_root)
+	var simulation := _mount(def.simulation_path, sim_root) as ScenarioSimulation
 	_mount(def.model_3d_path, model_3d_host)
 	_mount(def.drive_state_path, drive_state_host)
+	if simulation == null:
+		push_error("Scenario '%s' requires a ScenarioSimulation" % id)
+	else:
+		live_plot.configure_capture(simulation, def)
+	plot_pause_button.set_pressed_no_signal(false)
+	plot_pause_button.text = "Pause"
 
 	_tab_entries.clear()
 	for entry in def.settings_tabs:
@@ -160,6 +173,7 @@ func _mount(path: String, host: Node) -> Node:
 
 
 func _unload_scenario() -> void:
+	live_plot.clear()
 	# Reverse order: presentation first, simulation last
 	for i in range(_loaded_nodes.size() - 1, -1, -1):
 		var node: Node = _loaded_nodes[i]

@@ -1,9 +1,9 @@
 [gd_scene format=3 uid="uid://cnplomgaajag"]
 
 [ext_resource type="Script" uid="uid://2n1ltdp7frdd" path="res://main.gd" id="1_xtmsi"]
-[ext_resource type="Script" uid="uid://d8xda6ygh22h" path="res://user_interface/plot/LivePlot.gd" id="2_rpqi1"]
+[ext_resource type="Script" uid="uid://d8xda6ygh22h" path="res://user_interface/plot/live_plot.gd" id="2_rpqi1"]
 [ext_resource type="Script" uid="uid://dpu35bio27g2h" path="res://user_interface/drive_state_container.gd" id="3_x0cd2"]
-[ext_resource type="Script" uid="uid://tvx6l01sgpor" path="res://user_interface/plot/LivePlotSignalList.gd" id="4_3hf6u"]
+[ext_resource type="Script" uid="uid://tvx6l01sgpor" path="res://user_interface/plot/live_plot_signal_list.gd" id="4_3hf6u"]
 [ext_resource type="Script" uid="uid://b6mdcx4jkq7de" path="res://scenarios/components/orbit_controller.gd" id="6_8s4c3"]
 [ext_resource type="Script" uid="uid://c57ssgb2vkj05" path="res://scenarios/components/information_icon.gd" id="9_8s4c3"]
 [ext_resource type="Script" uid="uid://brk0ct2abrcxp" path="res://user_interface/control/TabContainerButtons.gd" id="10_3slyh"]
@@ -106,6 +106,7 @@ theme_override_constants/margin_bottom = 8
 layout_mode = 2
 
 [node name="LivePlot" type="Control" parent="MarginContainer/HSplitContainer/VSplitContainer/PanelContainer/MarginContainer/VBoxContainer" unique_id=1770196638]
+unique_name_in_owner = true
 layout_mode = 2
 size_flags_vertical = 3
 script = ExtResource("2_rpqi1")
@@ -118,8 +119,10 @@ layout_mode = 2
 size_flags_horizontal = 3
 
 [node name="LivePlotPauseButton" type="Button" parent="MarginContainer/HSplitContainer/VSplitContainer/PanelContainer/MarginContainer/VBoxContainer/HBoxContainer" unique_id=873270763]
+unique_name_in_owner = true
 custom_minimum_size = Vector2(80, 0)
 layout_mode = 2
+toggle_mode = true
 text = "Pause"
 autowrap_trim_flags = 0
 
@@ -143,7 +146,6 @@ plot_node_path = NodePath("../../../PanelContainer/MarginContainer/VBoxContainer
 metadata/_tab_index = 0
 
 [node name="VBoxContainer" type="VBoxContainer" parent="MarginContainer/HSplitContainer/VSplitContainer/PanelContainer2/TabContainer/Signals" unique_id=143238488]
-visible = false
 layout_mode = 2
 
 [node name="DriveVisuals" type="Panel" parent="MarginContainer/HSplitContainer/VSplitContainer/PanelContainer2/TabContainer" unique_id=1821666800 node_paths=PackedStringArray("content")]
