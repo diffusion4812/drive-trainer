@@ -79,7 +79,7 @@ class AxisBounds:
 		max_v += padding
 
 class AxisSettings:
-	var mode: AxisScaleMode = AxisScaleMode.AUTO_FIT
+	var mode: AxisScaleMode = AxisScaleMode.EXPAND_ONLY
 	var minimum: float = -1.0
 	var maximum: float = 1.0
 	var observed := AxisBounds.new()

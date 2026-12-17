@@ -190,7 +190,7 @@ func _refresh_axis(axis_id: int) -> void:
 	var row := _axis_rows[axis_id]
 	var settings := _plot.get_axis_settings(axis_id)
 	row.mode.select(settings.mode)
-	row.limits.visible = settings.mode == LivePlot.AxisScaleMode.EXPAND_ONLY
+	row.limits.visible = settings.mode == LivePlot.AxisScaleMode.FIXED
 	row.minimum.text = String.num_scientific(settings.minimum)
 	row.maximum.text = String.num_scientific(settings.maximum)
 	row.error.hide()
