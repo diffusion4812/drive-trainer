@@ -129,16 +129,42 @@ layout_mode = 0
 offset_left = 1055.0
 offset_top = 280.0
 offset_right = 1255.0
-offset_bottom = 390.0
-title = "Load"
+offset_bottom = 430.0
+title = "Coiler"
 
-[node name="LoadBrake" parent="." unique_id=25855200 instance=ExtResource("2_y867s")]
+[node name="StripBrake" parent="." unique_id=25855200 instance=ExtResource("2_y867s")]
 layout_mode = 0
 offset_left = 1055.0
-offset_top = 420.0
+offset_top = 465.0
 offset_right = 1255.0
-offset_bottom = 495.0
-title = "Brake"
+offset_bottom = 565.0
+title = "Strip reaction"
+
+[node name="Millstand" parent="." instance=ExtResource("2_y867s")]
+layout_mode = 0
+offset_left = 90.0
+offset_top = 320.0
+offset_right = 390.0
+offset_bottom = 470.0
+title = "Rolling mill"
+
+[node name="StripTension" parent="." instance=ExtResource("2_y867s")]
+layout_mode = 0
+offset_left = 485.0
+offset_top = 300.0
+offset_right = 900.0
+offset_bottom = 470.0
+title = "Strip tension simulation"
+
+[node name="StripLengthLegend" type="Label" parent="."]
+layout_mode = 0
+offset_left = 90.0
+offset_top = 500.0
+offset_right = 975.0
+offset_bottom = 530.0
+text = "Delta length per physics tick: + adds free strip; - consumes slack or stretches strip."
+horizontal_alignment = 1
+theme_override_colors/font_color = Color(0.75, 0.75, 0.75, 1)
 
 [node name="Node2D" type="Node2D" parent="." unique_id=262034985]
 
@@ -326,20 +352,47 @@ offset_top = 110.0
 offset_right = 1500.0
 offset_bottom = 150.0
 
-[node name="LoadBrakeToGearbox" parent="Node2D" unique_id=719985928 instance=ExtResource("4_hri3i")]
+[node name="StripBrakeToGearbox" parent="Node2D" unique_id=719985928 instance=ExtResource("4_hri3i")]
 
-[node name="Line" parent="Node2D/LoadBrakeToGearbox" index="0" unique_id=1992128540]
-position = Vector2(1420, 180)
-points = PackedVector2Array(-165, 255, -105, 255)
+[node name="Line" parent="Node2D/StripBrakeToGearbox" index="0" unique_id=1992128540]
+points = PackedVector2Array(1255, 500, 1290, 500, 1290, 435, 1325, 435)
 
-[node name="Head" parent="Node2D/LoadBrakeToGearbox" index="1" unique_id=135256717]
+[node name="Head" parent="Node2D/StripBrakeToGearbox" index="1" unique_id=135256717]
 position = Vector2(1325, 435)
 
-[node name="Tag" parent="Node2D/LoadBrakeToGearbox" index="2" unique_id=40369874]
+[node name="Tag" parent="Node2D/StripBrakeToGearbox" index="2" unique_id=40369874]
 offset_left = 1260.0
-offset_top = 440.0
-offset_right = 1320.0
-offset_bottom = 470.0
+offset_top = 505.0
+offset_right = 1370.0
+offset_bottom = 535.0
+
+[node name="MillstandToStrip" parent="Node2D" instance=ExtResource("4_hri3i")]
+
+[node name="Line" parent="Node2D/MillstandToStrip" index="0"]
+points = PackedVector2Array(390, 350, 485, 350)
+
+[node name="Head" parent="Node2D/MillstandToStrip" index="1"]
+position = Vector2(485, 350)
+
+[node name="Tag" parent="Node2D/MillstandToStrip" index="2"]
+offset_left = 393.0
+offset_top = 315.0
+offset_right = 483.0
+offset_bottom = 345.0
+
+[node name="StripToCoiler" parent="Node2D" instance=ExtResource("4_hri3i")]
+
+[node name="Line" parent="Node2D/StripToCoiler" index="0"]
+points = PackedVector2Array(900, 340, 1055, 340)
+
+[node name="Head" parent="Node2D/StripToCoiler" index="1"]
+position = Vector2(1055, 340)
+
+[node name="Tag" parent="Node2D/StripToCoiler" index="2"]
+offset_left = 920.0
+offset_top = 305.0
+offset_right = 1040.0
+offset_bottom = 335.0
 
 [node name="LoadToGearbox" parent="Node2D" unique_id=1567069824 instance=ExtResource("4_hri3i")]
 
@@ -414,6 +467,8 @@ offset_bottom = 105.0
 [editable path="Node2D/MotorToGearbox"]
 [editable path="Node2D/MotorToSpeedSum"]
 [editable path="Node2D/MotorBrakeToMotor"]
-[editable path="Node2D/LoadBrakeToGearbox"]
+[editable path="Node2D/StripBrakeToGearbox"]
+[editable path="Node2D/MillstandToStrip"]
+[editable path="Node2D/StripToCoiler"]
 [editable path="Node2D/LoadToGearbox"]
 [editable path="Node2D/GearboxToLoad"]

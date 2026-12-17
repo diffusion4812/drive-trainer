@@ -24,6 +24,14 @@ class RollingMillDiagnostics extends DriveDiagnostics:
 	var strip_brake_torque_nm: float
 	var mill_speed_m_s: float
 	var coil_speed_m_s: float
+	## Actual material-balance change from the latest physics step, not a visual estimate.
+	var strip_delta_length_m: float
+	var mill_speed_rpm: float
+	var mill_speed_ref_rpm: float
+	var strip_speed_difference_m_s: float
+	var coil_radius_m: float
+	var coil_wound_length_m: float
+	var strip_state: String
 
 var _diagnostics := RollingMillDiagnostics.new()
 
@@ -35,6 +43,14 @@ func get_diagnostics() -> DriveDiagnostics:
 	_diagnostics.strip_brake_torque_nm = strip_brake_torque
 	_diagnostics.mill_speed_m_s = millstand.get_strip_speed()
 	_diagnostics.coil_speed_m_s = coiler.get_strip_speed()
+	_diagnostics.strip_delta_length_m = strip_layout.delta_strip_length
+	_diagnostics.mill_speed_rpm = millstand.omega * 60.0 / TAU
+	_diagnostics.mill_speed_ref_rpm = millstand.speed_ref_rpm
+	_diagnostics.strip_speed_difference_m_s = _diagnostics.mill_speed_m_s - _diagnostics.coil_speed_m_s
+	_diagnostics.coil_radius_m = coiler.get_outer_radius()
+	_diagnostics.coil_wound_length_m = coiler.wound_length
+	_diagnostics.strip_state = "Slack" if strip_layout.slack_length > 0.0 \
+			else ("Stretched" if strip_layout.stretch_length > 0.0 else "Taut")
 	return _diagnostics
 
 func _ready() -> void:

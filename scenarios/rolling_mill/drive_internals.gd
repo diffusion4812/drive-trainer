@@ -12,6 +12,9 @@ const WIRES := {
 	"MotorToGearbox":              {"key": "motor_torque_nm",     "fmt": "%.0f Nm",  "col": COL_TORQUE},
 	"GearboxToMotor":              {"key": "load_torque_refl_nm", "fmt": "%.0f Nm",  "col": COL_TORQUE},
 	"MotorToSpeedSum":             {"key": "speed_act",           "fmt": "%.0f rpm", "col": COL_SPEED},
+	"MillstandToStrip":            {"key": "mill_speed_m_s",      "fmt": "%.4f m/s", "col": COL_SPEED},
+	"StripToCoiler":               {"key": "coil_speed_m_s",      "fmt": "%.4f m/s", "col": COL_SPEED},
+	"StripBrakeToGearbox":         {"key": "strip_brake_torque_nm", "fmt": "%.2f Nm", "col": COL_TORQUE},
 }
 
 const BLOCKS := {
@@ -39,9 +42,31 @@ const BLOCKS := {
 		5: ["%s", ["power_mode"]],
 	},
 	"Load": {
+		1: ["n_coil = %.2f rpm", ["load_speed_rpm"]],
+		2: ["Strip = %.4f m/s", ["coil_speed_m_s"]],
+		3: ["Radius = %.4f m", ["coil_radius_m"]],
+		4: ["Wound = %.3f m", ["coil_wound_length_m"]],
+		5: ["T_load = %.2f Nm", ["load_torque_nm"]],
+	},
+	"Gearbox": {
 		1: ["Ratio %.2f : 1", ["gear_ratio"]],
-		2: ["n_load = %.1f rpm", ["load_speed_rpm"]],
-		3: ["T_load = %.0f Nm", ["load_torque_nm"]],
+	},
+	"Millstand": {
+		1: ["Actual = %.2f rpm", ["mill_speed_rpm"]],
+		2: ["Reference = %.2f rpm", ["mill_speed_ref_rpm"]],
+		3: ["Strip = %.4f m/s", ["mill_speed_m_s"]],
+		4: ["v_mill - v_coil = %+.4f m/s", ["strip_speed_difference_m_s"]],
+	},
+	"StripTension": {
+		1: ["Simulation tension = %.2f N", ["strip_tension_n"]],
+		2: ["Delta length = %+.6f m/tick", ["strip_delta_length_m"]],
+		3: ["Slack = %.6f m", ["strip_slack_m"]],
+		4: ["Stretch = %.6f m", ["strip_stretch_m"]],
+		5: ["State: %s", ["strip_state"]],
+	},
+	"StripBrake": {
+		1: ["Torque = %.2f Nm", ["strip_brake_torque_nm"]],
+		2: ["Tension = %.2f N", ["strip_tension_n"]],
 	},
 }
 

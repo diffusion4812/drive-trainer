@@ -42,4 +42,6 @@ mill_stand = NodePath("../millstand")
 deflector_roll = NodePath("../deflector")
 coiler_mandrel = NodePath("../coiler")
 mandrel_radius = 0.18
+strip_stiffness = 150000.0
+damping_ratio = 0.4
 metadata/_custom_type_script = "uid://b6qls1g0l4neo"
