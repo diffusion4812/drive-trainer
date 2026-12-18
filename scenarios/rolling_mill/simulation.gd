@@ -54,12 +54,12 @@ func get_diagnostics() -> DriveDiagnostics:
 	return _diagnostics
 
 func _ready() -> void:
-	var drive_store := SimHub.get_store(&"Drive")
-	var motor_store := SimHub.get_store(&"Motor")
-	var motor_brake_store := SimHub.get_store(&"Motor Brake")
-	var gearbox_store := SimHub.get_store(&"Gearbox")
-	var load_store := SimHub.get_store(&"Load")
-	var rolling_mill_store := SimHub.get_store(&"Rolling Mill")
+	var drive_store: SimMemory = SimHub.get_store(&"Drive")
+	var motor_store: SimMemory = SimHub.get_store(&"Motor")
+	var motor_brake_store: SimMemory = SimHub.get_store(&"Motor Brake")
+	var gearbox_store: SimMemory = SimHub.get_store(&"Gearbox")
+	var load_store: SimMemory = SimHub.get_store(&"Load")
+	var rolling_mill_store: SimMemory = SimHub.get_store(&"Rolling Mill")
 
 	# Drive
 	drive_store.bind_property("Interface.State", drive, &"state")
