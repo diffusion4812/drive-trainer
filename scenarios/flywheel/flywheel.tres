@@ -59,6 +59,7 @@ enabled = false
 script = ExtResource("2_deitp")
 scene_path = "uid://bu2nqsqryhiok"
 title = "Operation"
+default = true
 metadata/_custom_type_script = "uid://dnphw7w73bjwx"
 
 [sub_resource type="Resource" id="Resource_dsytd"]
@@ -135,4 +136,17 @@ drive_state_path = "uid://b64qxyn3jkkkw"
 settings_tabs = Array[ExtResource("2_deitp")]([SubResource("Resource_5vw27"), SubResource("Resource_dsytd"), SubResource("Resource_kek77"), SubResource("Resource_4c57u"), SubResource("Resource_efxa6")])
 stores = Array[ExtResource("3_dsytd")]([SubResource("Resource_tp4qk"), SubResource("Resource_ieo5e"), SubResource("Resource_rvm1k"), SubResource("Resource_80vy1"), SubResource("Resource_dg77c"), SubResource("Resource_ycdy4")])
 plot_signals = Array[ExtResource("4_plot")]([SubResource("Plot_motor_speed"), SubResource("Plot_speed_ref"), SubResource("Plot_motor_torque"), SubResource("Plot_load_torque"), SubResource("Plot_torque_ref"), SubResource("Plot_current"), SubResource("Plot_load_speed")])
+start_code = "local drive_store = SimHub:get_store(StringName(\"Drive\"))
+local elapsed = 0.0
+
+-- Adjust these parameters to shape your sine wave
+local amplitude = 100.0  -- Peak deviation from offset
+local frequency = 0.5    -- Cycles per second (Hz)
+local offset = 0.0       -- Center baseline value
+
+function step(dt)
+	elapsed = elapsed + dt
+	local speed_ref = offset + amplitude * math.sin(2.0 * math.pi * frequency * elapsed)
+	drive_store:set_value(\"Interface.SpdRef\", speed_ref)
+end"
 metadata/_custom_type_script = "uid://dbcne73pxilb8"

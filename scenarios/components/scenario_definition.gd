@@ -19,3 +19,6 @@ extends Resource
 @export var plot_signals: Array[PlotSignalDefinition] = []
 ## Capture interval in simulation seconds, independent of the physics tick rate.
 @export_range(0.001, 1.0) var plot_sample_interval: float = 0.02
+
+@export_group("Automation")
+@export_multiline var start_code: String = ""

@@ -8,7 +8,6 @@ var _style_unselected: StyleBox
 var _style_hovered: StyleBox
 var _style_focus: StyleBox
 
-
 func _ready() -> void:
 	add_theme_constant_override("separation", 0)
 	tab_button_bar.add_theme_constant_override("separation", 0)
@@ -19,7 +18,6 @@ func _ready() -> void:
 	_style_unselected = tab_container.get_theme_stylebox("tab_unselected")
 	_style_hovered = tab_container.get_theme_stylebox("tab_hovered")
 	_style_focus = tab_container.get_theme_stylebox("tab_focus")
-
 
 ## Applies the tab look to a button. Called by main.gd for each generated button.
 func style_tab_button(btn: Button) -> void:

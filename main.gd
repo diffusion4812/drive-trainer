@@ -3,7 +3,7 @@ extends Control
 # --- Scenario selection ---
 @onready var scenario_selection_vbox_container: VBoxContainer = %ScenarioSelectionVBoxContainer
 @onready var scenario_selection_hbox_container: HBoxContainer = %ScenarioSelectionHBoxContainer
-@onready var scenario_option_button: OptionButton = %ScenarioOptionButton/OptionButton
+@onready var scenario_option_button: OptionButton = %Simulation/ScrollContainer/VBoxContainer/ScenarioOptionButton/OptionButton
 @onready var model_viewport_container: SubViewportContainer = %ModelViewportContainer
 
 # --- Hosts ---
@@ -12,17 +12,19 @@ extends Control
 @onready var drive_state_host: Control = %DriveStateHost
 @onready var settings_host: VBoxContainer = %SettingsHost
 @onready var tab_container: TabContainer = %SettingsHost/Tabs
+@onready var automation_tab: AutomationEditor = %SettingsHost/Tabs/Automation
 @onready var simulation_tab: Control = %SettingsHost/Tabs/Simulation
 @onready var tab_button_bar: HBoxContainer = %SettingsHost/Buttons
 
 # --- Generic controls ---
+@onready var enable_automation: Button = %ControlStrip/ModeSwitch/PLCControl
 @onready var pause_button: Button = %ControlStrip/SimPauseButton
 @onready var step_button: Button = %ControlStrip/SimStepButton
-@onready var license_button: Button = %SimButtons/Licence
-@onready var reset_button: Button = %SimButtons/Reset
-@onready var time_scale_spinbox: SpinBox = %TimeScaleSpinBox/SpinBox
-@onready var physics_rate_spinbox: SpinBox = %PhysicsRateSpinBox/SpinBox
-@onready var enable_advanced_checkbox: CheckButton = %AdvancedFeaturesCheckbox/CheckButton
+@onready var license_button: Button = %Simulation/ScrollContainer/VBoxContainer/SimButtons/Licence
+@onready var reset_button: Button = %Simulation/ScrollContainer/VBoxContainer/SimButtons/Reset
+@onready var time_scale_spinbox: SpinBox = %Simulation/ScrollContainer/VBoxContainer/TimeScaleSpinBox/SpinBox
+@onready var physics_rate_spinbox: SpinBox = %Simulation/ScrollContainer/VBoxContainer/PhysicsRateSpinBox/SpinBox
+@onready var enable_advanced_checkbox: CheckButton = %Simulation/ScrollContainer/VBoxContainer/AdvancedSettingsCheckbox/CheckButton
 @onready var live_plot: LivePlot = %LivePlot
 @onready var plot_pause_button: Button = %LivePlotPauseButton
 
@@ -35,8 +37,10 @@ var _stepping: bool = false
 var _tab_button_group: ButtonGroup = ButtonGroup.new()
 var _tab_entries: Array[Dictionary] = []  # {"node": Control, "title": String, "advanced": bool}
 
-
 func _ready() -> void:
+	_set_scaling()
+	get_tree().root.size_changed.connect(_set_scaling)
+	
 	_populate_scenario_ui()
 
 	# Scenario selection from the settings dropdown
@@ -45,6 +49,7 @@ func _ready() -> void:
 	)
 
 	# Generic controls
+	enable_automation.toggled.connect(func(enabled: bool) -> void: automation_tab.is_running = enabled)
 	pause_button.toggled.connect(_set_paused)
 	step_button.pressed.connect(_step_once)
 	step_button.disabled = true
@@ -68,6 +73,49 @@ func _ready() -> void:
 	# Tab bar: the TabContainer hides its own tabs, the buttons drive it
 	_tab_button_group.allow_unpress = false
 	_rebuild_tab_buttons()
+
+func _get_scale_factor() -> float:
+	# On desktop, calculate physical DPI / OS display scale for separate OS windows
+	var current_screen: int = DisplayServer.window_get_current_screen()
+	var scale_factor: float = DisplayServer.screen_get_scale(current_screen)
+	
+	if OS.get_name() != "macOS":
+		var screen_dpi: int = DisplayServer.screen_get_dpi(current_screen)
+		scale_factor = maxf(scale_factor, screen_dpi / 96.0)
+	
+	return clampf(scale_factor, 1.0, 3.0)
+
+## Applies DPI-based UI scaling. Runs at startup and whenever the
+## display/resolution context changes (rotation, external monitor, etc.).
+func _set_scaling() -> void:
+	var root: Node = get_tree().root
+	
+	# 1. Update the scale factor
+	root.content_scale_factor = _get_scale_factor()
+	
+	# 2. Prevent window clipping on desktop platforms
+	# If the window isn't maximized or fullscreen, we must ensure it isn't smaller 
+	# than the base design resolution multiplied by our new scale factor.
+	var mode: DisplayServer.WindowMode = DisplayServer.window_get_mode()
+	if mode == DisplayServer.WINDOW_MODE_WINDOWED:
+		# Replace these with your project's actual base design resolution widths/heights
+		var base_width: int = ProjectSettings.get_setting("display/window/size/viewport_width")
+		var base_height: int = ProjectSettings.get_setting("display/window/size/viewport_height")
+		
+		var min_width: int = int(base_width * _get_scale_factor())
+		var min_height: int = int(base_height * _get_scale_factor())
+		
+		# Prevent the OS window from shrinking smaller than the required scaled size
+		DisplayServer.window_set_min_size(Vector2i(min_width, min_height))
+		
+		# If the current window size is now too small, expand it to match
+		var current_size: Vector2i = DisplayServer.window_get_size()
+		if current_size.x < min_width or current_size.y < min_height:
+			DisplayServer.window_set_size(Vector2i(min_width, min_height))
+
+	# 3. Force UI containers to recalculate positions immediately
+	# This prevents old layout rect caches from clipping elements in the center
+	root.propagate_notification(Window.NOTIFICATION_WM_SIZE_CHANGED)
 
 # ---------------------------------------------------------------------------
 # Scenario selection UI
@@ -148,11 +196,15 @@ func _select_scenario(id: StringName) -> void:
 			"node": node,
 			"title": entry.title if not entry.title.is_empty() else String(node.name),
 			"advanced": entry.advanced,
+			"default": entry.default
 		})
 
 	# 4. Keep the generic tab last, then rebuild the button bar to match
 	tab_container.move_child(simulation_tab, tab_container.get_child_count() - 1)
-	_rebuild_tab_buttons()
+	_rebuild_tab_buttons(true)
+	
+	# 5. Load the initial automation code
+	automation_tab.lua_editor.text = def.start_code
 
 	_select_item_by_id(scenario_option_button, id)
 
@@ -188,20 +240,21 @@ func _unload_scenario() -> void:
 # Tab button bar
 # ---------------------------------------------------------------------------
 
-func _rebuild_tab_buttons() -> void:
+func _rebuild_tab_buttons(init: bool = false) -> void:
 	for child in tab_button_bar.get_children():
 		tab_button_bar.remove_child(child)
 		child.queue_free()
 
 	var show_advanced: bool = enable_advanced_checkbox.button_pressed
-	var first_button: Button = null
+	var default_button: Button = null
 
 	for entry in _tab_entries:
 		if entry["advanced"] and not show_advanced:
 			continue
 		var button: Button = _create_tab_button(entry["title"], entry["node"])
-		if first_button == null:
-			first_button = button
+		if entry["default"]:
+			default_button = button
+			_create_tab_button("Automation", automation_tab)
 
 	# Generic tab is always last
 	var spacer: Control = Control.new()
@@ -209,7 +262,7 @@ func _rebuild_tab_buttons() -> void:
 	tab_button_bar.add_child(spacer)
 	var sim_button: Button = _create_tab_button("Simulation", simulation_tab)
 
-	var initial: Button = first_button if first_button != null else sim_button
+	var initial: Button = default_button if init and default_button != null else sim_button
 	initial.set_pressed_no_signal(true)
 	_show_tab(initial.get_meta(&"tab_node"))
 

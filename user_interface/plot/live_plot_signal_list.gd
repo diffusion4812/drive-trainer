@@ -12,6 +12,7 @@ class SignalRow:
 class AxisRow:
 	var mode: OptionButton
 	var limits: HBoxContainer
+	var autoscale: Button
 	var minimum: LineEdit
 	var maximum: LineEdit
 	var error: Label
@@ -116,9 +117,6 @@ func _refresh_axes() -> void:
 		child.queue_free()
 	_axis_rows.clear()
 	_axis_container.add_child(HSeparator.new())
-	#var heading := Label.new()
-	#heading.text = "Axis limits"
-	#_axis_container.add_child(heading)
 	for axis_id in ids:
 		var row := AxisRow.new()
 		var box := HBoxContainer.new()
@@ -145,11 +143,15 @@ func _refresh_axes() -> void:
 		max_label.text = "Max"
 		row.limits.add_child(max_label)
 		row.limits.add_child(row.maximum)
-		var apply := Button.new()
-		apply.text = "Apply"
-		apply.pressed.connect(_apply_fixed_limits.bind(axis_id))
-		row.limits.add_child(apply)
+		var apply_button := Button.new()
+		apply_button.text = "Apply"
+		apply_button.pressed.connect(_apply_fixed_limits.bind(axis_id))
+		row.limits.add_child(apply_button)
 		box.add_child(row.limits)
+		row.autoscale = Button.new()
+		row.autoscale.text = "Autoscale"
+		row.autoscale.pressed.connect(_plot.autoscale_axis.bind(axis_id))
+		box.add_child(row.autoscale)
 		row.error = Label.new()
 		row.error.text = "Enter valid numbers with minimum below maximum."
 		row.error.add_theme_color_override("font_color", Color(1.0, 0.4, 0.4))
@@ -190,6 +192,7 @@ func _refresh_axis(axis_id: int) -> void:
 	var row := _axis_rows[axis_id]
 	var settings := _plot.get_axis_settings(axis_id)
 	row.mode.select(settings.mode)
+	row.autoscale.visible = settings.mode == LivePlot.AxisScaleMode.EXPAND_ONLY or settings.mode == LivePlot.AxisScaleMode.FIXED
 	row.limits.visible = settings.mode == LivePlot.AxisScaleMode.FIXED
 	row.minimum.text = String.num_scientific(settings.minimum)
 	row.maximum.text = String.num_scientific(settings.maximum)

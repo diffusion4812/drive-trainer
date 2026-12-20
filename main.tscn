@@ -5,6 +5,7 @@
 [ext_resource type="Script" uid="uid://dpu35bio27g2h" path="res://user_interface/drive_state_container.gd" id="3_x0cd2"]
 [ext_resource type="Script" uid="uid://tvx6l01sgpor" path="res://user_interface/plot/live_plot_signal_list.gd" id="4_3hf6u"]
 [ext_resource type="Script" uid="uid://b6mdcx4jkq7de" path="res://scenarios/components/orbit_controller.gd" id="6_8s4c3"]
+[ext_resource type="Script" uid="uid://c1d1g4beam53s" path="res://user_interface/automation.gd" id="8_5vw27"]
 [ext_resource type="Script" uid="uid://c57ssgb2vkj05" path="res://scenarios/components/information_icon.gd" id="9_8s4c3"]
 [ext_resource type="Script" uid="uid://brk0ct2abrcxp" path="res://user_interface/control/TabContainerButtons.gd" id="10_3slyh"]
 
@@ -110,6 +111,15 @@ unique_name_in_owner = true
 layout_mode = 2
 size_flags_vertical = 3
 script = ExtResource("2_rpqi1")
+background_color = Color(0.11372549, 0.11372549, 0.11372549, 1)
+axis_color = Color(0.6, 0.6, 0.6, 0.627451)
+show_horizontal_grid = false
+target_axis_ticks = 10
+axis_value_bar_width = 4.0
+axis_value_bar_gap = 0.0
+axis_value_bar_offset = 0.0
+axis_value_bar_alpha = 1.0
+max_points = 4000
 
 [node name="HBoxContainer" type="HBoxContainer" parent="MarginContainer/HSplitContainer/VSplitContainer/PanelContainer/MarginContainer/VBoxContainer" unique_id=297383791]
 layout_mode = 2
@@ -131,6 +141,7 @@ clip_children = 2
 custom_minimum_size = Vector2(0, 300)
 layout_mode = 2
 size_flags_vertical = 3
+size_flags_stretch_ratio = 0.5
 theme_override_styles/panel = SubResource("StyleBoxFlat_cegan")
 
 [node name="TabContainer" type="TabContainer" parent="MarginContainer/HSplitContainer/VSplitContainer/PanelContainer2" unique_id=1449254972]
@@ -291,15 +302,14 @@ unique_name_in_owner = true
 layout_mode = 2
 
 [node name="ModeSwitch" type="HBoxContainer" parent="MarginContainer/HSplitContainer/VSplitContainer2/PanelContainer2/MarginContainer/VBoxContainer/ControlStrip" unique_id=1076582926]
-visible = false
 layout_mode = 2
 
-[node name="PLC Control" type="CheckButton" parent="MarginContainer/HSplitContainer/VSplitContainer2/PanelContainer2/MarginContainer/VBoxContainer/ControlStrip/ModeSwitch" unique_id=1720970236]
+[node name="PLCControl" type="CheckButton" parent="MarginContainer/HSplitContainer/VSplitContainer2/PanelContainer2/MarginContainer/VBoxContainer/ControlStrip/ModeSwitch" unique_id=1720970236]
 layout_mode = 2
 
 [node name="Label" type="Label" parent="MarginContainer/HSplitContainer/VSplitContainer2/PanelContainer2/MarginContainer/VBoxContainer/ControlStrip/ModeSwitch" unique_id=774838914]
 layout_mode = 2
-text = "Enable PLC control"
+text = "Enable automation control"
 
 [node name="Control" type="Control" parent="MarginContainer/HSplitContainer/VSplitContainer2/PanelContainer2/MarginContainer/VBoxContainer/ControlStrip" unique_id=272051715]
 layout_mode = 2
@@ -338,10 +348,12 @@ theme_override_constants/separation = 2
 [node name="Tabs" type="TabContainer" parent="MarginContainer/HSplitContainer/VSplitContainer2/PanelContainer2/MarginContainer/VBoxContainer/SettingsHost" unique_id=755813510]
 layout_mode = 2
 size_flags_vertical = 3
-current_tab = 0
+current_tab = 1
 tabs_visible = false
 
 [node name="Simulation" type="MarginContainer" parent="MarginContainer/HSplitContainer/VSplitContainer2/PanelContainer2/MarginContainer/VBoxContainer/SettingsHost/Tabs" unique_id=1993651489]
+unique_name_in_owner = true
+visible = false
 layout_mode = 2
 theme_override_constants/margin_left = 8
 theme_override_constants/margin_top = 8
@@ -358,7 +370,6 @@ size_flags_horizontal = 3
 size_flags_vertical = 3
 
 [node name="TimeScaleSpinBox" type="HBoxContainer" parent="MarginContainer/HSplitContainer/VSplitContainer2/PanelContainer2/MarginContainer/VBoxContainer/SettingsHost/Tabs/Simulation/ScrollContainer/VBoxContainer" unique_id=222967684]
-unique_name_in_owner = true
 custom_minimum_size = Vector2(0, 32)
 layout_mode = 2
 
@@ -378,7 +389,6 @@ allow_lesser = true
 format = "%.1f"
 
 [node name="PhysicsRateSpinBox" type="HBoxContainer" parent="MarginContainer/HSplitContainer/VSplitContainer2/PanelContainer2/MarginContainer/VBoxContainer/SettingsHost/Tabs/Simulation/ScrollContainer/VBoxContainer" unique_id=226729043]
-unique_name_in_owner = true
 custom_minimum_size = Vector2(0, 32)
 layout_mode = 2
 
@@ -395,18 +405,17 @@ allow_greater = true
 allow_lesser = true
 suffix = "fps"
 
-[node name="AdvancedFeaturesCheckbox" type="HBoxContainer" parent="MarginContainer/HSplitContainer/VSplitContainer2/PanelContainer2/MarginContainer/VBoxContainer/SettingsHost/Tabs/Simulation/ScrollContainer/VBoxContainer" unique_id=1273085596]
-unique_name_in_owner = true
+[node name="AdvancedSettingsCheckbox" type="HBoxContainer" parent="MarginContainer/HSplitContainer/VSplitContainer2/PanelContainer2/MarginContainer/VBoxContainer/SettingsHost/Tabs/Simulation/ScrollContainer/VBoxContainer" unique_id=1273085596]
 custom_minimum_size = Vector2(0, 32)
 layout_mode = 2
 
-[node name="Label" type="Label" parent="MarginContainer/HSplitContainer/VSplitContainer2/PanelContainer2/MarginContainer/VBoxContainer/SettingsHost/Tabs/Simulation/ScrollContainer/VBoxContainer/AdvancedFeaturesCheckbox" unique_id=1331653424]
+[node name="Label" type="Label" parent="MarginContainer/HSplitContainer/VSplitContainer2/PanelContainer2/MarginContainer/VBoxContainer/SettingsHost/Tabs/Simulation/ScrollContainer/VBoxContainer/AdvancedSettingsCheckbox" unique_id=1331653424]
 custom_minimum_size = Vector2(200, 0)
 layout_mode = 2
 size_flags_horizontal = 3
-text = "Enable advanced features"
+text = "Enable advanced settings"
 
-[node name="CheckButton" type="CheckButton" parent="MarginContainer/HSplitContainer/VSplitContainer2/PanelContainer2/MarginContainer/VBoxContainer/SettingsHost/Tabs/Simulation/ScrollContainer/VBoxContainer/AdvancedFeaturesCheckbox" unique_id=1480377004]
+[node name="CheckButton" type="CheckButton" parent="MarginContainer/HSplitContainer/VSplitContainer2/PanelContainer2/MarginContainer/VBoxContainer/SettingsHost/Tabs/Simulation/ScrollContainer/VBoxContainer/AdvancedSettingsCheckbox" unique_id=1480377004]
 custom_minimum_size = Vector2(160, 0)
 layout_mode = 2
 
@@ -414,7 +423,6 @@ layout_mode = 2
 layout_mode = 2
 
 [node name="ScenarioOptionButton" type="HBoxContainer" parent="MarginContainer/HSplitContainer/VSplitContainer2/PanelContainer2/MarginContainer/VBoxContainer/SettingsHost/Tabs/Simulation/ScrollContainer/VBoxContainer" unique_id=745133460]
-unique_name_in_owner = true
 layout_mode = 2
 
 [node name="Label" type="Label" parent="MarginContainer/HSplitContainer/VSplitContainer2/PanelContainer2/MarginContainer/VBoxContainer/SettingsHost/Tabs/Simulation/ScrollContainer/VBoxContainer/ScenarioOptionButton" unique_id=1665955329]
@@ -431,7 +439,6 @@ layout_mode = 2
 size_flags_vertical = 3
 
 [node name="SimButtons" type="HBoxContainer" parent="MarginContainer/HSplitContainer/VSplitContainer2/PanelContainer2/MarginContainer/VBoxContainer/SettingsHost/Tabs/Simulation/ScrollContainer/VBoxContainer" unique_id=957293803]
-unique_name_in_owner = true
 custom_minimum_size = Vector2(0, 32)
 layout_mode = 2
 
@@ -448,6 +455,33 @@ size_flags_horizontal = 3
 custom_minimum_size = Vector2(160, 0)
 layout_mode = 2
 text = "Reset Simulation"
+
+[node name="Automation" type="MarginContainer" parent="MarginContainer/HSplitContainer/VSplitContainer2/PanelContainer2/MarginContainer/VBoxContainer/SettingsHost/Tabs" unique_id=1308655017]
+layout_mode = 2
+theme_override_constants/margin_left = 8
+theme_override_constants/margin_top = 8
+theme_override_constants/margin_right = 8
+theme_override_constants/margin_bottom = 8
+script = ExtResource("8_5vw27")
+metadata/_tab_index = 1
+
+[node name="VBoxContainer" type="VBoxContainer" parent="MarginContainer/HSplitContainer/VSplitContainer2/PanelContainer2/MarginContainer/VBoxContainer/SettingsHost/Tabs/Automation" unique_id=531054850]
+layout_mode = 2
+
+[node name="LuaCodeEdit" type="LuaCodeEdit" parent="MarginContainer/HSplitContainer/VSplitContainer2/PanelContainer2/MarginContainer/VBoxContainer/SettingsHost/Tabs/Automation/VBoxContainer" unique_id=543981797]
+layout_mode = 2
+size_flags_vertical = 3
+
+[node name="HBoxContainer" type="HBoxContainer" parent="MarginContainer/HSplitContainer/VSplitContainer2/PanelContainer2/MarginContainer/VBoxContainer/SettingsHost/Tabs/Automation/VBoxContainer" unique_id=1727459027]
+layout_mode = 2
+
+[node name="Label" type="Label" parent="MarginContainer/HSplitContainer/VSplitContainer2/PanelContainer2/MarginContainer/VBoxContainer/SettingsHost/Tabs/Automation/VBoxContainer/HBoxContainer" unique_id=1650204558]
+layout_mode = 2
+size_flags_horizontal = 3
+
+[node name="Button" type="Button" parent="MarginContainer/HSplitContainer/VSplitContainer2/PanelContainer2/MarginContainer/VBoxContainer/SettingsHost/Tabs/Automation/VBoxContainer/HBoxContainer" unique_id=2040385195]
+layout_mode = 2
+text = "Compile"
 
 [node name="SimRoot" type="Node" parent="." unique_id=597795439]
 unique_name_in_owner = true

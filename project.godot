@@ -16,11 +16,15 @@ config/features=PackedStringArray("4.8", "Forward Plus")
 run/low_processor_mode=true
 run/low_processor_mode_sleep_usec=10000
 boot_splash/show_image=false
-config/icon="uid://ct5wmps555ns4"
+config/icon="uid://pnpir1x7qdko"
 
 [autoload]
 
 SimHub="*uid://ckskhnioimtrv"
+
+[editor_plugins]
+
+enabled=PackedStringArray("res://addons/lua-gdextension/plugin.cfg")
 
 [filesystem]
 
