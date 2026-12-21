@@ -3,6 +3,8 @@ extends Node
 
 @warning_ignore("unused_signal")
 signal stepped(delta: float)
+@warning_ignore("unused_signal")
+signal before_step(delta: float)
 
 func _enter_tree() -> void:
 	add_to_group(&"scenario_simulation")

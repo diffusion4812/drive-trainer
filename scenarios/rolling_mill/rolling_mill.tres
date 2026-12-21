@@ -4,91 +4,164 @@
 [ext_resource type="Script" uid="uid://dnphw7w73bjwx" path="res://scenarios/components/settings_tab_entry.gd" id="2_gqx56"]
 [ext_resource type="Script" uid="uid://d0rk63t8ma2w0" path="res://scenarios/components/store_definition.gd" id="3_owml3"]
 [ext_resource type="Script" uid="uid://caexknxd48w1m" path="res://scenarios/components/plot_signal_definition.gd" id="4_plot"]
+[ext_resource type="Script" uid="uid://bk0a6b33p0e2x" path="res://scenarios/components/scenario_signal_definition.gd" id="5_signal"]
+
+[sub_resource type="Resource" id="Signal_motor_speed"]
+script = ExtResource("5_signal")
+diagnostic = &"speed_act"
+unit = "rpm"
+description = "Actual coiler motor shaft speed."
 
 [sub_resource type="Resource" id="Plot_motor_speed"]
 script = ExtResource("4_plot")
-diagnostic = &"speed_act"
+signal_definition = SubResource("Signal_motor_speed")
 title = "Motor speed (rpm)"
 color = Color(0.35, 0.6, 0.95, 1)
 
+[sub_resource type="Resource" id="Signal_speed_ref"]
+script = ExtResource("5_signal")
+diagnostic = &"speed_ref"
+unit = "rpm"
+description = "Speed reference before the drive ramp."
+
 [sub_resource type="Resource" id="Plot_speed_ref"]
 script = ExtResource("4_plot")
-diagnostic = &"speed_ref"
+signal_definition = SubResource("Signal_speed_ref")
 title = "Speed reference (rpm)"
 color = Color(0.6, 0.8, 1, 1)
 enabled = false
 
+[sub_resource type="Resource" id="Signal_motor_torque"]
+script = ExtResource("5_signal")
+diagnostic = &"motor_torque_nm"
+unit = "Nm"
+description = "Actual electromagnetic motor torque."
+
 [sub_resource type="Resource" id="Plot_motor_torque"]
 script = ExtResource("4_plot")
-diagnostic = &"motor_torque_nm"
+signal_definition = SubResource("Signal_motor_torque")
 title = "Motor torque (Nm)"
 color = Color(0.75, 0.55, 0.95, 1)
 axis = 1
 
+[sub_resource type="Resource" id="Signal_load_torque"]
+script = ExtResource("5_signal")
+diagnostic = &"load_torque_nm"
+unit = "Nm"
+description = "Load torque at the coiler shaft."
+
 [sub_resource type="Resource" id="Plot_load_torque"]
 script = ExtResource("4_plot")
-diagnostic = &"load_torque_nm"
+signal_definition = SubResource("Signal_load_torque")
 title = "Load torque (Nm)"
 color = Color(0.9, 0.65, 0.3, 1)
 axis = 1
 
+[sub_resource type="Resource" id="Signal_torque_ref"]
+script = ExtResource("5_signal")
+diagnostic = &"torque_ref_sum"
+unit = "Nm"
+description = "Combined drive torque reference."
+
 [sub_resource type="Resource" id="Plot_torque_ref"]
 script = ExtResource("4_plot")
-diagnostic = &"torque_ref_sum"
+signal_definition = SubResource("Signal_torque_ref")
 title = "Torque reference (Nm)"
 color = Color(0.9, 0.85, 0.3, 1)
 axis = 1
 enabled = false
 
+[sub_resource type="Resource" id="Signal_current"]
+script = ExtResource("5_signal")
+diagnostic = &"iq_out"
+unit = "A"
+description = "Torque-producing motor current."
+
 [sub_resource type="Resource" id="Plot_current"]
 script = ExtResource("4_plot")
-diagnostic = &"iq_out"
+signal_definition = SubResource("Signal_current")
 title = "Motor current (A)"
 color = Color(0.3, 0.85, 0.8, 1)
 axis = 2
 enabled = false
 
+[sub_resource type="Resource" id="Signal_load_speed"]
+script = ExtResource("5_signal")
+diagnostic = &"load_speed_rpm"
+unit = "rpm"
+description = "Actual coiler shaft speed."
+
 [sub_resource type="Resource" id="Plot_load_speed"]
 script = ExtResource("4_plot")
-diagnostic = &"load_speed_rpm"
+signal_definition = SubResource("Signal_load_speed")
 title = "Coiler speed (rpm)"
 color = Color(0.3, 0.8, 0.4, 1)
 enabled = false
 
+[sub_resource type="Resource" id="Signal_tension"]
+script = ExtResource("5_signal")
+diagnostic = &"strip_tension_n"
+unit = "N"
+description = "Actual simulated strip tension force, not visual strain."
+
 [sub_resource type="Resource" id="Plot_tension"]
 script = ExtResource("4_plot")
-diagnostic = &"strip_tension_n"
+signal_definition = SubResource("Signal_tension")
 title = "Strip tension (N)"
 color = Color(1, 0.4, 0.4, 1)
 axis = 3
 
+[sub_resource type="Resource" id="Signal_slack"]
+script = ExtResource("5_signal")
+diagnostic = &"strip_slack_m"
+unit = "m"
+description = "Excess strip material above the taut path length."
+
 [sub_resource type="Resource" id="Plot_slack"]
 script = ExtResource("4_plot")
-diagnostic = &"strip_slack_m"
+signal_definition = SubResource("Signal_slack")
 title = "Strip slack (m)"
 color = Color(0.3, 0.8, 0.4, 1)
 axis = 4
 enabled = false
 
+[sub_resource type="Resource" id="Signal_stretch"]
+script = ExtResource("5_signal")
+diagnostic = &"strip_stretch_m"
+unit = "m"
+description = "Strip extension beyond the taut path length."
+
 [sub_resource type="Resource" id="Plot_stretch"]
 script = ExtResource("4_plot")
-diagnostic = &"strip_stretch_m"
+signal_definition = SubResource("Signal_stretch")
 title = "Strip stretch (m)"
 color = Color(1, 0.6, 0.2, 1)
 axis = 4
 enabled = false
 
+[sub_resource type="Resource" id="Signal_mill_speed"]
+script = ExtResource("5_signal")
+diagnostic = &"mill_speed_m_s"
+unit = "m/s"
+description = "Strip exit speed from the millstand."
+
 [sub_resource type="Resource" id="Plot_mill_speed"]
 script = ExtResource("4_plot")
-diagnostic = &"mill_speed_m_s"
+signal_definition = SubResource("Signal_mill_speed")
 title = "Mill strip speed (m/s)"
 color = Color(0.35, 0.6, 0.95, 1)
 axis = 5
 enabled = false
 
+[sub_resource type="Resource" id="Signal_coil_speed"]
+script = ExtResource("5_signal")
+diagnostic = &"coil_speed_m_s"
+unit = "m/s"
+description = "Strip surface speed at the coil."
+
 [sub_resource type="Resource" id="Plot_coil_speed"]
 script = ExtResource("4_plot")
-diagnostic = &"coil_speed_m_s"
+signal_definition = SubResource("Signal_coil_speed")
 title = "Coiler strip speed (m/s)"
 color = Color(0.3, 0.85, 0.8, 1)
 axis = 5
@@ -127,6 +200,40 @@ scene_path = "uid://bsmlho1ujjgyv"
 title = "Load"
 advanced = true
 metadata/_custom_type_script = "uid://dnphw7w73bjwx"
+
+[sub_resource type="Resource" id="Signal_coil_radius"]
+script = ExtResource("5_signal")
+diagnostic = &"coil_radius_m"
+unit = "m"
+description = "Actual outer coil radius, including wound strip."
+
+[sub_resource type="Resource" id="Signal_coil_diameter"]
+script = ExtResource("5_signal")
+diagnostic = &"coil_diameter_m"
+unit = "m"
+description = "Actual outer coil diameter, including wound strip."
+
+[sub_resource type="Resource" id="Signal_wound_length"]
+script = ExtResource("5_signal")
+diagnostic = &"coil_wound_length_m"
+unit = "m"
+description = "Strip length currently wound onto the coil."
+
+[sub_resource type="Resource" id="Signal_mill_rpm"]
+script = ExtResource("5_signal")
+diagnostic = &"mill_speed_rpm"
+unit = "rpm"
+description = "Actual millstand roll speed."
+
+[sub_resource type="Resource" id="Signal_strip_state"]
+script = ExtResource("5_signal")
+diagnostic = &"strip_state"
+description = "Slack, Stretched, or Taut."
+
+[sub_resource type="Resource" id="Signal_gear_ratio"]
+script = ExtResource("5_signal")
+diagnostic = &"gear_ratio"
+description = "Signed motor speed / coiler shaft speed ratio."
 
 [sub_resource type="Resource" id="Resource_lfqiq"]
 script = ExtResource("3_owml3")
@@ -179,5 +286,31 @@ model_3d_path = "uid://c42hfphbdoxdx"
 drive_state_path = "uid://ddn122uugbrye"
 settings_tabs = Array[ExtResource("2_gqx56")]([SubResource("Resource_gqx56"), SubResource("Resource_owml3"), SubResource("Resource_daiyk"), SubResource("Resource_b31f7"), SubResource("Resource_uq0ua")])
 stores = Array[ExtResource("3_owml3")]([SubResource("Resource_lfqiq"), SubResource("Resource_5vw27"), SubResource("Resource_x52sg"), SubResource("Resource_o1l0l"), SubResource("Resource_aam6n"), SubResource("Resource_12qfg"), SubResource("Resource_isltp")])
+signals = Array[ExtResource("5_signal")]([SubResource("Signal_motor_speed"), SubResource("Signal_speed_ref"), SubResource("Signal_motor_torque"), SubResource("Signal_load_torque"), SubResource("Signal_torque_ref"), SubResource("Signal_current"), SubResource("Signal_load_speed"), SubResource("Signal_tension"), SubResource("Signal_slack"), SubResource("Signal_stretch"), SubResource("Signal_mill_speed"), SubResource("Signal_coil_speed"), SubResource("Signal_coil_radius"), SubResource("Signal_coil_diameter"), SubResource("Signal_wound_length"), SubResource("Signal_mill_rpm"), SubResource("Signal_strip_state"), SubResource("Signal_gear_ratio")])
 plot_signals = Array[ExtResource("4_plot")]([SubResource("Plot_motor_speed"), SubResource("Plot_speed_ref"), SubResource("Plot_motor_torque"), SubResource("Plot_load_torque"), SubResource("Plot_torque_ref"), SubResource("Plot_current"), SubResource("Plot_load_speed"), SubResource("Plot_tension"), SubResource("Plot_slack"), SubResource("Plot_stretch"), SubResource("Plot_mill_speed"), SubResource("Plot_coil_speed")])
+start_code = "-- Enable automation control to run this winding example.
+local mill_rpm = 5.0
+local target_tension = 100.0 -- N
+local tension_gain = 0.0002 -- (m/s)/N
+local max_trim = 0.02       -- m/s
+local initialized = false
+
+function step(dt)
+	if not initialized then
+		sim.write(\"Rolling Mill.Config.AccRef\", 2.0)
+		initialized = true
+	end
+	local diameter = sim.read(\"coil_diameter_m\")
+	local strip_speed = sim.read(\"mill_speed_m_s\")
+	local tension = sim.read(\"strip_tension_n\")
+	local ratio = sim.read(\"gear_ratio\")
+	-- Match surface speed as the coil grows; trim it using actual tension.
+	local trim = math.max(-max_trim, math.min(max_trim,
+		(target_tension - tension) * tension_gain))
+	local coil_speed = math.max(0.0, strip_speed + trim)
+	local motor_rpm = coil_speed * 60.0 * ratio / (math.pi * diameter)
+	sim.write(\"Drive.Interface.State\", 1)
+	sim.write(\"Rolling Mill.Interface.SpdRef\", mill_rpm)
+	sim.write(\"Drive.Interface.SpdRef\", motor_rpm)
+end"
 metadata/_custom_type_script = "uid://dbcne73pxilb8"

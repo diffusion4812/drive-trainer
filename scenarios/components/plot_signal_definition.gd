@@ -1,8 +1,7 @@
 class_name PlotSignalDefinition
 extends Resource
 
-## A numeric field from get_diagnostics(); use the title for a readable name and units.
-@export var diagnostic: StringName
+@export var signal_definition: ScenarioSignalDefinition
 @export var title: String
 @export var color: Color = Color.WHITE
 ## Signals on the same axis share a scale, so group compatible units together.

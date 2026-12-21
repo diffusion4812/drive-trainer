@@ -74,6 +74,9 @@ func _update_torque_constant(_path: String = "", _value: Variant = null) -> void
 	SimHub.get_store(&"Drive").set_value("Config.TorqueConstant", drive.kt)
 
 func _physics_process(delta: float) -> void:
+	if delta <= 0.0:
+		return
+	before_step.emit(delta)
 	var previous_motor_speed := motor.omega_r
 	# 1. Calculate how much inertia is "felt" at the motor shaft
 	var reflected_j = gearbox.get_reflected_inertia(rotational_load.inertia)

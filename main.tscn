@@ -277,6 +277,7 @@ size_flags_horizontal = 3
 [node name="SimPauseButton" type="Button" parent="MarginContainer/HSplitContainer/VSplitContainer2/PanelContainer2/MarginContainer/VBoxContainer/ControlStrip" unique_id=2033504525]
 custom_minimum_size = Vector2(80, 0)
 layout_mode = 2
+toggle_mode = true
 text = "Pause"
 
 [node name="SimStepButton" type="Button" parent="MarginContainer/HSplitContainer/VSplitContainer2/PanelContainer2/MarginContainer/VBoxContainer/ControlStrip" unique_id=675662428]
@@ -427,6 +428,7 @@ metadata/_tab_index = 1
 layout_mode = 2
 
 [node name="LuaCodeEdit" type="LuaCodeEdit" parent="MarginContainer/HSplitContainer/VSplitContainer2/PanelContainer2/MarginContainer/VBoxContainer/SettingsHost/Tabs/Automation/VBoxContainer" unique_id=543981797]
+custom_minimum_size = Vector2(0, 80)
 layout_mode = 2
 size_flags_vertical = 3
 
@@ -440,6 +442,27 @@ size_flags_horizontal = 3
 [node name="Button" type="Button" parent="MarginContainer/HSplitContainer/VSplitContainer2/PanelContainer2/MarginContainer/VBoxContainer/SettingsHost/Tabs/Automation/VBoxContainer/HBoxContainer" unique_id=2040385195]
 layout_mode = 2
 text = "Compile"
+
+[node name="Signals" type="VBoxContainer" parent="MarginContainer/HSplitContainer/VSplitContainer2/PanelContainer2/MarginContainer/VBoxContainer/SettingsHost/Tabs/Automation/VBoxContainer" unique_id=652821901]
+layout_mode = 2
+
+[node name="Toggle" type="CheckButton" parent="MarginContainer/HSplitContainer/VSplitContainer2/PanelContainer2/MarginContainer/VBoxContainer/SettingsHost/Tabs/Automation/VBoxContainer/Signals" unique_id=1091699429]
+layout_mode = 2
+button_pressed = true
+text = "Available signals (read-only)"
+
+[node name="Tree" type="Tree" parent="MarginContainer/HSplitContainer/VSplitContainer2/PanelContainer2/MarginContainer/VBoxContainer/SettingsHost/Tabs/Automation/VBoxContainer/Signals" unique_id=1132115635]
+custom_minimum_size = Vector2(0, 100)
+layout_mode = 2
+columns = 3
+column_titles_visible = true
+hide_root = true
+select_mode = 1
+
+[node name="Hint" type="Label" parent="MarginContainer/HSplitContainer/VSplitContainer2/PanelContainer2/MarginContainer/VBoxContainer/SettingsHost/Tabs/Automation/VBoxContainer/Signals" unique_id=754167108]
+layout_mode = 2
+text = "Double-click to insert; hover for details."
+autowrap_mode = 2
 
 [node name="SimRoot" type="Node" parent="." unique_id=597795439]
 unique_name_in_owner = true

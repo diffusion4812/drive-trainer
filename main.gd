@@ -34,6 +34,7 @@ var _current_scenario_id: StringName = &""
 var _loaded_nodes: Array[Node] = []
 var _paused: bool = false
 var _stepping: bool = false
+var _step_source: ScenarioSimulation
 var _tab_button_group: ButtonGroup = ButtonGroup.new()
 var _tab_entries: Array[Dictionary] = []  # {"node": Control, "title": String, "advanced": bool}
 
@@ -182,8 +183,8 @@ func _select_scenario(id: StringName) -> void:
 	_mount(def.drive_state_path, drive_state_host)
 	if simulation == null:
 		push_error("Scenario '%s' requires a ScenarioSimulation" % id)
-	else:
-		live_plot.configure_capture(simulation, def)
+	elif SimHub.configure_diagnostics(simulation, def):
+		live_plot.configure_capture(def)
 	plot_pause_button.set_pressed_no_signal(false)
 	plot_pause_button.text = "Pause"
 
@@ -205,6 +206,7 @@ func _select_scenario(id: StringName) -> void:
 	
 	# 5. Load the initial automation code
 	automation_tab.lua_editor.text = def.start_code
+	enable_automation.set_pressed_no_signal(false)
 
 	_select_item_by_id(scenario_option_button, id)
 
@@ -225,6 +227,11 @@ func _mount(path: String, host: Node) -> Node:
 
 
 func _unload_scenario() -> void:
+	if is_instance_valid(_step_source) and _step_source.stepped.is_connected(_finish_single_step):
+		_step_source.stepped.disconnect(_finish_single_step)
+	_step_source = null
+	_stepping = false
+	SimHub.clear_diagnostics()
 	live_plot.clear()
 	# Reverse order: presentation first, simulation last
 	for i in range(_loaded_nodes.size() - 1, -1, -1):
@@ -254,7 +261,9 @@ func _rebuild_tab_buttons(init: bool = false) -> void:
 		var button: Button = _create_tab_button(entry["title"], entry["node"])
 		if entry["default"]:
 			default_button = button
-			_create_tab_button("Automation", automation_tab)
+
+	if not _tab_entries.is_empty():
+		_create_tab_button("Automation", automation_tab)
 
 	# Generic tab is always last
 	var spacer: Control = Control.new()
@@ -299,10 +308,18 @@ func _set_paused(paused: bool) -> void:
 func _step_once() -> void:
 	if not _paused or _stepping:
 		return
+	_step_source = get_tree().get_first_node_in_group(&"scenario_simulation") as ScenarioSimulation
+	if _step_source == null:
+		push_error("Cannot single-step without an active simulation")
+		return
 	_stepping = true
+	_step_source.stepped.connect(_finish_single_step, CONNECT_ONE_SHOT)
 	sim_root.process_mode = Node.PROCESS_MODE_INHERIT
-	await get_tree().physics_frame
-	sim_root.process_mode = Node.PROCESS_MODE_DISABLED
+
+func _finish_single_step(_delta: float) -> void:
+	if _paused:
+		sim_root.process_mode = Node.PROCESS_MODE_DISABLED
+	_step_source = null
 	_stepping = false
 
 

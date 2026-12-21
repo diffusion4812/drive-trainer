@@ -15,6 +15,9 @@ extends Resource
 @export_group("Stores")
 @export var stores: Array[StoreDefinition] = []
 
+@export_group("Signals")
+@export var signals: Array[ScenarioSignalDefinition] = []
+
 @export_group("Plot")
 @export var plot_signals: Array[PlotSignalDefinition] = []
 ## Capture interval in simulation seconds, independent of the physics tick rate.

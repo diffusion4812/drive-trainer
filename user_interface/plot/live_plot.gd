@@ -147,38 +147,110 @@ class AxisSettings:
 
 const AXIS_LABEL_WIDTH: float = 56.0
 const AXIS_BAR_TAIL_PADDING: float = 6.0
+const LEGEND_MARGIN: float = 10.0
+const LEGEND_ROW_HEIGHT: float = 18.0
+const LEGEND_ROW_GAP: int = 2
+const LEGEND_FONT_SIZE: int = 12
 
 var signals: Dictionary[String, PlotSignal] = {}
 var _axis_settings: Dictionary[int, AxisSettings] = {}
 var _displayed_bounds: Dictionary[int, AxisBounds] = {}
 var _axis_tick_steps: Dictionary[int, float] = {}
 var capture_paused: bool = false
-var _source: ScenarioSimulation
 var _definitions: Array[PlotSignalDefinition] = []
 var _sample_interval: float = 0.02
 var _sample_elapsed: float = 0.0
-var _simulation_time: float = 0.0
 var _latest_time: float = 0.0
 var _new_segment: bool = false
 var _redraw_pending: bool = false
+var _legend: PanelContainer
+var _legend_rows: VBoxContainer
 
-func configure_capture(source: ScenarioSimulation, definition: ScenarioDefinition) -> bool:
+func _ready() -> void:
+	_legend = PanelContainer.new()
+	_legend.name = "Legend"
+	_legend.mouse_filter = Control.MOUSE_FILTER_IGNORE
+	_legend.theme_type_variation = &"PlotLegend"
+	add_child(_legend)
+	_legend_rows = VBoxContainer.new()
+	_legend_rows.mouse_filter = Control.MOUSE_FILTER_IGNORE
+	_legend_rows.add_theme_constant_override("separation", LEGEND_ROW_GAP)
+	_legend.add_child(_legend_rows)
+	signals_changed.connect(_refresh_legend)
+	signal_updated.connect(_on_legend_signal_updated)
+	resized.connect(_refresh_legend)
+	_refresh_legend()
+
+func _on_legend_signal_updated(_signal_name: String) -> void:
+	_refresh_legend()
+
+func _refresh_legend() -> void:
+	for child: Node in _legend_rows.get_children():
+		_legend_rows.remove_child(child)
+		child.queue_free()
+	var enabled_signals: Array[PlotSignal] = []
+	for plot_signal: PlotSignal in signals.values():
+		if plot_signal.enabled:
+			enabled_signals.append(plot_signal)
+	var padding := _legend.get_theme_stylebox("panel").get_minimum_size()
+	var available_height := size.y - 2.0 * LEGEND_MARGIN - padding.y
+	var max_rows := int((available_height + LEGEND_ROW_GAP) / (LEGEND_ROW_HEIGHT + LEGEND_ROW_GAP))
+	if enabled_signals.is_empty() or max_rows < 1 or size.x < 100.0:
+		_legend.hide()
+		return
+	var shown_count := enabled_signals.size()
+	if shown_count > max_rows:
+		shown_count = max_rows - 1
+	var width: float = 0.0
+	for i in range(shown_count):
+		var plot_signal: PlotSignal = enabled_signals[i]
+		var row := HBoxContainer.new()
+		row.custom_minimum_size.y = LEGEND_ROW_HEIGHT
+		row.mouse_filter = Control.MOUSE_FILTER_IGNORE
+		row.add_theme_constant_override("separation", 8)
+		var swatch := ColorRect.new()
+		swatch.color = plot_signal.color
+		swatch.custom_minimum_size = Vector2(18.0, 3.0)
+		swatch.size_flags_vertical = Control.SIZE_SHRINK_CENTER
+		swatch.mouse_filter = Control.MOUSE_FILTER_IGNORE
+		row.add_child(swatch)
+		var label := _make_legend_label(plot_signal.name)
+		row.add_child(label)
+		_legend_rows.add_child(row)
+		width = maxf(width, font.get_string_size(plot_signal.name, HORIZONTAL_ALIGNMENT_LEFT, -1,
+			LEGEND_FONT_SIZE).x + 26.0)
+	if shown_count < enabled_signals.size():
+		var text := "+%d more" % (enabled_signals.size() - shown_count)
+		_legend_rows.add_child(_make_legend_label(text))
+		width = maxf(width, font.get_string_size(text, HORIZONTAL_ALIGNMENT_LEFT, -1,
+			LEGEND_FONT_SIZE).x)
+	width = minf(width + padding.x, size.x * 0.6)
+	_legend.custom_minimum_size.x = width
+	_legend.size = Vector2(width, _legend.get_combined_minimum_size().y)
+	_legend.position = Vector2(size.x - _legend.size.x - LEGEND_MARGIN, LEGEND_MARGIN)
+	_legend.show()
+
+func _make_legend_label(text: String) -> Label:
+	var label := Label.new()
+	label.text = text
+	label.custom_minimum_size.y = LEGEND_ROW_HEIGHT
+	label.size_flags_horizontal = Control.SIZE_EXPAND_FILL
+	label.mouse_filter = Control.MOUSE_FILTER_IGNORE
+	label.clip_text = true
+	label.text_overrun_behavior = TextServer.OVERRUN_TRIM_ELLIPSIS
+	label.add_theme_font_override("font", font)
+	label.add_theme_font_size_override("font_size", LEGEND_FONT_SIZE)
+	label.theme_type_variation = &"SecondaryLabel"
+	return label
+
+func configure_capture(definition: ScenarioDefinition) -> bool:
 	clear()
-	if not is_instance_valid(source) or definition == null:
-		push_error("LivePlot: capture requires a simulation and scenario definition")
+	if definition == null:
+		push_error("LivePlot: capture requires a scenario definition")
 		return false
 	if definition.plot_signals.is_empty():
 		return true
-	var diagnostics: Object = source.get_diagnostics()
-	if diagnostics == null:
-		push_error("LivePlot: scenario did not provide diagnostics")
-		return false
-	var fields: Dictionary[StringName, int] = {}
-	var prop_list: Array[Dictionary] = diagnostics.get_property_list()
-	for property: Dictionary in prop_list:
-		var prop_name: StringName = property["name"]
-		var prop_type: int = property["type"]
-		fields[prop_name] = prop_type
+	var catalog := SimHub.get_diagnostic_catalog()
 	var names: Dictionary[String, bool] = {}
 	for entry: PlotSignalDefinition in definition.plot_signals:
 		if entry == null or entry.title.strip_edges().is_empty():
@@ -187,8 +259,12 @@ func configure_capture(source: ScenarioSimulation, definition: ScenarioDefinitio
 		if names.has(entry.title):
 			push_error("LivePlot: duplicate signal title '%s'" % entry.title)
 			return false
-		if not fields.has(entry.diagnostic) or fields[entry.diagnostic] not in [TYPE_FLOAT, TYPE_INT, TYPE_BOOL]:
-			push_error("LivePlot: '%s' is not a numeric scenario diagnostic" % entry.diagnostic)
+		if entry.signal_definition == null or not definition.signals.has(entry.signal_definition):
+			push_error("LivePlot: '%s' must reference a signal in the scenario catalog" % entry.title)
+			return false
+		var diagnostic := entry.signal_definition.diagnostic
+		if not catalog.has(diagnostic) or catalog[diagnostic]["type"] not in [TYPE_FLOAT, TYPE_INT, TYPE_BOOL]:
+			push_error("LivePlot: '%s' is not a numeric scenario diagnostic" % diagnostic)
 			return false
 		if entry.axis < 0:
 			push_error("LivePlot: axis IDs must be non-negative")
@@ -203,23 +279,23 @@ func configure_capture(source: ScenarioSimulation, definition: ScenarioDefinitio
 		var plot_signal := PlotSignal.new(entry.title, entry.color, entry.axis)
 		plot_signal.enabled = entry.enabled
 		signals[entry.title] = plot_signal
-	_source = source
-	_source.stepped.connect(_on_simulation_stepped)
+	SimHub.diagnostics_updated.connect(_on_diagnostics_updated)
+	SimHub.diagnostics_cleared.connect(clear)
 	signals_changed.emit()
 	queue_redraw()
 	return true
 
 func clear() -> void:
-	if is_instance_valid(_source) and _source.stepped.is_connected(_on_simulation_stepped):
-		_source.stepped.disconnect(_on_simulation_stepped)
-	_source = null
+	if SimHub.diagnostics_updated.is_connected(_on_diagnostics_updated):
+		SimHub.diagnostics_updated.disconnect(_on_diagnostics_updated)
+	if SimHub.diagnostics_cleared.is_connected(clear):
+		SimHub.diagnostics_cleared.disconnect(clear)
 	_definitions.clear()
 	signals.clear()
 	_axis_settings.clear()
 	_displayed_bounds.clear()
 	_axis_tick_steps.clear()
 	capture_paused = false
-	_simulation_time = 0.0
 	_latest_time = 0.0
 	_sample_elapsed = 0.0
 	_new_segment = false
@@ -234,7 +310,7 @@ func clear_data() -> void:
 		settings.expanded = AxisBounds.new()
 	_displayed_bounds.clear()
 	_axis_tick_steps.clear()
-	_latest_time = _simulation_time
+	_latest_time = SimHub.diagnostic_time
 	_sample_elapsed = 0.0
 	_new_segment = false
 	queue_redraw()
@@ -247,22 +323,16 @@ func set_capture_paused(paused: bool) -> void:
 	_sample_elapsed = 0.0
 	_new_segment = true
 
-func _on_simulation_stepped(delta: float) -> void:
-	_simulation_time += delta
+func _on_diagnostics_updated(delta: float) -> void:
 	if capture_paused:
 		return
 	_sample_elapsed += delta
 	if _sample_elapsed + 0.000001 < _sample_interval:
 		return
 	_sample_elapsed = fmod(maxf(_sample_elapsed - _sample_interval, 0.0), _sample_interval)
-	var diagnostics: Object = _source.get_diagnostics()
-	if diagnostics == null:
-		push_error("LivePlot: active scenario lost its diagnostic source")
-		clear()
-		return
 	for entry: PlotSignalDefinition in _definitions:
-		var raw_val: Variant = diagnostics.get(entry.diagnostic)
-		push_data(entry.title, float(raw_val), _simulation_time, _new_segment)
+		var raw_val: Variant = SimHub.read_diagnostic(entry.signal_definition.diagnostic)
+		push_data(entry.title, float(raw_val), SimHub.diagnostic_time, _new_segment)
 	_new_segment = false
 
 func add_signal(signal_name: String, color: Color = Color.WHITE, axis: int = 0) -> void:

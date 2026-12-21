@@ -30,6 +30,7 @@ class RollingMillDiagnostics extends DriveDiagnostics:
 	var mill_speed_ref_rpm: float
 	var strip_speed_difference_m_s: float
 	var coil_radius_m: float
+	var coil_diameter_m: float
 	var coil_wound_length_m: float
 	var strip_state: String
 
@@ -48,6 +49,7 @@ func get_diagnostics() -> DriveDiagnostics:
 	_diagnostics.mill_speed_ref_rpm = millstand.speed_ref_rpm
 	_diagnostics.strip_speed_difference_m_s = _diagnostics.mill_speed_m_s - _diagnostics.coil_speed_m_s
 	_diagnostics.coil_radius_m = coiler.get_outer_radius()
+	_diagnostics.coil_diameter_m = 2.0 * _diagnostics.coil_radius_m
 	_diagnostics.coil_wound_length_m = coiler.wound_length
 	_diagnostics.strip_state = "Slack" if strip_layout.slack_length > 0.0 \
 			else ("Stretched" if strip_layout.stretch_length > 0.0 else "Taut")
@@ -116,6 +118,7 @@ func _physics_process(delta: float) -> void:
 		return
 	if delta <= 0.0:
 		return
+	before_step.emit(delta)
 	var previous_motor_speed := motor.omega_r
 
 	# 1. Inertia felt at the motor shaft (includes the growing coil)
