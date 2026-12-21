@@ -17,17 +17,7 @@ func _ready() -> void:
 
 	# --- Info panel (child label) ---
 
-	# A Label has no background by default, so add one via a StyleBox
-	var style := StyleBoxFlat.new()
-	style.bg_color = Color(0.1, 0.1, 0.12, 0.95)
-	style.set_corner_radius_all(6)
-	style.set_border_width_all(1)
-	style.border_color = Color(1, 1, 1, 0.25)
-	style.content_margin_left = 10
-	style.content_margin_right = 10
-	style.content_margin_top = 6
-	style.content_margin_bottom = 6
-	info_panel.add_theme_stylebox_override("normal", style)
+	info_panel.theme_type_variation = &"InfoLabel"
 
 	mouse_entered.connect(_show_info)
 	mouse_exited.connect(_hide_info)

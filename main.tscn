@@ -9,39 +9,6 @@
 [ext_resource type="Script" uid="uid://c57ssgb2vkj05" path="res://scenarios/components/information_icon.gd" id="9_8s4c3"]
 [ext_resource type="Script" uid="uid://brk0ct2abrcxp" path="res://user_interface/control/TabContainerButtons.gd" id="10_3slyh"]
 
-[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_82xsv"]
-bg_color = Color(0.1764706, 0.1764706, 0.1764706, 1)
-corner_radius_top_left = 4
-corner_radius_top_right = 4
-corner_radius_bottom_right = 4
-corner_radius_bottom_left = 4
-
-[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_cegan"]
-bg_color = Color(0.1764706, 0.1764706, 0.1764706, 1)
-corner_radius_top_left = 4
-corner_radius_top_right = 4
-corner_radius_bottom_right = 4
-corner_radius_bottom_left = 4
-
-[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_getpj"]
-bg_color = Color(0.12941177, 0.12941177, 0.12941177, 1)
-
-[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_4wap0"]
-bg_color = Color(0.6, 0.6, 0.6, 0.1254902)
-corner_radius_top_left = 20
-corner_radius_top_right = 20
-corner_radius_bottom_right = 20
-corner_radius_bottom_left = 20
-
-[sub_resource type="LabelSettings" id="LabelSettings_8n3vn"]
-font_size = 20
-
-[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_074og"]
-corner_radius_top_left = 4
-corner_radius_top_right = 4
-corner_radius_bottom_right = 4
-corner_radius_bottom_left = 4
-
 [sub_resource type="Environment" id="Environment_x0cd2"]
 background_mode = 1
 background_color = Color(0.1764706, 0.1764706, 0.1764706, 1)
@@ -52,9 +19,6 @@ ssao_enabled = true
 ssao_radius = 0.5
 ssao_power = 2.5
 ssao_detail = 1.0
-
-[sub_resource type="StyleBoxLine" id="StyleBoxLine_5invh"]
-color = Color(0.5019608, 0.5019608, 0.5019608, 1)
 
 [node name="MainScene" type="Control" unique_id=422279125]
 layout_mode = 3
@@ -86,7 +50,7 @@ drag_nested_intersections = true
 [node name="VSplitContainer" type="VSplitContainer" parent="MarginContainer/HSplitContainer" unique_id=1735724289]
 layout_mode = 2
 size_flags_horizontal = 3
-size_flags_stretch_ratio = 1.2
+size_flags_stretch_ratio = 1.5
 drag_nested_intersections = true
 
 [node name="PanelContainer" type="PanelContainer" parent="MarginContainer/HSplitContainer/VSplitContainer" unique_id=1223739689]
@@ -94,7 +58,6 @@ clip_children = 2
 custom_minimum_size = Vector2(0, 300)
 layout_mode = 2
 size_flags_vertical = 3
-theme_override_styles/panel = SubResource("StyleBoxFlat_82xsv")
 
 [node name="MarginContainer" type="MarginContainer" parent="MarginContainer/HSplitContainer/VSplitContainer/PanelContainer" unique_id=1688630662]
 layout_mode = 2
@@ -142,7 +105,6 @@ custom_minimum_size = Vector2(0, 300)
 layout_mode = 2
 size_flags_vertical = 3
 size_flags_stretch_ratio = 0.5
-theme_override_styles/panel = SubResource("StyleBoxFlat_cegan")
 
 [node name="TabContainer" type="TabContainer" parent="MarginContainer/HSplitContainer/VSplitContainer/PanelContainer2" unique_id=1449254972]
 layout_mode = 2
@@ -162,7 +124,7 @@ layout_mode = 2
 [node name="DriveVisuals" type="Panel" parent="MarginContainer/HSplitContainer/VSplitContainer/PanelContainer2/TabContainer" unique_id=1821666800 node_paths=PackedStringArray("content")]
 clip_contents = true
 layout_mode = 2
-theme_override_styles/panel = SubResource("StyleBoxFlat_getpj")
+theme_type_variation = &"InsetPanel"
 script = ExtResource("3_x0cd2")
 content = NodePath("DriveStateHost")
 background_color = Color(0.12941177, 0.12941177, 0.12941177, 1)
@@ -182,9 +144,8 @@ offset_left = 8.0
 offset_top = 8.0
 offset_right = 36.0
 offset_bottom = 6.0
-theme_override_styles/normal = SubResource("StyleBoxFlat_4wap0")
+theme_type_variation = &"InfoIconLabel"
 text = "i"
-label_settings = SubResource("LabelSettings_8n3vn")
 horizontal_alignment = 1
 vertical_alignment = 1
 script = ExtResource("9_8s4c3")
@@ -210,7 +171,6 @@ clip_children = 1
 layout_mode = 2
 size_flags_vertical = 3
 size_flags_stretch_ratio = 0.5
-theme_override_styles/panel = SubResource("StyleBoxFlat_074og")
 
 [node name="ScenarioSelectionVBoxContainer" type="VBoxContainer" parent="MarginContainer/HSplitContainer/VSplitContainer2/PanelContainer" unique_id=971341336]
 unique_name_in_owner = true
@@ -263,9 +223,8 @@ offset_left = 8.0
 offset_top = 8.0
 offset_right = 36.0
 offset_bottom = 6.0
-theme_override_styles/normal = SubResource("StyleBoxFlat_4wap0")
+theme_type_variation = &"InfoIconLabel"
 text = "i"
-label_settings = SubResource("LabelSettings_8n3vn")
 horizontal_alignment = 1
 vertical_alignment = 1
 script = ExtResource("9_8s4c3")
@@ -332,7 +291,6 @@ layout_mode = 2
 
 [node name="HSeparator" type="HSeparator" parent="MarginContainer/HSplitContainer/VSplitContainer2/PanelContainer2/MarginContainer/VBoxContainer" unique_id=789862584]
 layout_mode = 2
-theme_override_styles/separator = SubResource("StyleBoxLine_5invh")
 
 [node name="SettingsHost" type="VBoxContainer" parent="MarginContainer/HSplitContainer/VSplitContainer2/PanelContainer2/MarginContainer/VBoxContainer" unique_id=267212367]
 unique_name_in_owner = true
