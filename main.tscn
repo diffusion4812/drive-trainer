@@ -404,7 +404,8 @@ layout_mode = 2
 [node name="Licence" type="Button" parent="MarginContainer/HSplitContainer/VSplitContainer2/PanelContainer2/MarginContainer/VBoxContainer/SettingsHost/Tabs/Simulation/ScrollContainer/VBoxContainer/SimButtons" unique_id=886400799]
 custom_minimum_size = Vector2(160, 0)
 layout_mode = 2
-text = "License"
+tooltip_text = "About Drive Trainer, credits, and license notices."
+text = "About"
 
 [node name="Control" type="Control" parent="MarginContainer/HSplitContainer/VSplitContainer2/PanelContainer2/MarginContainer/VBoxContainer/SettingsHost/Tabs/Simulation/ScrollContainer/VBoxContainer/SimButtons" unique_id=1129461761]
 layout_mode = 2

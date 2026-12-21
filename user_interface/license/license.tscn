@@ -1,16 +1,180 @@
 [gd_scene format=3 uid="uid://by018gmfny6c8"]
 
-[node name="About" type="AcceptDialog" unique_id=1150610004]
-oversampling_override = 1.0
-title = "About"
-size = Vector2i(650, 500)
-force_native = true
-ok_button_text = "Close"
+[ext_resource type="Script" path="res://user_interface/license/about_dialog.gd" id="1_script"]
+[ext_resource type="Texture2D" path="res://resources/icon.svg" id="2_icon"]
 
-[node name="RichTextLabel" type="RichTextLabel" parent="." unique_id=1167097992]
-offset_left = 8.0
-offset_top = 8.0
-offset_right = 642.0
-offset_bottom = 451.0
+[node name="About" type="AcceptDialog" unique_id=1150610004]
+title = "About Drive Trainer"
+size = Vector2i(760, 560)
+min_size = Vector2i(600, 520)
+wrap_controls = false
+exclusive = true
+ok_button_text = "Close"
+script = ExtResource("1_script")
+
+[node name="Content" type="VBoxContainer" parent="."]
+offset_left = 24.0
+offset_top = 20.0
+offset_right = 736.0
+offset_bottom = 508.0
+theme_override_constants/separation = 18
+
+[node name="Header" type="HBoxContainer" parent="Content"]
+layout_mode = 2
+theme_override_constants/separation = 18
+
+[node name="Icon" type="TextureRect" parent="Content/Header"]
+custom_minimum_size = Vector2(64, 64)
+layout_mode = 2
+texture = ExtResource("2_icon")
+expand_mode = 1
+stretch_mode = 5
+
+[node name="Identity" type="VBoxContainer" parent="Content/Header"]
+layout_mode = 2
+size_flags_horizontal = 3
+size_flags_vertical = 4
+theme_override_constants/separation = 6
+
+[node name="AppName" type="Label" parent="Content/Header/Identity"]
+unique_name_in_owner = true
+layout_mode = 2
+theme_type_variation = &"AppTitleLabel"
+text = "Drive Trainer"
+
+[node name="Subtitle" type="Label" parent="Content/Header/Identity"]
+unique_name_in_owner = true
+layout_mode = 2
+theme_type_variation = &"MutedLabel"
+
+[node name="Tabs" type="TabContainer" parent="Content"]
+unique_name_in_owner = true
+layout_mode = 2
 size_flags_vertical = 3
+theme_type_variation = &"AboutTabs"
+current_tab = 0
+
+[node name="About" type="VBoxContainer" parent="Content/Tabs"]
+layout_mode = 2
+theme_override_constants/separation = 16
+
+[node name="Heading" type="Label" parent="Content/Tabs/About"]
+layout_mode = 2
+theme_type_variation = &"SectionHeadingLabel"
+text = "Explore drives. Understand motion."
+autowrap_mode = 2
+
+[node name="Description" type="Label" parent="Content/Tabs/About"]
+layout_mode = 2
+text = "An interactive simulator for exploring motor drives, mechanical loads, and strip handling."
+autowrap_mode = 2
+
+[node name="Scenarios" type="PanelContainer" parent="Content/Tabs/About"]
+layout_mode = 2
+theme_type_variation = &"InfoCard"
+
+[node name="Content" type="VBoxContainer" parent="Content/Tabs/About/Scenarios"]
+layout_mode = 2
+theme_override_constants/separation = 6
+
+[node name="Heading" type="Label" parent="Content/Tabs/About/Scenarios/Content"]
+layout_mode = 2
+theme_type_variation = &"AccentLabel"
+text = "Simulation scenarios"
+
+[node name="Description" type="Label" parent="Content/Tabs/About/Scenarios/Content"]
+layout_mode = 2
+text = "Flywheel and rolling mill examples connect drive control to physical motion."
+autowrap_mode = 2
+
+[node name="Automation" type="PanelContainer" parent="Content/Tabs/About"]
+layout_mode = 2
+theme_type_variation = &"InfoCard"
+
+[node name="Content" type="VBoxContainer" parent="Content/Tabs/About/Automation"]
+layout_mode = 2
+theme_override_constants/separation = 6
+
+[node name="Heading" type="Label" parent="Content/Tabs/About/Automation/Content"]
+layout_mode = 2
+theme_type_variation = &"AccentLabel"
+text = "Lua automation and live plotting"
+
+[node name="Description" type="Label" parent="Content/Tabs/About/Automation/Content"]
+layout_mode = 2
+text = "Write controllers, inspect simulation signals, and compare their behavior on live plots."
+autowrap_mode = 2
+
+[node name="Credits" type="RichTextLabel" parent="Content/Tabs"]
+layout_mode = 2
 bbcode_enabled = true
+selection_enabled = true
+text = "[font_size=20]Built with open-source tools[/font_size]
+
+[color=#ffb366]Application[/color]
+Drive Trainer simulation scenarios, models, and user interface.
+
+[color=#ffb366]Engine[/color]
+Godot Engine and its contributors.
+
+[color=#ffb366]Lua integration[/color]
+Gil Barbosa Reis - Lua GDExtension.
+
+[color=#ffb366]Third-party components[/color]
+Component copyright holders and complete notices are available in the Licenses tab."
+
+[node name="Licenses" type="VBoxContainer" parent="Content/Tabs"]
+layout_mode = 2
+theme_override_constants/separation = 12
+
+[node name="Search" type="LineEdit" parent="Content/Tabs/Licenses"]
+unique_name_in_owner = true
+layout_mode = 2
+placeholder_text = "Search components..."
+clear_button_enabled = true
+
+[node name="Browser" type="HBoxContainer" parent="Content/Tabs/Licenses"]
+layout_mode = 2
+size_flags_vertical = 3
+theme_override_constants/separation = 16
+
+[node name="Components" type="ItemList" parent="Content/Tabs/Licenses/Browser"]
+unique_name_in_owner = true
+custom_minimum_size = Vector2(180, 200)
+layout_mode = 2
+allow_reselect = true
+text_overrun_behavior = 3
+
+[node name="Details" type="VBoxContainer" parent="Content/Tabs/Licenses/Browser"]
+layout_mode = 2
+size_flags_horizontal = 3
+theme_override_constants/separation = 8
+
+[node name="NoticeTitle" type="Label" parent="Content/Tabs/Licenses/Browser/Details"]
+unique_name_in_owner = true
+layout_mode = 2
+theme_type_variation = &"NoticeTitleLabel"
+text_overrun_behavior = 3
+
+[node name="NoticeText" type="RichTextLabel" parent="Content/Tabs/Licenses/Browser/Details"]
+unique_name_in_owner = true
+custom_minimum_size = Vector2(250, 180)
+layout_mode = 2
+size_flags_vertical = 3
+theme_type_variation = &"NoticeText"
+selection_enabled = true
+
+[node name="Actions" type="HBoxContainer" parent="Content/Tabs/Licenses"]
+layout_mode = 2
+
+[node name="CopyStatus" type="Label" parent="Content/Tabs/Licenses/Actions"]
+unique_name_in_owner = true
+layout_mode = 2
+size_flags_horizontal = 3
+theme_type_variation = &"MutedLabel"
+text_overrun_behavior = 3
+
+[node name="CopyNotice" type="Button" parent="Content/Tabs/Licenses/Actions"]
+unique_name_in_owner = true
+layout_mode = 2
+text = "Copy notice"

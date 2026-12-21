@@ -35,6 +35,7 @@ var _loaded_nodes: Array[Node] = []
 var _paused: bool = false
 var _stepping: bool = false
 var _step_source: ScenarioSimulation
+var _about_dialog: AcceptDialog
 var _tab_button_group: ButtonGroup = ButtonGroup.new()
 var _tab_entries: Array[Dictionary] = []  # {"node": Control, "title": String, "advanced": bool}
 
@@ -328,25 +329,7 @@ func _finish_single_step(_delta: float) -> void:
 # ---------------------------------------------------------------------------
 
 func _show_license() -> void:
-	var popup: Window = ABOUT_SCENE.instantiate()
-	get_tree().root.add_child(popup)
-	popup.close_requested.connect(popup.queue_free)
-
-	var label: RichTextLabel = popup.get_node("RichTextLabel")
-	label.clear()
-
-	label.append_text("[b]Godot Engine Copyright & License[/b]\n")
-	label.append_text("—".repeat(40) + "\n\n")
-	label.append_text(Engine.get_license_text() + "\n\n")
-
-	label.append_text("[b]Third-Party Engine Components[/b]\n")
-	label.append_text("—".repeat(40) + "\n")
-
-	for component in Engine.get_copyright_info():
-		label.append_text("\n[b]" + component["name"] + "[/b]\n")
-		for part in component["parts"]:
-			for holder in part["copyright"]:
-				label.append_text("© " + holder + "\n")
-			label.append_text("License: " + part["license"] + "\n")
-
-	popup.popup_centered()
+	if not is_instance_valid(_about_dialog) or _about_dialog.is_queued_for_deletion():
+		_about_dialog = ABOUT_SCENE.instantiate() as AcceptDialog
+		add_child(_about_dialog)
+	_about_dialog.popup_centered_clamped(Vector2i(760, 560), 0.9)
